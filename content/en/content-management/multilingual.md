@@ -13,7 +13,7 @@ See [configure languages][].
 
 There are two ways to manage your content translations: by file name or by directory. Both assign a language to each page.
 
-Hugo relates the translations of a page to each other using the page's translation key. The translation key is the value of the [`translationKey`][] field in front matter if set, otherwise the [logical path](g) of the page. The logical path does not include the language, so pages with the same logical path in different languages are translations of each other. To relate translations that have different logical paths, set the `translationKey` field as described in [bypassing default linking](#bypassing-default-linking).
+Hugo relates the translations of a page to each other using the page's translation key. The translation key is the value of the [`translationKey`][] field in front matter if set, otherwise the [logical path](g) of the page. The logical path does not include the language, so pages with the same logical path in different languages are translations of each other. Give each translation the same logical path, and [localize its URL](#localizing-permalinks) with the `slug` field in front matter.
 
 ### Translation by file name
 
@@ -62,36 +62,11 @@ content/
 
 Hugo assigns a language to each page based on the content directory that contains it. The logical path of a page is relative to its content directory, so both pages have the same logical path, `/about`, and they are translations of each other.
 
-### Bypassing default linking
-
-Pages with the same `translationKey` in front matter are translations of each other, regardless of their logical paths.
-
-With this content:
-
-```tree
-content/
-├── presentation/
-│   └── a-propos.fr.md
-├── about-us.en.md
-└── om.nn.md
-```
-
-Set the same `translationKey` in the front matter of all three pages:
-
-{{< code-toggle file=content/about-us.en.md fm=true >}}
-title = 'About us'
-translationKey = 'about'
-{{< /code-toggle >}}
-
-The three pages are translations of each other, even though their logical paths are `/about-us`, `/om`, and `/presentation/a-propos`.
-
-If you set the `translationKey` field on a page, set it on all of its translations. A page with a `translationKey` is not a translation of a page that has the same logical path but no `translationKey`.
-
 ### Localizing permalinks
 
 By default, translations with the same logical path have the same URL, apart from the language prefix.
 
-To localize URLs, set either [`slug`][] or [`url`][] in front matter.
+To localize URLs, set either [`slug`][] or [`url`][] in front matter. Do not change the file name, because a translation with a different logical path is a different page.
 
 For example, a French translation can have its own localized slug.
 
@@ -100,7 +75,7 @@ title: A Propos
 slug: "a-propos"
 {{< /code-toggle >}}
 
-The resulting URLs will be:
+The resulting URLs are:
 
 ```text
 content/about.md    → https://example.org/about/
@@ -118,7 +93,7 @@ title: Produits
 slug: "produits"
 {{< /code-toggle >}}
 
-The resulting URLs will be:
+The resulting URLs are:
 
 ```text
 content/products/_index.fr.md             → https://example.org/fr/produits/
@@ -372,14 +347,14 @@ services = 'Leistungen'
 
 ## Missing translations
 
-If a string does not have a translation for the current language, Hugo will use the value from the default language. If no default value is set, an empty string will be shown.
+If a string does not have a translation for the current language, Hugo uses the value from the default language. If the default language does not have a translation either, Hugo renders an empty string.
 
-While translating a Hugo website, it can be helpful to have a visual indicator of missing translations. The [`enableMissingTranslationPlaceholders`][] configuration setting will flag all untranslated strings with the placeholder `[i18n] identifier`, where `identifier` is the id of the missing translation.
+While translating a Hugo website, it can be helpful to have a visual indicator of missing translations. When you enable the [`enableMissingTranslationPlaceholders`][] configuration setting, Hugo replaces each string that has no translation for the current language with the placeholder `[i18n] identifier`, where `identifier` is the id of the missing translation.
 
 > [!NOTE]
-> Hugo will generate your website with these missing translation placeholders. It might not be suitable for production environments.
+> Hugo publishes these placeholders. Do not enable this setting for production builds.
 
-To fill in missing content translations with pages from other languages, use the [`lang.Merge`][] function.
+To fill in missing content translations with pages from other languages, see [fill in missing content][], or use the [`lang.Merge`][] function to fill in a single page collection.
 
 To track down missing translation strings, run Hugo with the `--printI18nWarnings` flag:
 
@@ -395,7 +370,7 @@ To support Multilingual mode in your themes, some considerations must be taken f
 - Come from the built-in `.Permalink` or `.RelPermalink`
 - Be constructed with the [`urls.RelLangURL`][] or [`urls.AbsLangURL`][] function, or be prefixed with `{{ .LanguagePrefix }}`
 
-If there is more than one language defined, the `LanguagePrefix` method will return `/en` (or whatever the current language is). If not enabled, it will be an empty string (and is therefore harmless for single-language Hugo websites).
+In a multilingual project, the `LanguagePrefix` method returns the language prefix of the current site, such as `/en`. It returns an empty string in a monolingual project, and for the default language unless you set `defaultContentLanguageInSubdir` to `true`.
 
 ## Generate multilingual content
 
@@ -426,6 +401,7 @@ hugo new content content/de/post/test.md
 [configuration directory]: /configuration/introduction/#configuration-directory
 [configure languages]: /configuration/languages/
 [example menu template]: /templates/menu/#example
+[fill in missing content]: /content-management/content-dimensions/#fill-in-missing-content
 [front matter]: /content-management/menus/#define-in-front-matter
 [lang.FormatAccounting]: /functions/lang/formataccounting/
 [lang.FormatCurrency]: /functions/lang/formatcurrency/

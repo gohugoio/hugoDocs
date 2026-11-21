@@ -30,9 +30,21 @@ The table below details the supported glob pattern syntax and its matching behav
 The matching logic follows these rules:
 
 - Standard wildcard (`*`) matches any character except for a delimiter.
-- Super wildcard (`**`) matches any character including delimiters, but when placed between two delimiters it requires at least one intervening character; it does not match zero directories.
+- Super wildcard (`**`) matches any character including delimiters, but when placed between two delimiters it requires at least one intervening character. It does not match zero directories.
 - Single character (`?`) matches exactly one character, excluding delimiters.
 - Negation (`!`) matches any character except those specified in a list or range when used inside brackets.
 - Character ranges (`[a-z]`) match any single character within the specified range.
 
-The delimiter is a slash (`/`), except when matching semantic version strings, where the delimiter is a dot (`.`).
+The delimiter is a slash (`/`), except when matching version names, where the delimiter is a dot (`.`).
+
+## Glob slices
+
+{{% glossary-term "glob slice" %}}
+
+## Dimension matchers
+
+{{% glossary-term "dimension matcher" %}}
+
+A dimension matcher also accepts [comparisons][] such as `>= v2.0.0`.
+
+[comparisons]: /content-management/content-dimensions/#comparisons

@@ -11,7 +11,7 @@ Use the `cascade` key in your project configuration to pass values down to pages
 
 {{% glossary-term "cascade" %}}
 
-A cascade can set any [front matter field][], such as `layout`, `outputs`, or `sites`. Use the `params` key to cascade custom page parameters.
+A cascade can set any [front matter field][], such as `layout`, `outputs`, or `sites`. Use the `params` key to cascade custom page parameters, and the `sites` key to [assign content to sites][].
 
 Hugo supports two forms: a map form for a single cascade, and an array form for applying different values to different subsets of pages. Both forms support the [`target`](#target) key. You can also [define a cascade in front matter][].
 
@@ -58,5 +58,19 @@ path = '{/articles,/articles/**}'
 languages = '{en,de}'
 {{< /code-toggle >}}
 
+## Sites
+
+To assign pages to [sites](g), cascade the `sites` field. For example, this configuration publishes the `articles` section and its descendants to every language:
+
+{{< code-toggle file=hugo >}}
+[cascade.sites.matrix]
+languages = '**'
+[cascade.target]
+path = '{/articles,/articles/**}'
+{{< /code-toggle >}}
+
+Do not confuse the `sites` key with the `target.sites` key. The `sites` key determines the sites that Hugo publishes the pages to. The `target.sites` key limits the cascade to the pages in the selected sites.
+
+[assign content to sites]: /content-management/content-dimensions/#assign-content-to-sites
 [define a cascade in front matter]: /content-management/front-matter/#cascade-1
 [front matter field]: /content-management/front-matter/#fields

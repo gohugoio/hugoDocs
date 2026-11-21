@@ -197,7 +197,7 @@ Methods|Functions|Shortcodes
 
 Specify the logical path of the page, such as `/posts/my-post` for the page backed by `content/posts/My Post.md`. You cannot find a page by its URL. For example, if you set the `slug` field in front matter to `my-first-post`, the path `/posts/my-first-post` does not find the page.
 
-To find a page in a different language, use the `lang` option with the `Ref` and `RelRef` methods, functions, and shortcodes, or query the [`Sites`][] object.
+To find a page in a different language, use the `lang` option with the `Ref` and `RelRef` methods, functions, and shortcodes, or query the [`Sites`][] object. To find the variants of the current page in other languages, versions, or roles, use the [`Rotate`][] method.
 
 ### File paths
 
@@ -317,7 +317,7 @@ Identifier|Example
 
 Hugo does not recognize a role or version name without the prefix. You can combine identifiers in a single file name. For example, `about._version_v1.0.0_.de.md` assigns the file to version `v1.0.0` in German.
 
-[Template file names][] use the same identifiers.
+[Template file names][] use the same identifiers. To assign files to sites in other ways, such as with front matter or mounts, see [content dimensions][].
 
 [Template file names]: /templates/lookup-order/#file-names
 [`Ancestors`]: /methods/page/ancestors/
@@ -330,6 +330,7 @@ Hugo does not recognize a role or version name without the prefix. You can combi
 [`Permalink`]: /methods/page/permalink/
 [`RegularPagesRecursive`]: /methods/page/regularpagesrecursive/
 [`RelPermalink`]: /methods/page/relpermalink/
+[`Rotate`]: /methods/page/rotate/
 [`Shortcode.Ref`]: /methods/shortcode/ref/
 [`Shortcode.RelRef`]: /methods/shortcode/relref/
 [`Site.GetPage`]: /methods/site/getpage/
@@ -344,6 +345,7 @@ Hugo does not recognize a role or version name without the prefix. You can combi
 [`urls.Ref`]: /functions/urls/ref/
 [`urls.RelRef`]: /functions/urls/relref/
 [build options]: /content-management/build-options/#headless-page
+[content dimensions]: /content-management/content-dimensions/#assign-content-to-sites
 [embedded link render hook]: /render-hooks/links/#embedded-render-hook
 [non-spacing marks]: https://www.compart.com/en/unicode/category/Mn
 [permalinks]: /configuration/permalinks/
