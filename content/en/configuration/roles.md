@@ -31,11 +31,11 @@ defaultContentRoleInSubdir = false
 Use the following setting to define how Hugo orders roles.
 
 `weight`
-: (`int`) The role [weight](g). When set to a non-zero value, this is the primary sort criteria for this role.
+: (`int`) The role [weight](g). When set to a non-zero value, this is the primary sort criterion for this role.
 
 ## Sort order
 
-Hugo sorts roles by weight in ascending order, then lexicographically in ascending order. This affects build order and complement selection.
+Hugo sorts roles by weight in ascending order, then lexicographically in ascending order. This affects build order, complement selection, and comparisons in a [dimension matcher](g).
 
 ## Example
 
