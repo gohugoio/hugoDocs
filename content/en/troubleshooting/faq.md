@@ -9,15 +9,6 @@ Hugo's [forum][] is an active community of users and developers who answer quest
 
 New users ask these questions most often.
 
-An error message indicates that a feature is not available. Why?
-: When you attempt to use a feature that is not available in the edition that you installed, Hugo throws this error:
-
-  ```text
-  this feature is not available in your current Hugo version
-  ```
-
-  To resolve the error, [install][] a different edition.
-
 Why do I see "Page Not Found" when visiting the home page?
 : Check the front matter of the `content/_index.md` file:
 
@@ -101,7 +92,6 @@ For other questions, visit the forum.
 [`Store`]: /methods/page/store/
 [environment variables]: /configuration/introduction/#environment-variables
 [forum]: https://discourse.gohugo.io
-[install]: /installation/
 [shortcode notation]: /content-management/shortcodes/#notation
 [page bundles]: /content-management/organization/#page-bundles
 [pagination]: /templates/pagination/
