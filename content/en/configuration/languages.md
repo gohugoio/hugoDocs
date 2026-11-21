@@ -67,7 +67,7 @@ In the above, `en` is the [language key](#language-keys).
 
 ## Sort order
 
-Hugo sorts languages by weight in ascending order, then lexicographically in ascending order. This affects build order and complement selection.
+Hugo sorts languages by weight in ascending order, then lexicographically in ascending order. This affects build order, complement selection, and comparisons in a [dimension matcher](g).
 
 ## Localized settings
 
