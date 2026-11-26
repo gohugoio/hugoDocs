@@ -1,9 +1,13 @@
 ---
 title: Configure output formats
 linkTitle: Output formats
-description: Configure output formats.
+description: Configure the output formats that Hugo can render for each page.
 keywords: []
 ---
+
+## Usage
+
+The `outputFormats` key defines the output formats that Hugo can render.
 
 {{% glossary-term "output format" %}}
 
@@ -30,11 +34,13 @@ This is the default output format configuration in tabular form:
   "ugly"
 >}}
 
-## Default configuration
+## Settings
 
-This is the default configuration that matches the table above:
+This is the default configuration, matching the table above:
 
 {{< code-toggle config=outputFormats />}}
+
+Each output format accepts these settings:
 
 `baseName`
 : (`string`) The base name of the published file. Default is `index`.
@@ -43,7 +49,9 @@ This is the default configuration that matches the table above:
 : (`bool`) Whether to classify the output format as HTML. This value determines when Hugo injects the LiveReload script and, together with [`permalinkable`](#permalinkable), whether Hugo generates [alias redirects][]. Default is `false`.
 
 `isPlainText`
-: (`bool`) Whether to treat the output of templates for this output format as plain text instead of HTML. Set this to `true` for output formats where HTML escaping would corrupt the output, such as JSON or CSV. Default is `false`. The table below shows how the setting affects templates.
+: (`bool`) Whether to treat the output of templates for this output format as plain text instead of HTML. Set this to `true` for output formats where HTML escaping would corrupt the output, such as JSON or CSV. Default is `false`.
+
+  This table shows how the setting affects templates:
 
   Effect|`false`|`true`
   :--|:--|:--
@@ -55,13 +63,13 @@ This is the default configuration that matches the table above:
   To print a value from a trusted source without escaping it, declare it safe. See [safe types][] for details.
 
 `mediaType`
-: (`string`) The [media type](g) of the published file. This must match one of the [configured media types][].
+: (`string`) The [media type](g) of the published file. This must match one of the [media types][].
 
 `notAlternative`
 : (`bool`) Whether to exclude this output format from the values returned by the [`AlternativeOutputFormats`][] method on a `Page` object. Default is `false`.
 
 `noUgly`
-: (`bool`) Whether to disable ugly URLs for this output format when [`uglyURLs`][] are enabled in your project configuration. Default is `false`.
+: (`bool`) Whether to disable ugly URLs for this output format when [`uglyURLs`][] is `true` in your project configuration. Default is `false`.
 
 `path`
 : (`string`) The first segment of the [publication path](g) and URL path for this output format. For example, if you set `path` to `feeds`, Hugo publishes the page with URL path `/posts/post-1/` to `feeds/posts/post-1/index.html` in this output format. If omitted, Hugo uses the same publication path as the other output formats of the page.
@@ -73,7 +81,7 @@ This is the default configuration that matches the table above:
 : (`string`) The protocol (scheme) of the URL for this output format. For example, `https://` or `webcal://`. Default is the scheme of the [`baseURL`][] parameter in your project configuration, typically `https://`.
 
 `rel`
-: (`string`) The relationship of the output format to the current page. Hugo uses this property to determine the [canonical output format](g) of the current page. For the predefined `html` output format, the default value is `canonical`. For all other predefined output formats, the default value is `alternate`.
+: (`string`) The relationship of the output format to the current page. Hugo uses this property to determine the [canonical output format](g) of the current page. The predefined output formats have different default values, such as `canonical` for the `html` output format and `alternate` for the `json` and `rss` output formats. Default is `alternate` for output formats that you create.
 
 `root`
 : (`bool`) Whether to publish files to the root of the `public` directory. Default is `false`.
@@ -102,14 +110,12 @@ When you modify a default output format, you only need to define the properties 
 You can create new output formats as needed. For example, follow these steps to create an output format for Atom feeds.
 
 Step 1
-: Each output format requires a media type. Atom feeds use `application/atom+xml`, which is not one of the [default media types][], so create it first.
+: Each output format requires a media type. Atom feeds use `application/atom+xml`, which is not one of the default [media types][], so create it first.
 
   {{< code-toggle file=hugo >}}
   [mediaTypes.'application/atom+xml']
   suffixes = ['atom']
   {{< /code-toggle >}}
-
-  See [configure media types][] for more information.
 
 Step 2
 : Create a new output format:
@@ -193,10 +199,8 @@ Each output format requires a template. Include the output format name in the te
 [`text/template`]: https://pkg.go.dev/text/template
 [`uglyURLs`]: /configuration/ugly-urls/
 [alias redirects]: /content-management/urls/#aliases
-[configure media types]: /configuration/media-types/
 [configure outputs]: /configuration/outputs/
-[configured media types]: /configuration/media-types/
-[default media types]: /configuration/media-types/
 [embedded RSS template]: <{{% eturl rss %}}>
+[media types]: /configuration/media-types/
 [safe types]: /quick-reference/data-types/#safe-types
 [template lookup order]: /templates/lookup-order/

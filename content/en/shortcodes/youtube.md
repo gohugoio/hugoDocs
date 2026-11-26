@@ -9,15 +9,7 @@ keywords: []
 
 The `youtube` shortcode embeds the YouTube video with the given ID. The ID is the value of the `v` query parameter in the video's URL. For example, the ID of the video at `https://www.youtube.com/watch?v=0RKpf3rK57I` is `0RKpf3rK57I`.
 
-Adjust the privacy settings for this shortcode in your project configuration. These are the default settings:
-
-{{< code-toggle config=privacy.youTube />}}
-
-`disable`
-: (`bool`) Whether to disable the shortcode. Default is `false`.
-
-`privacyEnhanced`
-: (`bool`) Whether to block YouTube from storing information about visitors to your site unless the visitor plays the embedded video. Default is `false`.
+To disable the shortcode, or to enable privacy-enhanced mode, use the [`privacy.youTube`][] settings in your project configuration.
 
 > [!TIP]
 > To override Hugo's embedded `youtube` shortcode, copy the [source code][] to a file with the same name in the `layouts/_shortcodes` directory.
@@ -81,4 +73,5 @@ Your browser displays this:
 
 {{< youtube id=0RKpf3rK57I start=30 end=60 loading=lazy >}}
 
+[`privacy.youTube`]: /configuration/privacy/#youtubedisable
 [source code]: <{{% eturl youtube %}}>

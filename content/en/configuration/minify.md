@@ -1,17 +1,146 @@
 ---
 title: Configure minify
 linkTitle: Minify
-description: Configure minify.
+description: Configure how Hugo minifies CSS, HTML, JavaScript, JSON, SVG, and XML.
 keywords: []
 ---
 
+## Usage
+
+The `minify` key controls how Hugo minifies CSS, HTML, JavaScript, JSON, SVG, and XML when you call the [`resources.Minify`][] function, and whether Hugo minifies the rendered output when you build your project. To minify the rendered output, set `minifyOutput` to `true` or build your project with the `--minify` flag. Hugo uses the [`tdewolff/minify`][] package to minify these formats.
+
+## Settings
+
+This is the default configuration, excluding the [`tdewolff`](#tdewolff) key described in its own section:
+
+{{< code-toggle file=hugo >}}
+[minify]
+disableCSS = false
+disableHTML = false
+disableJS = false
+disableJSON = false
+disableSVG = false
+disableXML = false
+minifyOutput = false
+{{< /code-toggle >}}
+
+`disableCSS`
+: (`bool`) Whether to disable minification of CSS. Default is `false`.
+
+`disableHTML`
+: (`bool`) Whether to disable minification of HTML. Default is `false`.
+
+`disableJS`
+: (`bool`) Whether to disable minification of JavaScript. Default is `false`.
+
+`disableJSON`
+: (`bool`) Whether to disable minification of JSON. Default is `false`.
+
+`disableSVG`
+: (`bool`) Whether to disable minification of SVG. Default is `false`.
+
+`disableXML`
+: (`bool`) Whether to disable minification of XML. Default is `false`.
+
+`minifyOutput`
+: (`bool`) Whether to minify the rendered output when you build your project, equivalent to building your project with the `--minify` flag. Default is `false`.
+
+### Tdewolff
+
+The `tdewolff` key configures the minifier for each format. The settings for each format correspond to the options of the `tdewolff/minify` package.
+
+#### CSS
+
 This is the default configuration:
 
-{{< code-toggle config=minify />}}
+{{< code-toggle config=minify.tdewolff.css />}}
 
-See the documentation for the [`tdewolff/minify`][] package for details, but note the following:
+`precision`
+: (`int`) The number of significant digits to keep in numbers. Set to `0` to keep every digit. Default is `0`.
 
-- `css.inline` is for internal use. Changing this setting has no effect.
-- `html.keepConditionalComments` has been deprecated. Use `html.keepSpecialComments` instead.
+`version`
+: (`int`) The CSS version of the output. Set to `0` to use the latest version. Default is `0`.
 
+#### HTML
+
+This is the default configuration:
+
+{{< code-toggle config=minify.tdewolff.html />}}
+
+`keepComments`
+: (`bool`) Whether to keep all comments. Default is `false`.
+
+`keepDefaultAttrVals`
+: (`bool`) Whether to keep attributes whose value is the default value, such as `type="text/javascript"` on a `script` element. Default is `true`.
+
+`keepDocumentTags`
+: (`bool`) Whether to keep the `html`, `head`, and `body` tags. Default is `true`.
+
+`keepEndTags`
+: (`bool`) Whether to keep end tags that HTML allows you to omit, such as `</p>`. Default is `true`.
+
+`keepQuotes`
+: (`bool`) Whether to keep the quotation marks around attribute values. Default is `false`.
+
+`keepSpecialComments`
+: (`bool`) Whether to keep special comments, such as server-side includes and conditional comments. Default is `true`.
+
+`keepWhitespace`
+: (`bool`) Whether to keep whitespace between inline elements. The minifier still collapses multiple whitespace characters into one. Default is `false`.
+
+`templateDelims`
+: (`[]string`) The opening and closing delimiters of template actions, such as `['{{', '}}']`. The minifier does not change content within these delimiters, and it keeps the whitespace around them.
+
+#### JavaScript
+
+This is the default configuration:
+
+{{< code-toggle config=minify.tdewolff.js />}}
+
+`keepVarNames`
+: (`bool`) Whether to keep variable names instead of shortening them. Default is `false`.
+
+`precision`
+: (`int`) The number of significant digits to keep in numbers. Set to `0` to keep every digit. Default is `0`.
+
+`version`
+: (`int`) The ECMAScript version of the output, such as `2015` or `2022`. Set to `0` to use the latest version. Default is `2022`.
+
+#### JSON
+
+This is the default configuration:
+
+{{< code-toggle config=minify.tdewolff.json />}}
+
+`keepNumbers`
+: (`bool`) Whether to keep numbers as written instead of minifying them, such as `1.2345e3` instead of `1234.5`. Default is `false`.
+
+`precision`
+: (`int`) The number of significant digits to keep in numbers. Set to `0` to keep every digit. Default is `0`.
+
+#### SVG
+
+This is the default configuration:
+
+{{< code-toggle config=minify.tdewolff.svg />}}
+
+`keepComments`
+: (`bool`) Whether to keep comments. Default is `false`.
+
+`keepNamespaces`
+: (`[]string`) The XML namespace prefixes to keep, in addition to the `xlink` prefix, which the minifier always keeps. The minifier removes the declarations of other namespace prefixes, and the attributes that use them.
+
+`precision`
+: (`int`) The number of significant digits to keep in numbers. Set to `0` to keep every digit. Default is `0`.
+
+#### XML
+
+This is the default configuration:
+
+{{< code-toggle config=minify.tdewolff.xml />}}
+
+`keepWhitespace`
+: (`bool`) Whether to keep whitespace between elements. The minifier still collapses multiple whitespace characters into one. Default is `false`.
+
+[`resources.Minify`]: /functions/resources/minify/
 [`tdewolff/minify`]: https://github.com/tdewolff/minify

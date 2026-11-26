@@ -1,9 +1,13 @@
 ---
 title: Configure ugly URLs
 linkTitle: Ugly URLs
-description: Configure ugly URLs.
+description: Configure Hugo to generate ugly URLs for every section or for specific sections.
 keywords: []
 ---
+
+## Usage
+
+The `uglyURLs` key determines whether Hugo generates ugly URLs.
 
 {{% glossary-term "ugly url" %}} For example:
 
@@ -17,17 +21,25 @@ In its default configuration, Hugo generates [pretty URLs](g). For example:
 https://example.org/section/article/
 ```
 
+## Settings
+
 This is the default configuration:
 
 {{< code-toggle config=uglyURLs />}}
 
-To generate ugly URLs for the entire site:
+With the default value, Hugo generates pretty URLs for every section.
+
+Set the value to a `bool` to apply the setting to every section, or to a map of section names to `bool` values to apply the setting to specific sections.
+
+## Examples
+
+To generate ugly URLs for every section:
 
 {{< code-toggle file=hugo >}}
 uglyURLs = true
 {{< /code-toggle >}}
 
-To generate ugly URLs for specific sections of your site:
+To generate ugly URLs for specific sections:
 
 {{< code-toggle file=hugo >}}
 [uglyURLs]

@@ -1402,7 +1402,6 @@ config:
     targets: null
     workers: 10
   disableAliases: false
-  disableDefaultLanguageRedirect: false
   disableDefaultSiteRedirect: false
   disableHugoGeneratorInject: false
   disableKinds: null
@@ -1452,11 +1451,6 @@ config:
       hint: photo
       quality: 60
     bgColor: ffffff
-    exif:
-      disableDate: false
-      disableLatLong: false
-      excludeFields: GPS|Exif|Exposure[M|P|B]|Contrast|Resolution|Sharp|JPEG|Metering|Sensing|Saturation|ColorSpace|Flash|WhiteBalance
-      includeFields: ''
     firstFrameOnly: false
     jpeg:
       quality: 75
@@ -1796,12 +1790,10 @@ config:
     minifyOutput: false
     tdewolff:
       css:
-        inline: false
         precision: 0
         version: 0
       html:
         keepComments: false
-        keepConditionalComments: false
         keepDefaultAttrVals: true
         keepDocumentTags: true
         keepEndTags: true
@@ -2249,6 +2241,7 @@ config:
     fields:
       content: 1
       description: 2
+      headings: 3
       keywords: 3
       summary: 2
       title: 5

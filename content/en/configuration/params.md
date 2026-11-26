@@ -1,11 +1,13 @@
 ---
 title: Configure params
 linkTitle: Params
-description: Create custom site parameters.
+description: Configure custom site parameters that you can access from your templates.
 keywords: []
 ---
 
-Use the `params` key for custom parameters:
+## Usage
+
+Use the `params` key to define custom site parameters:
 
 {{< code-toggle file=hugo >}}
 baseURL = 'https://example.org/'
@@ -27,55 +29,20 @@ Access the custom parameters from your templates using the [`Params`][] method o
 
 Key names should use camelCase or snake_case. While TOML, YAML, and JSON allow kebab-case keys, they are not valid [identifiers](g) and cannot be used when [chaining](g) identifiers.
 
-For example, you can do either of these:
+For example, you can chain camelCase and snake_case keys:
 
 ```go-html-template
 {{ site.Params.camelCase.foo }}
 {{ site.Params.snake_case.foo }}
 ```
 
-But you cannot do this:
+You cannot chain a kebab-case key:
 
 ```go-html-template
 {{ site.Params.kebab-case.foo }}
 ```
 
-## Multilingual projects
-
-For multilingual projects, create a `params` key under each language:
-
-{{< code-toggle file=hugo >}}
-baseURL = 'https://example.org/'
-defaultContentLanguage = 'en'
-
-[languages.de]
-direction = 'ltr'
-label = 'Deutsch'
-locale = 'de-DE'
-title = 'Projekt Dokumentation'
-weight = 1
-
-[languages.de.params]
-subtitle = 'Referenz, Tutorials und Erklärungen'
-
-[languages.de.params.contact]
-email = 'info@de.example.org'
-phone = '+49 30 1234567'
-
-[languages.en]
-direction = 'ltr'
-label = 'English'
-locale = 'en-US'
-title = 'Project Documentation'
-weight = 2
-
-[languages.en.params]
-subtitle = 'Reference, Tutorials, and Explanations'
-
-[languages.en.params.contact]
-email = 'info@example.org'
-phone = '+1 206-555-1212'
-{{< /code-toggle >}}
+You can define these settings separately for each language, as described in [localized settings][].
 
 ## Namespacing
 
@@ -87,13 +54,14 @@ background = '#efefef'
 font = '#222222'
 {{< /code-toggle >}}
 
-To access the module settings:
+Access the module settings from a template:
 
 ```go-html-template
-{{ $cfg := site.Params.module.mymodule }}
+{{ $cfg := site.Params.modules.myModule }}
 
 {{ $cfg.colors.background }} → #efefef
 {{ $cfg.colors.font }} → #222222
 ```
 
 [`Params`]: /methods/site/params/
+[localized settings]: /configuration/languages/#localized-settings

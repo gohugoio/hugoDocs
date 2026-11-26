@@ -12,7 +12,7 @@ params:
 
 ## Usage
 
-The `SearchClient` method on a `Site` object returns the embedded JavaScript search client [resource](g) for the given site, or `nil` if [search][] is disabled.
+The `SearchClient` method on a `Site` object returns the embedded JavaScript search client [resource](g) for the given site, or `nil` if you have not enabled search in your [search configuration][].
 
 > [!NOTE]
 > Built-in search is experimental. The feature is here to stay, but the configuration settings and JavaScript client API may change before stabilizing.
@@ -25,38 +25,162 @@ The module exports a `createSearch` function that returns a client object with t
 : Loads `meta.json` for that site. Calling `search` also initializes the client if needed.
 
 `search`
-: Runs a query against the index and returns a promise resolving to an object with `total` and `results` properties. Accepts a query string and an optional options object (`limit`, `offset`, `filters`, and `groupByPage`).
+: Runs a query against the index and returns a promise resolving to an object with `total` and `results` properties. Accepts a query string and an optional options object with `limit`, `offset`, `filters`, and `groupByPage` properties. The `limit` property defaults to `20`, and the `offset` property defaults to `0`.
+
+  The index contains one record for each page. When you enable the [`fragments`][] setting, it also contains one record for each section of a page. Each record has these properties:
+
+  Property|Type|Description
+  :--|:--|:--
+  `anchor`|`string`|The `id` attribute of the section heading, or an empty string for a page record.
+  `hierarchy`|`[]string`|The combined values of `pageCrumbs` and `localCrumbs`.
+  `id`|`int`|The record identifier.
+  `localCrumbs`|`[]string`|The text of the section heading and its enclosing headings, or an empty slice for a page record.
+  `pageCrumbs`|`[]string`|The link titles of the page's ancestor sections, excluding the home page, followed by the page's link title.
+  `pageId`|`int`|The page identifier.
+  `pageUrl`|`string`|The relative permalink of the page.
+  `score`|`float`|The relevance score.
+  `snippet`|`string`|A plain text excerpt of the record.
+  `title`|`string`|The page title for a page record, or the text of the section heading for a section record.
+  `url`|`string`|The relative permalink of the page, followed by the anchor for a section record.
+
+  The `snippet` property is an excerpt of about 160 characters that Hugo creates when it builds the index. The excerpt does not depend on the query, and Hugo creates it regardless of the [`fields`][] setting. For a page record, Hugo uses the first of these that is not empty: the page description, the page summary, or the beginning of the content. When you enable the `fragments` setting, Hugo uses the first of these that is not empty: the page description, the content before the first heading, or the page summary. For a section record, Hugo uses the beginning of the section, or the page description or summary if the section is empty.
+
+  By default, each result is a matching record, and the `limit`, `offset`, and `total` properties count records. When you enable the `fragments` setting, a page can have more than one matching record. Set `groupByPage` to `true` to group the matching records by page. Each result is then an object with `pageId`, `url`, `hierarchy`, `score`, and `hits` properties, where `hits` contains the matching records for the page, and the `limit`, `offset`, and `total` properties count pages instead of records.
 
 `filters`
 : Returns a promise resolving to the available facet values and document counts when `facets` are configured.
 
 ## Examples
 
-This example exposes the current site's search client URL on an HTML element so a single shared JavaScript bundle can load the matching language client at runtime:
+This example adds a search input to every page, and renders matching results below the input as a visitor types. Each site has its own search client, preconfigured with the site's language and index path. Instead of building a separate JavaScript bundle for each site, the example stores the URL of the current site's search client in an HTML data attribute.
 
-```go-html-template {file="layouts/_partials/search.html"}
-{{ with site.SearchClient }}
-  {{ $client := . }}
-  {{ if not hugo.IsDevelopment }}
-    {{ $client = $client | minify | fingerprint }}
+Step 1
+: Enable search in your project configuration. The [search settings][] also control which pages Hugo indexes and how Hugo ranks the results:
+
+  {{< code-toggle file=hugo copy=true >}}
+  [search]
+  enable = true
+  {{< /code-toggle >}}
+
+Step 2
+: Create a _partial_ template to render the search input and the results container:
+
+  ```go-html-template {file="layouts/_partials/search.html" copy=true}
+  {{ with site.SearchClient }}
+    {{ $client := . }}
+    {{ if not hugo.IsDevelopment }}
+      {{ $client = $client | minify | fingerprint }}
+    {{ end }}
+    <input type="search" data-search-client="{{ $client.RelPermalink }}" placeholder="Search" aria-label="Search" aria-controls="search-results" autocomplete="off">
+    <div id="search-results" aria-live="polite"></div>
   {{ end }}
-  <input type="search" data-search-client="{{ $client.RelPermalink }}" placeholder="Search">
-{{ end }}
-```
+  ```
 
-Loading the client on demand with a dynamic `import()` statement:
+Step 3
+: Create a JavaScript file to load the search client, run a search when the visitor pauses typing, and render the results. The file ignores results from a search that finishes after a newer search starts:
 
-```js {file="assets/js/main.js"}
-const input = document.querySelector('[data-search-client]');
-if (input) {
-  const { createSearch } = await import(input.dataset.searchClient);
-  const client = createSearch();
-  const { results } = await client.search('shortcodes', { limit: 10 });
-}
-```
+  ```js {file="assets/js/main.js" copy=true}
+  const input = document.querySelector('[data-search-client]');
+  const output = document.getElementById('search-results');
+
+  if (input && output) {
+    const { createSearch } = await import(input.dataset.searchClient);
+    const client = createSearch();
+
+    let timer;
+    let seq = 0;
+
+    const render = (query, total, results) => {
+      output.replaceChildren();
+      if (!query) return;
+
+      const summary = document.createElement('p');
+      summary.textContent = total
+        ? `${total} result${total === 1 ? '' : 's'} for "${query}"`
+        : `No results for "${query}"`;
+      output.append(summary);
+
+      const list = document.createElement('ul');
+      for (const r of results) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = r.url;
+        a.textContent = r.hierarchy.join(' » ') || r.title;
+        li.append(a);
+        if (r.snippet) {
+          const p = document.createElement('p');
+          p.textContent = r.snippet;
+          li.append(p);
+        }
+        list.append(li);
+      }
+      output.append(list);
+    };
+
+    const run = async () => {
+      const query = input.value.trim();
+      const current = ++seq;
+      if (!query) {
+        render('', 0, []);
+        return;
+      }
+      try {
+        const { total, results } = await client.search(query, { limit: 10 });
+        if (current === seq) render(query, total, results);
+      } catch (err) {
+        console.error(err);
+        if (current === seq) output.textContent = 'Search failed. See the console for details.';
+      }
+    };
+
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(run, 150);
+    });
+  }
+  ```
+
+Step 4
+: Create a _partial_ template to bundle the JavaScript file with the [`js.Build`][] function. The file uses a top-level `await` expression, so set the `format` option to `esm`, and load the bundle with a `module` script:
+
+  ```go-html-template {file="layouts/_partials/js.html" copy=true}
+  {{ with resources.Get "js/main.js" }}
+    {{ $opts := dict
+      "format" "esm"
+      "minify" (not hugo.IsDevelopment)
+      "sourceMap" (cond hugo.IsDevelopment "linked" "none")
+    }}
+    {{ with . | js.Build $opts }}
+      {{ if hugo.IsDevelopment }}
+        <script type="module" src="{{ .RelPermalink }}"></script>
+      {{ else }}
+        {{ with . | fingerprint }}
+          <script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  ```
+
+Step 5
+: Call both _partial_ templates from your _base_ template:
+
+  ```go-html-template {file="layouts/baseof.html" copy=true}
+  <head>
+    {{ partial "js.html" . }}
+  </head>
+  <body>
+    {{ partial "search.html" . }}
+    {{ block "main" . }}{{ end }}
+  </body>
+  ```
 
 > [!TIP]
 > The search on this documentation site uses Hugo's built-in search. Try it in the header, or see the [Hugo documentation search implementation][] for a working example using Alpine.js.
 
 [Hugo documentation search implementation]: https://github.com/gohugoio/hugoDocs/blob/master/assets/js/alpinejs/data/search.js
-[search]: /configuration/search/
+[`fields`]: /configuration/search/#fields
+[`fragments`]: /configuration/search/#fragments
+[`js.Build`]: /functions/js/build/
+[search configuration]: /configuration/search/#enable
+[search settings]: /configuration/search/
