@@ -9,8 +9,6 @@ params:
     signatures: ['images.QR TEXT [OPTIONS]']
 ---
 
-{{< new-in 0.141.0 />}}
-
 ## Usage
 
 The `images.QR` function returns an image resource containing a [QR code][] encoded from the given text using the specified options. These factors determine the size of the generated image:

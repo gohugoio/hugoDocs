@@ -5,8 +5,6 @@ description: Embed an X post in your content using the x shortcode.
 keywords: []
 ---
 
-{{< new-in 0.141.0 />}}
-
 ## Usage
 
 The `x` shortcode embeds the X post with the given user name and ID. Both values appear in the post's URL. For example, the user name of the post at `https://x.com/SanDiegoZoo/status/1453110110599868418` is `SanDiegoZoo`, and the ID is `1453110110599868418`.

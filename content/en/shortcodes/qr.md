@@ -5,8 +5,6 @@ description: Insert a QR code into your content using the qr shortcode.
 keywords: []
 ---
 
-{{< new-in 0.141.0 />}}
-
 ## Usage
 
 The `qr` shortcode encodes the given text into a [QR code][] using the specified options and renders the resulting image. Pass the text with the `text` argument, or place it between the opening and closing shortcode tags.

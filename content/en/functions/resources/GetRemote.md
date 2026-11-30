@@ -23,10 +23,6 @@ The following sections describe error handling, remote data, caching, and securi
 
 Use the [`try`][] statement to capture HTTP request errors. If you do not handle the error, Hugo fails the build.
 
-{{< new-in 0.141.0 >}}
-The `Err` method on the returned resource was removed in v0.141.0. Use the `try` statement instead.
-{{< /new-in >}}
-
 > [!NOTE]
 > Hugo does not classify an HTTP response with status code 404 as an error. In this case the `resources.GetRemote` function returns `nil`.
 

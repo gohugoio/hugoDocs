@@ -9,8 +9,6 @@ params:
     signatures: ['try EXPR']
 ---
 
-{{< new-in 0.141.0 />}}
-
 ## Usage
 
 The `try` function returns a `TryValue` object after evaluating the given expression. It is a non-standard extension to Go's [`text/template`][] package that handles errors within templates, similar to the `try-catch` constructs in other programming languages.

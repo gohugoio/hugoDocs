@@ -26,7 +26,6 @@ The `images.Text` function returns an image filter that adds text to an image. H
 The `images.Text` function accepts an options map. None of the options are required, but you should set the `size` to a reasonable percentage of the image height.
 
 `alignx`
-: {{< new-in 0.141.0 />}}
 : (`string`) The horizontal alignment of the text relative to the [horizontal offset](#x), one of `left`, `center`, or `right`. Default is `left`.
 
 `aligny`

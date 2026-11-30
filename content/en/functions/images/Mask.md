@@ -9,8 +9,6 @@ params:
     signatures: [images.Mask RESOURCE]
 ---
 
-{{< new-in 0.141.0 />}}
-
 ## Usage
 
 The `images.Mask` function returns an image filter that applies a mask to an image. The `RESOURCE` argument is the mask image, which can be a [global resource](g), a [page resource](g), or a [remote resource](g).
