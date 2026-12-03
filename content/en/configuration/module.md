@@ -140,7 +140,7 @@ These are the default mounts:
 {{< code-toggle config=module.mounts />}}
 
 `source`
-: (`string`) The source directory of the mount. For the main project, this can be either project-relative or absolute. For other modules, it must be relative to the module root and must not resolve to a path outside of the module.
+: (`string`) The source directory of the mount. For the main project, this can be either project-relative or absolute, and it can be a [symbolic link][]. For other modules, it must be relative to the module root and must not resolve to a path outside of the module. In these modules, Hugo ignores the mount if the source is a symbolic link or is below a directory that is a symbolic link.
 
   {{< new-in 0.152.2 />}}
 
@@ -204,6 +204,7 @@ target = 'assets'
 [`staticDir`]: /configuration/all/#staticdir
 [`themesDir`]: /configuration/all/#themesdir
 [pinning module versions]: /hugo-modules/use-modules/#pin
+[symbolic link]: /getting-started/directory-structure/#symbolic-links
 [version query]: https://go.dev/ref/mod#version-queries
 [Git]: https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
 [Go]: https://go.dev/doc/install
