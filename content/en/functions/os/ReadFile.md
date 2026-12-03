@@ -15,6 +15,8 @@ The `os.ReadFile` function returns the contents of the file at the given `PATH`.
 
 The function returns the raw content of the file without rendering it, or an empty string if the file does not exist.
 
+{{% include "/_common/os-symbolic-links.md" %}}
+
 ## Examples
 
 These examples use a `README.md` file in the root of your project directory:

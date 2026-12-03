@@ -13,6 +13,8 @@ params:
 
 The `os.FileExists` function reports whether the file or directory at the given `PATH` exists. The function resolves the path relative to the root of your [project](g) directory, then relative to the root of each [module](g). If it does not find a matching file or directory, it resolves the path relative to the `content` directory of the [unified file system](g). A leading path separator (`/`) is optional.
 
+{{% include "/_common/os-symbolic-links.md" %}}
+
 ## Examples
 
 These examples use this content structure:

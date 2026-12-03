@@ -22,7 +22,7 @@ Hugo generates static websites, so the final output runs in the browser and inte
 
 Securing a runtime is a complex task. Hugo addresses this with sandboxing and a strict [security policy][] with default protections. These are the key features:
 
-- Virtual file system: Hugo uses a virtual file system to limit file access. Only the project, not its modules, can access files or directories outside the project root.
+- Virtual file system: Hugo uses a virtual file system to limit file access. Only the project, not its modules, can access files or directories outside the project root. Hugo does not follow [symbolic links][] that would bypass these limits.
 - Read-only access: Project components, such as templates, have read-only access to the file system, which prevents unintended changes.
 - Controlled external executables: Hugo runs external executables for features such as Asciidoctor support, but these are predefined with specific flags and are disabled by default. The security policy describes these limits.
 - No arbitrary commands: Hugo does not provide general functions that would allow you to run arbitrary operating system commands.
@@ -62,4 +62,5 @@ Adjust the security policy in your project configuration to allow or deny access
 [`resources.ExecuteAsTemplate`]: /functions/resources/executeastemplate/
 [`safe`]: /functions/safe/
 [security policy]: /configuration/security/
+[symbolic links]: /getting-started/directory-structure/#symbolic-links
 [tamper with your project's dependencies]: https://go.dev/ref/mod#authenticating

@@ -130,7 +130,7 @@ home/
             └── film-2.md
 ```
 
-You can include the shared content using mounts. In your project configuration:
+You can include the shared content using [mounts](g). In your project configuration:
 
 {{< code-toggle file=hugo >}}
 [[module.mounts]]
@@ -138,14 +138,12 @@ source = 'content'
 target = 'content'
 
 [[module.mounts]]
-source = '/home/user/shared-content'
+source = '../shared-content'
 target = 'content'
 {{< /code-toggle >}}
 
 > [!NOTE]
 > Defining a custom mount replaces the default mounting for that [component](g). To overlay an external directory on top of the project default, you must explicitly mount both.
->
-> Hugo does not follow symbolic links. If you need the functionality provided by symbolic links, use Hugo's unified file system instead.
 
 After mounting, the unified file system has this structure:
 
@@ -174,6 +172,25 @@ You can mount directories to `archetypes`, `assets`, `content`, `data`, `i18n`, 
 
 You can also mount directories from Git repositories using modules. See [details](/hugo-modules/).
 
+## Symbolic links
+
+{{% glossary-term "symbolic link" %}}
+
+Do not use symbolic links in your project or its [modules](g), including themes, other than those that a package manager creates in the `node_modules` directory. Their behavior differs between operating systems, and many tools do not show which files and directories are symbolic links. On Windows, Git may check out a symbolic link as a plain text file that contains the path of the target, and Hugo treats it as an ordinary file.
+
+To add files or directories from another location to the unified file system, mount them instead. Use a relative path for the `source` of each mount so that the configuration works on every computer.
+
+Hugo does not follow most symbolic links in a project or its modules. This prevents a module from reading files outside of itself. Hugo handles symbolic links according to these rules:
+
+- Within a mount, Hugo ignores a file or directory that is a symbolic link, and ignores everything below a directory that is a symbolic link. This applies to the project and to each module.
+- In the project configuration, the `source` of a mount can be a symbolic link or can be below a directory that is a symbolic link.
+- In a module configuration, Hugo ignores a mount if its `source` is a symbolic link or is below a directory that is a symbolic link.
+- The root directory of a module, such as a directory in the project's `themes` directory, can be a symbolic link. If a module resides within another module, such as in the `_vendor` directory of a module, the build fails if the root directory of the module, or any directory between it and the root directory of the other module, is a symbolic link.
+- When Hugo reads the configuration files or the `resources` directory of a module, it ignores symbolic links. The [`hugo mod vendor`][] command does not copy symbolic links.
+- The [`os.FileExists`][], [`os.ReadFile`][], and [`os.Stat`][] functions treat a symbolic link as a file that does not exist. The [`os.ReadDir`][] function returns an empty slice when reading a directory that is a symbolic link. When reading other directories, it includes entries for symbolic links, but other `os` functions treat these entries as paths that do not exist.
+
+Node.js tools, such as those used by the [`css.PostCSS`][] function, follow symbolic links. So do the [`css.Build`][], [`css.Sass`][], [`js.Batch`][], and [`js.Build`][] functions when they import files from outside the `assets` directory, such as files in the `node_modules` directory. In both cases, the build fails if a symbolic link resolves to a path outside of those allowed by the [`node.permissions.allowRead`][] security setting. For Node tools, Hugo performs this check only when the Node permission model is enabled.
+
 ## Theme skeleton
 
 Hugo generates a functional theme skeleton when you create a new theme. For example, this command:
@@ -200,6 +217,17 @@ Using the unified file system described above, Hugo mounts each of these directo
 
 If you are simultaneously using components from two or more modules, and there's a path collision, the first mount takes precedence.
 
+[`css.Build`]: /functions/css/build/
+[`css.PostCSS`]: /functions/css/postcss/
+[`css.Sass`]: /functions/css/sass/
+[`hugo mod vendor`]: /commands/hugo_mod_vendor/
+[`js.Batch`]: /functions/js/batch/
+[`js.Build`]: /functions/js/build/
+[`node.permissions.allowRead`]: /configuration/security/#nodepermissionsallowread
+[`os.FileExists`]: /functions/os/fileexists/
+[`os.ReadDir`]: /functions/os/readdir/
+[`os.ReadFile`]: /functions/os/readfile/
+[`os.Stat`]: /functions/os/stat/
 [asset pipelines]: /hugo-pipes/introduction/
 [build-your-project]: /getting-started/usage/#build-your-project
 [configuration-directory]: /configuration/introduction/#configuration-directory
