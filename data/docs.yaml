@@ -1554,10 +1554,8 @@ config:
         wrapStandAloneImageWithinParagraph: true
       renderHooks:
         image:
-          enableDefault: false
           useEmbedded: fallback
         link:
-          enableDefault: false
           useEmbedded: fallback
       renderer:
         hardWraps: false
