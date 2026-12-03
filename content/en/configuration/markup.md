@@ -130,7 +130,7 @@ Markdown|Replaced by|Description
 Most of the Goldmark settings above are self-explanatory, but some require explanation.
 
 `duplicateResourceFiles`
-: (`bool`) Whether to duplicate shared page resources for each language on multilingual single-host projects. See [multilingual page resources][] for details. Default is `false`.
+: (`bool`) Whether to publish each shared page resource once per language and version on single-host projects. When `false`, Hugo publishes each shared page resource once per role, and uses the embedded link and image render hooks to resolve Markdown destinations to the copy in the same role. This setting applies only to Markdown content. See [shared page resources][] for details. Default is `false`.
 
 `parser.wrapStandAloneImageWithinParagraph`
 : (`bool`) Whether to wrap image elements without adjacent content within a `p` element when rendered. This is the default Markdown behavior. Set to `false` when using an [image render hook][] to render standalone images as `figure` elements. Default is `true`.
@@ -418,8 +418,8 @@ This is the default configuration for the table of contents, applicable to Goldm
 [inserted text]: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ins
 [mark text]: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/mark
 [mathematics in Markdown]: /content-management/mathematics/
-[multilingual page resources]: /content-management/page-resources/#multilingual
 [reStructuredText]: https://docutils.sourceforge.io/rst.html
 [security policy]: /configuration/security/
+[shared page resources]: /content-management/page-resources/#shared-page-resources
 [subscript]: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/sub
 [superscript]: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/sup
