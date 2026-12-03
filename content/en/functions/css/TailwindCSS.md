@@ -54,7 +54,7 @@ The `css.TailwindCSS` function accepts an options map.
 
   Hugo does not replace imports with media queries. Hugo passes these statements to the Tailwind CSS CLI, which resolves local paths relative to the project root, not relative to the importing file.
 
-  Hugo treats an import of an external URL without the `url()` functional notation, such as `@import "https://example.org/styles.css"`, as an import of a local file. The build fails unless you set the [`skipInlineImportsNotFound`](#skipinlineimportsnotfound) option to `true`.
+  Hugo does not replace imports of external URLs, such as `@import "https://example.org/styles.css"`, and the Tailwind CSS CLI leaves them unchanged in the generated CSS code. The CLI cannot resolve a protocol-relative URL such as `@import "//example.org/styles.css"`, so use the `url()` functional notation for these imports.
 
 `importContext`
 : {{< new-in 0.165.0 />}}
@@ -67,7 +67,7 @@ The `css.TailwindCSS` function accepts an options map.
 : (`bool`) Whether to optimize the output without minifying. Default is `false`.
 
 `skipInlineImportsNotFound`
-: (`bool`) Whether to continue the build when Hugo cannot resolve an `@import` statement, preserving the original statement. The Tailwind CSS CLI then processes the statement. It leaves an import of an external URL unchanged in the generated CSS code, but the build fails if the statement references a local file that the CLI cannot find. Default is `false`.
+: (`bool`) Whether to continue the build when Hugo cannot resolve an `@import` statement, preserving the original statement. The Tailwind CSS CLI then processes the statement, and the build fails if the CLI cannot find the file. Default is `false`.
 
 ## Examples
 
