@@ -35,7 +35,6 @@ Image render hook templates receive the following [context](g):
 
   {{< code-toggle file=hugo >}}
   [markup.goldmark.parser]
-  wrapStandAloneImageWithinParagraph = false
   [markup.goldmark.parser.attribute]
   block = true
   {{< /code-toggle >}}
