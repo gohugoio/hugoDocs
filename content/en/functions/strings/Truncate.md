@@ -1,17 +1,17 @@
 ---
 title: strings.Truncate
-description: Returns the given string, truncating it to a maximum length without cutting words or leaving unclosed HTML tags.
+description: Returns the given string, truncating it to a maximum length at a word boundary without leaving unclosed HTML tags.
 keywords: []
 params:
   functions_and_methods:
     aliases: [truncate]
     returnType: any
-    signatures: ['strings.Truncate SIZE [ELLIPSIS] STRING']
+    signatures: ['strings.Truncate LENGTH [ELLIPSIS] STRING']
 ---
 
 ## Usage
 
-The `strings.Truncate` function returns the given string, truncating it to a maximum length without cutting words or leaving unclosed HTML tags. If `STRING` is longer than `SIZE` characters, the function appends `ELLIPSIS` to the result. If you omit `ELLIPSIS`, the function appends a space followed by a horizontal ellipsis.
+The `strings.Truncate` function returns the given string, truncating it to a maximum length at a word boundary without leaving unclosed HTML tags. If `STRING` is longer than `LENGTH` characters, the function appends `ELLIPSIS` to the result. If you omit `ELLIPSIS`, the function appends a space followed by a horizontal ellipsis.
 
 The return type depends on the types of `STRING` and `ELLIPSIS`. If either is of type `template.HTML`, the function returns `template.HTML`. Otherwise, it returns a `string`.
 
