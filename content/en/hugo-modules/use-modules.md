@@ -171,6 +171,7 @@ This command creates a `_vendor` directory containing copies of all imported mod
 
 - The `hugo mod vendor` command can be run from any module tree level.
 - Modules within the `themes` directory are not vendored.
+- The command does not copy [symbolic links][].
 - The `--ignoreVendorPaths` flag allows you to exclude vendored modules matching a [glob pattern](g) from specific commands.
 
 > [!NOTE]
@@ -245,4 +246,5 @@ See [configuring module mounts][] for details.
 [configuring module imports]: /configuration/module/#imports
 [configuring module mounts]: /configuration/module/#mounts
 [merge configuration settings]: /configuration/introduction/#merge-configuration-settings
+[symbolic links]: /getting-started/directory-structure/#symbolic-links
 [version query]: https://go.dev/ref/mod#version-queries
