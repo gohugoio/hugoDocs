@@ -88,7 +88,7 @@ Hugo handles these options itself, so they apply with or without a PostCSS confi
   @import url('https://fonts.googleapis.com/css?family=Open+Sans&display=swap');
   ```
 
-  Hugo treats an import of an external URL without the `url()` functional notation, such as `@import "https://example.org/styles.css"`, as an import of a local file. The build fails unless you set the [`skipInlineImportsNotFound`](#skipinlineimportsnotfound) option to `true`.
+  Hugo leaves imports of external URLs, such as `@import "https://example.org/styles.css"` or `@import "//example.org/styles.css"`, unchanged in the generated CSS code.
 
 `skipInlineImportsNotFound`
 : (`bool`) Whether to continue the build when Hugo cannot resolve an `@import` statement, preserving the original statement. Set this option to `true` to keep standard CSS imports that Hugo cannot resolve. Default is `false`.
