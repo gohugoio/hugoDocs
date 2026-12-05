@@ -5,7 +5,7 @@ keywords: []
 weight: 10
 ---
 
-You can deploy your site in one of two ways: push your source code to a Git repository and let the hosting platform build and deploy it, or build it locally and transfer the files to your host. Choose a method below, then follow the guide for your tool or platform.
+You can deploy your site by pushing source code to a Git repository, building locally and transferring the files, or building on your own server. Choose a method below, then follow the guide for your tool or platform.
 
 ## Push to a Git repository
 
@@ -31,6 +31,10 @@ Build your site on your local machine or in your own environment, then transfer 
 - [Rclone][]
 - [Rsync][]
 
+## Build on your own server
+
+Use the [Weeny Cloud guide][] to build a Hugo starter on a Linux VM and preview it over private HTTPS.
+
 [AWS Amplify]: /host-and-deploy/deploy-to-aws-amplify/
 [Azure Static Web Apps]: /host-and-deploy/deploy-to-azure-static-web-apps/
 [Cloudflare]: /host-and-deploy/deploy-to-cloudflare/
@@ -45,3 +49,4 @@ Build your site on your local machine or in your own environment, then transfer 
 [Hugo]: /host-and-deploy/deploy-with-hugo/
 [Rclone]: /host-and-deploy/deploy-with-rclone/
 [Rsync]: /host-and-deploy/deploy-with-rsync/
+[Weeny Cloud guide]: /host-and-deploy/deploy-to-weeny-cloud/
