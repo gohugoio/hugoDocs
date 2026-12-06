@@ -137,6 +137,16 @@ disableAliases = true
     name   = 'keywords'
     weight = 1
 
+[search]
+  enable    = true
+  fragments = true
+  [[search.match]]
+    kind = 'page'
+  [[search.match]]
+    path = '/quick-reference/glossary'
+  [[search.exclude]]
+    path = '{/quick-reference/emojis,/documentation}'
+
 [security]
   [security.exec]
     allow = ['^go$', '^git$', '^node$', '^tailwindcss$']
