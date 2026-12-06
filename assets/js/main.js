@@ -23,13 +23,7 @@ var debug = 0 ? console.log.bind(console, '[index]') : function () {};
 
 	// Register AlpineJS controllers.
 	{
-		// Register AlpineJS data controllers.
-		// Keep the Algolia application ID in sync with the preconnect link in
-		// layouts/_partials/layouts/head/head.html.
 		let searchConfig = {
-			index: 'hugodocs',
-			app_id: 'D1BPLZHGYQ',
-			api_key: '6df94e1e5d55d258c56f60d974d10314',
 			params: params,
 		};
 
