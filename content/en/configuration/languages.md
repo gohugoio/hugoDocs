@@ -12,7 +12,7 @@ Configure the following base settings:
 {{< code-toggle file=hugo >}}
 defaultContentLanguage = 'en'
 defaultContentLanguageInSubdir = false
-disableDefaultLanguageRedirect = false
+disableDefaultSiteRedirect = false
 disableLanguages = []
 {{< /code-toggle >}}
 
@@ -22,8 +22,9 @@ disableLanguages = []
 `defaultContentLanguageInSubdir`
 : (`bool`) Whether to publish the default content language to a subdirectory matching the [`defaultContentLanguage`](#defaultcontentlanguage). Default is `false`.
 
-`disableDefaultLanguageRedirect`
-: (`bool`) Whether to disable generation of the alias redirect for the default content language. When [`defaultContentLanguageInSubdir`](#defaultcontentlanguageinsubdir) is `true`, this setting prevents the root directory from redirecting to the language subdirectory. Conversely, when `defaultContentLanguageInSubdir` is `false`, this setting prevents the language subdirectory from redirecting to the root directory. This is superseded by the more general [`disableDefaultSiteRedirect`][] setting. Default is `false`.
+`disableDefaultSiteRedirect`
+: {{< new-in 0.154.5 />}}
+: (`bool`) Whether to disable generation of the alias redirect to the [default site](g). When [`defaultContentLanguageInSubdir`](#defaultcontentlanguageinsubdir), [`defaultContentRoleInSubdir`][], or [`defaultContentVersionInSubdir`][] is `true`, this prevents the root directory from redirecting to the default site's subdirectory. Conversely, when these are `false`, it prevents the subdirectories from redirecting back to the root. Default is `false`.
 
 `disableLanguages`
 : (`[]string]`) A slice of language keys representing the languages to disable during the build process. Although this is functional, consider using the [`disabled`](#disabled) key under each language instead.
@@ -124,7 +125,7 @@ weight = 2
 {{< code-toggle file=hugo >}}
 defaultContentLanguage = 'de'
 defaultContentLanguageInSubdir = true
-disableDefaultLanguageRedirect = false
+disableDefaultSiteRedirect = false
 
 [languages.de]
 contentDir = 'content/de'
@@ -190,6 +191,7 @@ public
 [`Language.Label`]: /methods/site/language/#label
 [`Title`]: /methods/site/title/
 [`dir`]: https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/dir
-[`disableDefaultSiteRedirect`]: /configuration/all/#disabledefaultsiteredirect
+[`defaultContentRoleInSubdir`]: /configuration/all/#defaultcontentroleinsubdir
+[`defaultContentVersionInSubdir`]: /configuration/all/#defaultcontentversioninsubdir
 [language keys]: /configuration/languages/#language-keys
 [translating by file name]: /content-management/multilingual/#translation-by-file-name
