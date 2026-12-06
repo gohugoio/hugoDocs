@@ -187,12 +187,16 @@ File|`Name`|`Title`|`Params.icon`
 
 Each `src` pattern has its own `:counter` for `name` and its own `:counter` for `title`, each starting at 1. Hugo increments a counter for each page resource that the pattern matches, in the order of the page resources sorted by file path.
 
-## Multilingual
+## Shared page resources
 
-A page resource without a language identifier in its file name is shared by every translation of the page. By default, with a multilingual single-host project, Hugo publishes each shared page resource once, instead of once per language.
+When a page exists in more than one [site](g), such as in more than one language, its page resources are shared by those sites. A page resource without a language identifier in its file name is shared by every translation of the page. A page resource with a language identifier, such as `c.de.jpg`, replaces a page resource with the same name for that language. If no other language has a page resource with that name, Hugo uses it in every language.
+
+To limit a page resource to a version or role, include a version or role identifier in its file name, such as `c._version_v1.0.0_.jpg` or `c._role_member_.jpg`. Unlike a language identifier, Hugo does not use it in other versions or roles. See [file names][] for details.
+
+By default, with a single-host project, Hugo publishes each shared page resource once, instead of once per language and version. If your project defines more than one role, Hugo publishes one copy per role.
 
 > [!NOTE]
-> This behavior is limited to Markdown content. Hugo copies the shared page resources of pages in other content formats to each language.
+> This behavior is limited to Markdown content. Hugo copies the shared page resources of pages in other content formats to each language and version.
 
 Consider this project configuration:
 
@@ -224,7 +228,7 @@ content/
     └── index.en.md
 ```
 
-Hugo publishes the shared page resources with the page in the default content language:
+Hugo publishes the shared page resources with the page in the [default language](g):
 
 ```tree
 public/
@@ -245,6 +249,8 @@ public/
 
 This approach reduces build times, storage requirements, bandwidth consumption, and deployment times.
 
+If your project defines more than one version, the location of the published copy can differ, but Markdown destinations still resolve to it.
+
 > [!NOTE]
 > To resolve Markdown link and image destinations to the correct location, use link and image render hooks that get the page resource with the `Get` method, and then call its `RelPermalink` method.
 >
@@ -252,7 +258,7 @@ This approach reduces build times, storage requirements, bandwidth consumption, 
 >
 > To change this behavior, set [`renderHooks.link.useEmbedded`][] or [`renderHooks.image.useEmbedded`][] to `always` or `never`.
 
-To publish shared page resources once per language, enable duplication in your project configuration:
+To publish shared page resources once per language and version, enable duplication in your project configuration:
 
 {{< code-toggle file=hugo >}}
 [markup.goldmark]
@@ -282,4 +288,5 @@ duplicateResourceFiles = true
 [content formats]: /content-management/formats/
 [embedded image render hook]: /render-hooks/images/#embedded-render-hook
 [embedded link render hook]: /render-hooks/links/#embedded-render-hook
+[file names]: /content-management/organization/#file-names
 [page bundle]: /content-management/organization/#page-bundles

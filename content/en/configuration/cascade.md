@@ -52,4 +52,18 @@ path = '{/articles,/articles/**}'
 languages = '{en,de}'
 {{< /code-toggle >}}
 
+## Sites
+
+To assign pages to [sites](g), cascade the `sites` field. For example, this configuration publishes the `articles` section and its descendants to every language:
+
+{{< code-toggle file=hugo >}}
+[cascade.sites.matrix]
+languages = '**'
+[cascade.target]
+path = '{/articles,/articles/**}'
+{{< /code-toggle >}}
+
+Do not confuse the `sites` key with the `target.sites` key. The `sites` key determines the sites that Hugo publishes the pages to. The `target.sites` key limits the cascade to the pages in the selected sites. See [content dimensions][] for details.
+
+[content dimensions]: /content-management/content-dimensions/#assign-content-to-sites
 [details]: /content-management/front-matter/#cascade-1
