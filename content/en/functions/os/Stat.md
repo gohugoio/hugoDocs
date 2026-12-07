@@ -15,6 +15,8 @@ The `os.Stat` function returns a `FileInfo` object describing the file or direct
 
 The `FileInfo` object has methods such as `IsDir`, `ModTime`, `Name`, and `Size`, as described in the [Go documentation][]. If the file or directory does not exist, the function returns `nil`.
 
+{{% include "/_common/os-symbolic-links.md" %}}
+
 ## Examples
 
 ```go-html-template
