@@ -78,8 +78,8 @@ Step 3
     # Define tool versions
     DART_SASS_VERSION: 1.108.2
     GO_VERSION: 1.27.4
-    HUGO_VERSION: 0.171.0
-    NODE_VERSION: 24.22.3
+    HUGO_VERSION: 0.171.2
+    NODE_VERSION: 26.14.0
 
     # Set the build time zone
     TZ: Europe/Oslo
