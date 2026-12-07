@@ -48,11 +48,11 @@ const groupResults = (hits, query) => {
 	return groups;
 };
 
-export const search = (Alpine, cfg) => {
+export const search = (Alpine, clientURL) => {
 	let clientPromise = null;
 	const getClient = () => {
-		if (!clientPromise && cfg.params.searchClientURL) {
-			clientPromise = import(cfg.params.searchClientURL).then(async ({ createSearch }) => {
+		if (!clientPromise && clientURL) {
+			clientPromise = import(clientURL).then(async ({ createSearch }) => {
 				const s = createSearch();
 				await s.init();
 				return s;

@@ -1,12 +1,4 @@
-{{ $searchClientURL := "" }}
-{{ with site.SearchClient }}
-	{{ if hugo.IsDevelopment }}
-		{{ $searchClientURL = .RelPermalink }}
-	{{ else }}
-		{{ $searchClientURL = (. | minify | fingerprint).RelPermalink }}
-	{{ end }}
-{{ end }}
-{{ $opts := dict "minify" true "params" (dict "isServer" hugo.IsServer "searchClientURL" $searchClientURL) }}
+{{ $opts := dict "minify" true "params" (dict "isServer" hugo.IsServer) }}
 {{ with resources.Get "js/head-early.js" | js.Build $opts }}
 	{{ partial "helpers/linkjs.html" (dict "r" . "attributes" (dict "async" "")) }}
 {{ end }}
