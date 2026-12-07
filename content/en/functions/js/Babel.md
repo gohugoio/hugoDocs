@@ -32,6 +32,8 @@ Then add the `babel` executable to the [`security.exec.allow`][] list in your pr
 allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^babel$']
 {{< /code-toggle >}}
 
+{{% include "/_common/node-pnpm.md" %}}
+
 ### File system access
 
 {{% include "/_common/node-permissions-tools.md" %}}
@@ -71,10 +73,10 @@ values but it has the same effect and is easier to document than an empty string
 This example uses Babel's environment preset to transpile JavaScript for Google Chrome version 79 or later.
 
 Step 1
-: Install the [`@babel/preset-env`][] preset, which transpiles modern JavaScript based on your target environments:
+: Install Babel's core compiler, its command-line interface, and the [`@babel/preset-env`][] preset, which transpiles modern JavaScript based on your target environments:
 
   ```sh {copy=true}
-  npm install --save-dev @babel/preset-env
+  npm install --save-dev @babel/core @babel/cli @babel/preset-env
   ```
 
 Step 2

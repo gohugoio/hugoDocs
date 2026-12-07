@@ -32,6 +32,8 @@ npm install --save-dev postcss postcss-cli
 
 Install any PostCSS plugins that you use the same way.
 
+{{% include "/_common/node-pnpm.md" %}}
+
 ### Environment variables
 
 Hugo passes these environment variables to the PostCSS process, so you can use them in your PostCSS configuration file:
@@ -119,10 +121,10 @@ These examples configure PostCSS with a configuration file and with the options 
 This example uses a PostCSS configuration file to add vendor prefixes in production, and to generate an inline source map in development.
 
 Step 1
-: Install the [`autoprefixer`][] plugin, which adds vendor prefixes to your CSS:
+: Install PostCSS, its command-line interface, and the [`autoprefixer`][] plugin, which adds vendor prefixes to your CSS:
 
   ```sh {copy=true}
-  npm install --save-dev autoprefixer
+  npm install --save-dev postcss postcss-cli autoprefixer
   ```
 
 Step 2
@@ -174,10 +176,10 @@ When you run the `hugo server` command, PostCSS skips the vendor prefixes and ad
 
 ### Options map
 
-This example sets the plugins and disables the source map with the options map instead of a configuration file. The [`postcss-nesting`][] plugin converts nested CSS rules to flat rules for older browsers, and the `autoprefixer` plugin adds vendor prefixes. Install the plugins before you use them:
+This example sets the plugins and disables the source map with the options map instead of a configuration file. The [`postcss-nesting`][] plugin converts nested CSS rules to flat rules for older browsers, and the `autoprefixer` plugin adds vendor prefixes. Install PostCSS, its command-line interface, and the plugins before you use them:
 
 ```sh {copy=true}
-npm install --save-dev postcss-nesting autoprefixer
+npm install --save-dev postcss postcss-cli postcss-nesting autoprefixer
 ```
 
 Then pass the plugins to the `css.PostCSS` function, in the order that PostCSS runs them:

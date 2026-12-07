@@ -17,11 +17,15 @@ Use this function with Tailwind CSS v4.0 or later. These versions require a [mod
 
 ### Requirements
 
-To use this function, install [Node.js][], then install Tailwind CSS v4.0 or later and its command-line interface in the root of your project:
+To use this function, install [Node.js][], then install the Tailwind CSS command-line interface in the root of your project. The command-line interface installs Tailwind CSS as a dependency:
 
 ```sh {copy=true}
 npm install --save-dev @tailwindcss/cli
 ```
+
+Install any Tailwind CSS plugins that you use the same way.
+
+{{% include "/_common/node-pnpm.md" %}}
 
 <!-- TODO
 Remove the admonition below somewhere after v0.176.0, 15 minor releases
@@ -78,7 +82,7 @@ These examples show how to set up Tailwind CSS in your project and how to inject
 This example generates a stylesheet that contains only the Tailwind CSS utility classes that your site uses. Hugo records the classes in a build stats file, and Tailwind CSS reads that file.
 
 Step 1
-: Install the [typography plugin][], which this example uses to style rendered Markdown:
+: Install the Tailwind CSS command-line interface and the [typography plugin][], which this example uses to style rendered Markdown:
 
   ```sh {copy=true}
   npm install --save-dev @tailwindcss/cli @tailwindcss/typography
