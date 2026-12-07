@@ -2,10 +2,11 @@
 _comment: Do not remove front matter.
 ---
 
-If you use pnpm instead of npm, set [`nodeLinker`][] to `hoisted` in the `pnpm-workspace.yaml` file in the root of your project. Otherwise, the function fails.
+If you use pnpm instead of npm, run these commands in the root of your project to set [`nodeLinker`][] to `hoisted` and reinstall your packages. Otherwise, the function fails.
 
-```yaml {file="pnpm-workspace.yaml"}
-nodeLinker: hoisted
+```sh {copy=true}
+pnpm config set --location project nodeLinker hoisted
+pnpm install
 ```
 
 [`nodeLinker`]: https://pnpm.io/settings/node-modules#nodelinker
