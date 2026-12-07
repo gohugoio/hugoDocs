@@ -48,6 +48,8 @@ const groupResults = (hits, query) => {
 	return groups;
 };
 
+const formatDuration = (ms) => `${ms.toFixed(1)} ms`;
+
 export const search = (Alpine, clientURL) => {
 	let clientPromise = null;
 	const getClient = () => {
@@ -65,6 +67,7 @@ export const search = (Alpine, clientURL) => {
 		query: designMode ? 'display' : '',
 		open: designMode,
 		result: {},
+		searchTime: '',
 		cache: new LRUCache(20),
 		init() {
 			Alpine.bind(this.$root, this.root);
@@ -96,12 +99,16 @@ export const search = (Alpine, clientURL) => {
 			const query = this.query;
 			if (!query || !query.trim()) {
 				this.result = {};
+				this.searchTime = '';
 				return;
 			}
+
+			const start = performance.now();
 
 			const cached = this.cache.get(query);
 			if (cached) {
 				this.result = cached;
+				this.searchTime = formatDuration(performance.now() - start);
 				return;
 			}
 
@@ -113,6 +120,7 @@ export const search = (Alpine, clientURL) => {
 			this.cache.put(query, grouped);
 			if (query === this.query) {
 				this.result = grouped;
+				this.searchTime = formatDuration(performance.now() - start);
 			}
 		},
 		root: {
