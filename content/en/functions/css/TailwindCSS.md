@@ -20,7 +20,7 @@ Use this function with Tailwind CSS v4.0 or later. These versions require a [mod
 To use this function, install [Node.js][], then install Tailwind CSS v4.0 or later and its command-line interface in the root of your project:
 
 ```sh {copy=true}
-npm install --save-dev tailwindcss @tailwindcss/cli
+npm install --save-dev @tailwindcss/cli
 ```
 
 <!-- TODO
@@ -81,7 +81,7 @@ Step 1
 : Install the [typography plugin][], which this example uses to style rendered Markdown:
 
   ```sh {copy=true}
-  npm install --save-dev tailwindcss @tailwindcss/typography
+  npm install --save-dev @tailwindcss/cli @tailwindcss/typography
   ```
 
 Step 2
