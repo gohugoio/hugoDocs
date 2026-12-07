@@ -2241,6 +2241,22 @@ config:
   roles:
     guest:
       weight: 0
+  search:
+    chunkSize: 81920
+    enable: false
+    excludes: null
+    facets: null
+    fields:
+      content: 1
+      description: 2
+      keywords: 3
+      summary: 2
+      title: 5
+    fragments: false
+    includes: null
+    outputFormat: html
+    path: _search
+    positions: true
   sectionPagesMenu: ''
   security:
     allowContent:
@@ -2391,6 +2407,8 @@ config_helpers:
       _merge: none
     roles:
       _merge: none
+    search:
+      _merge: shallow
     security:
       _merge: none
     segments:
@@ -4311,6 +4329,11 @@ tpl:
         Description: ''
         Examples: null
       Role:
+        Aliases: null
+        Args: null
+        Description: ''
+        Examples: null
+      SearchClient:
         Aliases: null
         Args: null
         Description: ''
