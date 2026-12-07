@@ -81,7 +81,7 @@ Step 1
 : Install the [typography plugin][], which this example uses to style rendered Markdown:
 
   ```sh {copy=true}
-  npm install --save-dev @tailwindcss/typography
+  npm install --save-dev tailwindcss @tailwindcss/typography
   ```
 
 Step 2
