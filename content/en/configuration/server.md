@@ -26,15 +26,15 @@ The development server defaults to redirecting to `/404.html` for any requests t
 : (`bool`) Whether to force a redirect even if there is existing content in the path.
 
 `from`
-: (`string`) A [glob pattern](g) matching the requested URL. Either `from` or `fromRE` must be set. If both `from` and `fromRe` are specified, the URL must match both patterns.
+: (`string`) A [glob pattern](g) matching the requested URL. Set `from`, `fromRe`, or both.
 
 `fromHeaders`
 : {{< new-in 0.144.0 />}}
-: (`map[string][string]`) Headers to match for the redirect. This maps the HTTP header name to a [glob pattern](g) with values to match. If the map is empty, the redirect will always be triggered.
+: (`map[string]string`) A map from request header names to [glob patterns](g) for their values. The request URL and every listed header value must match the rule. An empty map accepts any request headers.
 
 `fromRe`
 : {{< new-in 0.144.0 />}}
-: (`string`) A [regular expression](g) used to match the requested URL. Either `from` or `fromRE` must be set. If both `from` and `fromRe` are specified, the URL must match both patterns. Capture groups from the regular expression are accessible in the `to` field as `$1`, `$2`, and so on.
+: (`string`) A [regular expression](g) used to match the requested URL. If you set both `from` and `fromRe`, the URL can match either pattern. Capture groups from the regular expression are accessible in the `to` field as `$1`, `$2`, and so on.
 
 `status`
 : (`string`) The HTTP status code to use for the redirect. A status code of 200 will trigger a URL rewrite.
