@@ -262,6 +262,10 @@ A general setting is a single value, such as [`baseURL`](#baseurl) or [`title`](
 `roles`
 : See [configure roles][].
 
+`search`
+: {{< new-in 0.172.0 />}}
+: See [configure search][].
+
 `security`
 : See [configure security][].
 
@@ -407,6 +411,7 @@ Some configuration settings, such as menus and custom parameters, can be defined
 [configure privacy]: /configuration/privacy/
 [configure related content]: /configuration/related-content/
 [configure roles]: /configuration/roles/
+[configure search]: /configuration/search/
 [configure security]: /configuration/security/
 [configure segments]: /configuration/segments/
 [configure server]: /configuration/server/

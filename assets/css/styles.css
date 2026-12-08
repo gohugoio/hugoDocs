@@ -119,9 +119,10 @@ body {
   }
 }
 
-/* Algolia DocSearch */
-.algolia-docsearch-suggestion--highlight {
+/* Search highlight */
+.search-highlight {
   color: var(--color-primary);
+  background: transparent;
 }
 
 /* Footnotes */
