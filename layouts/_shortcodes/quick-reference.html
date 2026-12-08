@@ -23,11 +23,12 @@ immediate descendants.
 		{{ .Content }}
 		{{ with .Pages }}
 			{{ range . }}
+				{{ $linkTitle := cond .Params.functions_and_methods .Title .LinkTitle }}
 				{{/* Use page Path as the link destination for render hook to resolve correctly. */}}
 				{{ if .Params.isFunctionOrMethod }}
-[`{{ .LinkTitle }}`]({{ .Path }}){{/* Do not indent. */}}
+[`{{ $linkTitle }}`]({{ .Path }}){{/* Do not indent. */}}
 				{{ else }}
-[{{ .LinkTitle }}]({{ .Path }}){{/* Do not indent. */}}
+[{{ $linkTitle }}]({{ .Path }}){{/* Do not indent. */}}
 				{{ end }}
 : {{ .Description }}{{/* Do not indent. */}}
 			{{ end }}
