@@ -1,5 +1,6 @@
 ---
 title: resources.Fingerprint
+linkTitle: Fingerprint
 description: Returns a fingerprinted resource, created by cryptographically hashing the content of the given resource.
 keywords: []
 params:

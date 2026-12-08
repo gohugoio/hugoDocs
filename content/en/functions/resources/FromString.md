@@ -1,5 +1,6 @@
 ---
 title: resources.FromString
+linkTitle: FromString
 description: Returns a resource created from a string.
 keywords: []
 params:

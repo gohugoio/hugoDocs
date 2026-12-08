@@ -1,5 +1,6 @@
 ---
 title: reflect.IsResource
+linkTitle: IsResource
 description: Reports whether the given value is a Resource object.
 keywords: []
 params:

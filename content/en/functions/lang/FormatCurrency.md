@@ -1,5 +1,6 @@
 ---
 title: lang.FormatCurrency
+linkTitle: FormatCurrency
 description: Returns a currency representation of a number for the given currency and precision for the current language and region.
 keywords: []
 params:

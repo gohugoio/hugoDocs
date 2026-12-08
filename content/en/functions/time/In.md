@@ -1,5 +1,6 @@
 ---
 title: time.In
+linkTitle: In
 description: Returns the given date/time as represented in the specified IANA time zone.
 keywords: []
 params:

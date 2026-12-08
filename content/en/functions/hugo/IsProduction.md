@@ -1,5 +1,6 @@
 ---
 title: hugo.IsProduction
+linkTitle: IsProduction
 description: Reports whether the current running environment is "production".
 keywords: []
 params:

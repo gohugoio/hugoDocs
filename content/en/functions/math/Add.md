@@ -1,5 +1,6 @@
 ---
 title: math.Add
+linkTitle: Add
 description: Returns the result of adding one or more numbers to the first number.
 keywords: []
 params:

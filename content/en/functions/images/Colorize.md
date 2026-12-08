@@ -1,5 +1,6 @@
 ---
 title: images.Colorize
+linkTitle: Colorize
 description: Returns an image filter that produces a colorized version of an image.
 keywords: []
 params:

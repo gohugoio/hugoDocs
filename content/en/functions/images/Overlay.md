@@ -1,5 +1,6 @@
 ---
 title: images.Overlay
+linkTitle: Overlay
 description: Returns an image filter that overlays the given image at the given coordinates, relative to the upper-left corner.
 keywords: []
 params:

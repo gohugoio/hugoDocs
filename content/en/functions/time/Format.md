@@ -1,5 +1,6 @@
 ---
 title: time.Format
+linkTitle: Format
 description: Returns the given date/time as a formatted and localized string.
 keywords: []
 params:

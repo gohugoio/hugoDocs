@@ -1,5 +1,6 @@
 ---
 title: fmt.Erroridf
+linkTitle: Erroridf
 description: Logs a suppressible ERROR from a template.
 keywords: []
 params:

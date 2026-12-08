@@ -1,5 +1,6 @@
 ---
 title: math.Floor
+linkTitle: Floor
 description: Returns the greatest integer value less than or equal to the given number.
 keywords: []
 params:

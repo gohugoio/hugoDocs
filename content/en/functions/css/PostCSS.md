@@ -1,5 +1,6 @@
 ---
 title: css.PostCSS
+linkTitle: PostCSS
 description: Returns a resource created by processing the given CSS resource with PostCSS.
 keywords: []
 params:

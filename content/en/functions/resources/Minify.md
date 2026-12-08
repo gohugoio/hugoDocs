@@ -1,5 +1,6 @@
 ---
 title: resources.Minify
+linkTitle: Minify
 description: Returns a minified version of the given resource.
 keywords: []
 params:

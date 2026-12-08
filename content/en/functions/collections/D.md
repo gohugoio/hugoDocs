@@ -1,5 +1,6 @@
 ---
 title: collections.D
+linkTitle: D
 description: Returns a sorted slice of unique random integers based on a given seed, count, and maximum value.
 keywords: [random]
 params:

@@ -1,5 +1,6 @@
 ---
 title: reflect.IsImageResourceProcessable
+linkTitle: IsImageResourceProcessable
 description: Reports whether the given value is a Resource object representing an image from which Hugo can extract dimensions and perform processing such as converting, resizing, cropping, or filtering.
 keywords: []
 params:

@@ -1,5 +1,6 @@
 ---
 title: strings.HasPrefix
+linkTitle: HasPrefix
 description: Reports whether the given string begins with the given prefix.
 keywords: []
 params:

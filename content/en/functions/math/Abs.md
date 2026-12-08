@@ -1,5 +1,6 @@
 ---
 title: math.Abs
+linkTitle: Abs
 description: Returns the absolute value of the given number.
 keywords: []
 params:

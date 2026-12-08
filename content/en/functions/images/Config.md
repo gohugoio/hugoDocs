@@ -1,5 +1,6 @@
 ---
 title: images.Config
+linkTitle: Config
 description: Returns an image.Config object for the image at the given path, relative to the working directory.
 keywords: []
 params:

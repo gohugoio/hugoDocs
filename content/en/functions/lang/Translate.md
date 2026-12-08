@@ -1,5 +1,6 @@
 ---
 title: lang.Translate
+linkTitle: Translate
 description: Returns a translated string using the translation tables in the i18n directory.
 keywords: []
 params:

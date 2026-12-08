@@ -1,5 +1,6 @@
 ---
 title: collections.Slice
+linkTitle: Slice
 description: Returns a slice created from the given values.
 keywords: []
 params:

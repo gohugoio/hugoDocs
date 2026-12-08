@@ -1,5 +1,6 @@
 ---
 title: math.MaxInt64
+linkTitle: MaxInt64
 description: Returns the maximum value for a signed 64-bit integer.
 keywords: []
 params:

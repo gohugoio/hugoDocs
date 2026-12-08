@@ -1,5 +1,6 @@
 ---
 title: strings.Diff
+linkTitle: Diff
 description: Returns an anchored diff of the two given texts in the unified diff format.
 keywords: []
 params:

@@ -1,5 +1,6 @@
 ---
 title: strings.TrimSuffix
+linkTitle: TrimSuffix
 description: Returns the given string, removing the suffix from the end of the string.
 keywords: []
 params:

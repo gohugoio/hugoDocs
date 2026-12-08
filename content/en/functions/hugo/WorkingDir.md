@@ -1,5 +1,6 @@
 ---
 title: hugo.WorkingDir
+linkTitle: WorkingDir
 description: Returns the project working directory.
 keywords: []
 params:

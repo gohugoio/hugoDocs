@@ -1,5 +1,6 @@
 ---
 title: collections.IsSet
+linkTitle: IsSet
 description: Reports whether a specific key or index exists in the given map or slice.
 keywords: []
 params:

@@ -1,5 +1,6 @@
 ---
 title: hugo.IsMultihost
+linkTitle: IsMultihost
 description: Reports whether each configured language has a unique base URL.
 keywords: []
 params:

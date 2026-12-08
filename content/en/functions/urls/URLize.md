@@ -1,5 +1,6 @@
 ---
 title: urls.URLize
+linkTitle: URLize
 description: Returns the given string, sanitized for usage in a URL.
 keywords: []
 params:

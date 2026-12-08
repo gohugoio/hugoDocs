@@ -1,5 +1,6 @@
 ---
 title: strings.CountRunes
+linkTitle: CountRunes
 description: Returns the number of runes in the given string, excluding whitespace and HTML tags.
 keywords: []
 params:

@@ -1,5 +1,6 @@
 ---
 title: transform.PortableText
+linkTitle: PortableText
 description: Returns the given Portable Text converted to Markdown.
 keywords: []
 params:

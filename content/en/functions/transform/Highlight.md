@@ -1,5 +1,6 @@
 ---
 title: transform.Highlight
+linkTitle: Highlight
 description: Returns the given code rendered with a syntax highlighter.
 keywords: [highlight]
 params:

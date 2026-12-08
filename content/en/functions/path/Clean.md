@@ -1,5 +1,6 @@
 ---
 title: path.Clean
+linkTitle: Clean
 description: Returns the shortest path name equivalent to the given path.
 keywords: []
 params:

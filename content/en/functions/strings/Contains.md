@@ -1,5 +1,6 @@
 ---
 title: strings.Contains
+linkTitle: Contains
 description: Reports whether the given string contains the given substring.
 keywords: []
 params:

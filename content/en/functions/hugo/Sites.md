@@ -1,5 +1,6 @@
 ---
 title: hugo.Sites
+linkTitle: Sites
 description: Returns a collection of all sites for all dimensions.
 keywords: []
 params:

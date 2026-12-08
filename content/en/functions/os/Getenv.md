@@ -1,5 +1,6 @@
 ---
 title: os.Getenv
+linkTitle: Getenv
 description: Returns the value of an environment variable, or an empty string if the environment variable is not set.
 keywords: []
 params:

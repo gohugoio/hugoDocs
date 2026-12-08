@@ -1,5 +1,6 @@
 ---
 title: urls.JoinPath
+linkTitle: JoinPath
 description: Returns a URL created by joining the given elements and resolving any references to the current or parent directory.
 keywords: []
 params:

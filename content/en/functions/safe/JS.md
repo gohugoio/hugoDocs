@@ -1,5 +1,6 @@
 ---
 title: safe.JS
+linkTitle: JS
 description: Returns the given string declared as a safe JavaScript expression.
 keywords: []
 params:

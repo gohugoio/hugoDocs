@@ -1,5 +1,6 @@
 ---
 title: transform.XMLEscape
+linkTitle: XMLEscape
 description: Returns the given string, removing disallowed characters then escaping the result to its XML equivalent.
 keywords: []
 params:

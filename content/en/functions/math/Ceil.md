@@ -1,5 +1,6 @@
 ---
 title: math.Ceil
+linkTitle: Ceil
 description: Returns the least integer value greater than or equal to the given number.
 keywords: []
 params:

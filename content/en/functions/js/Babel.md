@@ -1,5 +1,6 @@
 ---
 title: js.Babel
+linkTitle: Babel
 description: Returns a resource created by transpiling the given JavaScript resource using Babel.
 keywords: []
 params:

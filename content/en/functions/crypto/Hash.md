@@ -1,5 +1,6 @@
 ---
 title: crypto.Hash
+linkTitle: Hash
 description: Returns the checksum of the given input, encoded to a hexadecimal string, using the given hash algorithm.
 keywords: []
 params:

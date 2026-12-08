@@ -1,5 +1,6 @@
 ---
 title: debug.Timer
+linkTitle: Timer
 description: Returns a named timer used to measure and report elapsed execution time to the console.
 keywords: []
 params:

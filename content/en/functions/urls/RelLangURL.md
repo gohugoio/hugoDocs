@@ -1,5 +1,6 @@
 ---
 title: urls.RelLangURL
+linkTitle: RelLangURL
 description: Returns a relative URL with a language prefix, if any.
 keywords: []
 params:

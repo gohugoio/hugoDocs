@@ -1,5 +1,6 @@
 ---
 title: strings.HasSuffix
+linkTitle: HasSuffix
 description: Reports whether the given string ends with the given suffix.
 keywords: []
 params:

@@ -1,5 +1,6 @@
 ---
 title: images.Meta
+linkTitle: Meta
 description: Returns an image filter that writes the given metadata to an image.
 keywords: [metadata]
 params:

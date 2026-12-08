@@ -1,5 +1,6 @@
 ---
 title: strings.ContainsNonSpace
+linkTitle: ContainsNonSpace
 description: Reports whether the given string contains any non-space characters as defined by Unicode.
 keywords: []
 params:

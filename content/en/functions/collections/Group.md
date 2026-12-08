@@ -1,5 +1,6 @@
 ---
 title: collections.Group
+linkTitle: Group
 description: Returns a page group by labeling the given page collection with the given key.
 keywords: []
 params:

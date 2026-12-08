@@ -1,5 +1,6 @@
 ---
 title: math.Sqrt
+linkTitle: Sqrt
 description: Returns the square root of the given number.
 keywords: []
 params:

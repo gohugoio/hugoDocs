@@ -1,5 +1,6 @@
 ---
 title: lang.FormatNumberCustom
+linkTitle: FormatNumberCustom
 description: Returns a numeric representation of a number with the given precision using negative, decimal, and grouping options.
 keywords: []
 params:

@@ -1,5 +1,6 @@
 ---
 title: collections.NewScratch
+linkTitle: NewScratch
 description: Returns a locally scoped persistent data structure for storing and manipulating keyed values.
 keywords: []
 params:

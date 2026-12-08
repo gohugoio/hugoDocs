@@ -1,5 +1,6 @@
 ---
 title: templates.Inner
+linkTitle: Inner
 description: Returns the result of executing the template block enclosed by a partial decorator call, using the given context.
 keywords: [decorator]
 params:

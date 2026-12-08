@@ -1,5 +1,6 @@
 ---
 title: resources.GetRemote
+linkTitle: GetRemote
 description: Returns a remote resource from the given URL, or nil if none found.
 keywords: []
 params:

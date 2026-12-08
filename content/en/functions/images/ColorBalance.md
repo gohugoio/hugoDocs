@@ -1,5 +1,6 @@
 ---
 title: images.ColorBalance
+linkTitle: ColorBalance
 description: Returns an image filter that changes the color balance of an image.
 keywords: []
 params:

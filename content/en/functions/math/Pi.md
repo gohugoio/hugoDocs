@@ -1,5 +1,6 @@
 ---
 title: math.Pi
+linkTitle: Pi
 description: Returns the mathematical constant pi.
 keywords: []
 params:

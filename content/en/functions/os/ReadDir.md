@@ -1,5 +1,6 @@
 ---
 title: os.ReadDir
+linkTitle: ReadDir
 description: Returns a slice of FileInfo objects sorted by file name, one for each entry in the given directory.
 keywords: []
 params:

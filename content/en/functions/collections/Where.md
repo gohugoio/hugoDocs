@@ -1,5 +1,6 @@
 ---
 title: collections.Where
+linkTitle: Where
 description: Returns a slice by filtering the given slice based on a key, operator, and value.
 keywords: []
 params:

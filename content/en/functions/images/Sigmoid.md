@@ -1,5 +1,6 @@
 ---
 title: images.Sigmoid
+linkTitle: Sigmoid
 description: Returns an image filter that changes the contrast of an image using a sigmoidal function.
 keywords: []
 params:

@@ -1,5 +1,6 @@
 ---
 title: hugo.Store
+linkTitle: Store
 description: Returns a globally scoped persistent data structure for storing and manipulating keyed values.
 keywords: []
 params:

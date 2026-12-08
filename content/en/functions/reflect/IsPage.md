@@ -1,5 +1,6 @@
 ---
 title: reflect.IsPage
+linkTitle: IsPage
 description: Reports whether the given value is a Page object.
 keywords: []
 params:

@@ -1,5 +1,6 @@
 ---
 title: urls.PathEscape
+linkTitle: PathEscape
 description: Returns the given string, applying percent-encoding to special characters and reserved delimiters so it can be safely used as a segment within a URL path.
 keywords: []
 params:
