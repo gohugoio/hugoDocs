@@ -1,5 +1,6 @@
 ---
 title: encoding.HexDecode
+linkTitle: HexDecode
 description: Returns the hexadecimal decoding of the given content.
 keywords: []
 params:

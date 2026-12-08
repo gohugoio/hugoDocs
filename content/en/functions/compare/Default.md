@@ -1,5 +1,6 @@
 ---
 title: compare.Default
+linkTitle: Default
 description: Returns the second argument if set, else the first argument.
 keywords: []
 params:

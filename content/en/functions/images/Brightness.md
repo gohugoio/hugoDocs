@@ -1,5 +1,6 @@
 ---
 title: images.Brightness
+linkTitle: Brightness
 description: Returns an image filter that changes the brightness of an image.
 keywords: []
 params:

@@ -1,5 +1,6 @@
 ---
 title: collections.Merge
+linkTitle: Merge
 description: Returns a map by combining two or more given maps.
 keywords: []
 params:

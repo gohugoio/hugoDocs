@@ -1,5 +1,6 @@
 ---
 title: transform.CanHighlight
+linkTitle: CanHighlight
 description: Reports whether the given language is supported for syntax highlighting.
 keywords: [highlight]
 params:

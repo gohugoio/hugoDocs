@@ -1,5 +1,6 @@
 ---
 title: hugo.BuildDate
+linkTitle: BuildDate
 description: Returns the compile date of the Hugo binary.
 keywords: []
 params:

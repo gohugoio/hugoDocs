@@ -1,5 +1,6 @@
 ---
 title: math.Sub
+linkTitle: Sub
 description: Returns the result of subtracting one or more numbers from the first number.
 keywords: []
 params:

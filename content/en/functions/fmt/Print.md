@@ -1,5 +1,6 @@
 ---
 title: fmt.Print
+linkTitle: Print
 description: Returns the default string representation of the given arguments.
 keywords: []
 params:

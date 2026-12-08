@@ -1,5 +1,6 @@
 ---
 title: hugo.Environment
+linkTitle: Environment
 description: Returns the current running environment.
 keywords: []
 params:

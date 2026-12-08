@@ -1,5 +1,6 @@
 ---
 title: transform.HighlightCodeBlock
+linkTitle: HighlightCodeBlock
 description: Returns highlighted code received in context within a code block render hook.
 keywords: [highlight]
 params:

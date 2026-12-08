@@ -1,5 +1,6 @@
 ---
 title: strings.TrimSpace
+linkTitle: TrimSpace
 description: Returns the given string, removing leading and trailing whitespace as defined by Unicode.
 keywords: []
 params:

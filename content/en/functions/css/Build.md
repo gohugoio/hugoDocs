@@ -1,5 +1,6 @@
 ---
 title: css.Build
+linkTitle: Build
 description: Returns a resource created by bundling the given CSS resource, and optionally transforming and minifying it.
 keywords: []
 params:

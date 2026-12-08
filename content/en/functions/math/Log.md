@@ -1,5 +1,6 @@
 ---
 title: math.Log
+linkTitle: Log
 description: Returns the natural logarithm of the given number.
 keywords: []
 params:

@@ -1,5 +1,6 @@
 ---
 title: css.Unquoted
+linkTitle: Unquoted
 description: Returns the given string, setting its data type to indicate that it must not be quoted when used in CSS.
 keywords: []
 params:

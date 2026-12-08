@@ -1,5 +1,6 @@
 ---
 title: os.Stat
+linkTitle: Stat
 description: Returns a FileInfo object describing a file or directory.
 keywords: []
 params:

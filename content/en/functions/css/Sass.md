@@ -1,5 +1,6 @@
 ---
 title: css.Sass
+linkTitle: Sass
 description: Returns a resource created by transpiling the given Sass resource to CSS.
 keywords: []
 params:

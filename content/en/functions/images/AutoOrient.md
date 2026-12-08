@@ -1,5 +1,6 @@
 ---
 title: images.AutoOrient
+linkTitle: AutoOrient
 description: Returns an image filter that rotates and flips an image as needed per its Exif orientation tag.
 keywords: []
 params:

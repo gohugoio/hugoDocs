@@ -1,5 +1,6 @@
 ---
 title: resources.PostProcess
+linkTitle: PostProcess
 description: Returns a resource that is processed after the build.
 keywords: []
 params:

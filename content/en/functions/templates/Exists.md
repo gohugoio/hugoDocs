@@ -1,5 +1,6 @@
 ---
 title: templates.Exists
+linkTitle: Exists
 description: Reports whether a template file exists under the given path relative to the layouts directory.
 keywords: []
 params:

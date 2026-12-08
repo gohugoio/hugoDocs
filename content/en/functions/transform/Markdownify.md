@@ -1,5 +1,6 @@
 ---
 title: transform.Markdownify
+linkTitle: Markdownify
 description: Returns the given Markdown rendered to HTML.
 keywords: []
 params:

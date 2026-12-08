@@ -1,5 +1,6 @@
 ---
 title: fmt.Warnf
+linkTitle: Warnf
 description: Logs a WARNING from a template.
 keywords: []
 params:

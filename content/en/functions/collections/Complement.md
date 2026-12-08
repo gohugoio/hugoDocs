@@ -1,5 +1,6 @@
 ---
 title: collections.Complement
+linkTitle: Complement
 description: Returns a slice by identifying elements in the last given slice that do not appear in any of the preceding slices.
 keywords: []
 params:

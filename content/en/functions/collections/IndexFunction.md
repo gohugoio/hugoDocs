@@ -1,5 +1,6 @@
 ---
 title: collections.Index
+linkTitle: Index
 description: Returns an element or value from the given slice or map at the specified key(s).
 keywords: []
 params:

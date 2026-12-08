@@ -1,5 +1,6 @@
 ---
 title: diagrams.Goat
+linkTitle: Goat
 description: Returns an SVGDiagram object created from the given GoAT markup.
 keywords: []
 params:

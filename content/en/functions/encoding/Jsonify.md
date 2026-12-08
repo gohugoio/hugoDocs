@@ -1,5 +1,6 @@
 ---
 title: encoding.Jsonify
+linkTitle: Jsonify
 description: Returns the given object encoded to JSON.
 keywords: []
 params:

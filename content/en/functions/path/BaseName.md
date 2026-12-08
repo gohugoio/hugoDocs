@@ -1,5 +1,6 @@
 ---
 title: path.BaseName
+linkTitle: BaseName
 description: Returns the last element of the given path with its extension removed, if present.
 keywords: []
 params:

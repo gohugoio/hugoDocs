@@ -1,5 +1,6 @@
 ---
 title: cast.ToInt
+linkTitle: ToInt
 description: Returns the given value converted to a decimal integer (base 10).
 keywords: []
 params:

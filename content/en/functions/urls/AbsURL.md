@@ -1,5 +1,6 @@
 ---
 title: urls.AbsURL
+linkTitle: AbsURL
 description: Returns an absolute URL.
 keywords: []
 params:

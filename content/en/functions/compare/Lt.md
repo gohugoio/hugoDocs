@@ -1,5 +1,6 @@
 ---
 title: compare.Lt
+linkTitle: Lt
 description: Reports whether the first argument is less than all of the subsequent arguments.
 keywords: []
 params:

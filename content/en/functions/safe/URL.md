@@ -1,5 +1,6 @@
 ---
 title: safe.URL
+linkTitle: URL
 description: Returns the given string declared as a safe URL or URL substring.
 keywords: []
 params:

@@ -1,5 +1,6 @@
 ---
 title: compare.Conditional
+linkTitle: Conditional
 description: Returns one of two arguments depending on the value of the control argument.
 keywords: []
 params:

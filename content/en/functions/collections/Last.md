@@ -1,5 +1,6 @@
 ---
 title: collections.Last
+linkTitle: Last
 description: Returns the last N elements of the given slice or string.
 keywords: []
 params:

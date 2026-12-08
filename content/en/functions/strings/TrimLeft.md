@@ -1,5 +1,6 @@
 ---
 title: strings.TrimLeft
+linkTitle: TrimLeft
 description: Returns the given string, removing leading characters specified in the cutset.
 keywords: []
 params:

@@ -1,5 +1,6 @@
 ---
 title: compare.Ge
+linkTitle: Ge
 description: Reports whether the first argument is greater than or equal to all of the subsequent arguments.
 keywords: []
 params:

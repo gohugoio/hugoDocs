@@ -1,5 +1,6 @@
 ---
 title: strings.FirstUpper
+linkTitle: FirstUpper
 description: Returns the given string, converting the first character to uppercase.
 keywords: []
 params:

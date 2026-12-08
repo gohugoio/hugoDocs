@@ -1,5 +1,6 @@
 ---
 title: resources.Copy
+linkTitle: Copy
 description: Returns a copy of the given resource with a new target path.
 keywords: []
 params:

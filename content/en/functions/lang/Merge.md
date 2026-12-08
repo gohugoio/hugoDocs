@@ -1,5 +1,6 @@
 ---
 title: lang.Merge
+linkTitle: Merge
 description: Returns a copy of the given page collection with missing translations filled in from another page collection.
 keywords: []
 params:

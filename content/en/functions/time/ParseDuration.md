@@ -1,5 +1,6 @@
 ---
 title: time.ParseDuration
+linkTitle: ParseDuration
 description: Returns a time.Duration value by parsing the given duration string.
 keywords: []
 params:

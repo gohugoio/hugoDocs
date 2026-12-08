@@ -1,5 +1,6 @@
 ---
 title: crypto.SHA1
+linkTitle: SHA1
 description: Returns the SHA1 checksum of the given input, encoded to a hexadecimal string.
 keywords: []
 params:

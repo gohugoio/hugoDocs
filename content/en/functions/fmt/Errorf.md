@@ -1,5 +1,6 @@
 ---
 title: fmt.Errorf
+linkTitle: Errorf
 description: Logs an ERROR from a template.
 keywords: []
 params:

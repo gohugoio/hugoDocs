@@ -1,5 +1,6 @@
 ---
 title: transform.Emojify
+linkTitle: Emojify
 description: Returns the given input with emoji shortcodes replaced by their corresponding emoji characters.
 keywords: []
 params:

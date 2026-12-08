@@ -1,5 +1,6 @@
 ---
 title: time.AsTime
+linkTitle: AsTime
 description: Returns the given date/time as a time.Time value.
 keywords: []
 params:

@@ -1,5 +1,6 @@
 ---
 title: js.Batch
+linkTitle: Batch
 description: Returns a batcher that builds JavaScript bundle groups with global code splitting.
 keywords: []
 params:

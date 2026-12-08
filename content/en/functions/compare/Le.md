@@ -1,5 +1,6 @@
 ---
 title: compare.Le
+linkTitle: Le
 description: Reports whether the first argument is less than or equal to all of the subsequent arguments.
 keywords: []
 params:

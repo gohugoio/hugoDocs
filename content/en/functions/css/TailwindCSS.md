@@ -1,5 +1,6 @@
 ---
 title: css.TailwindCSS
+linkTitle: TailwindCSS
 description: Returns a resource created by processing the given resource with the Tailwind CSS CLI.
 keywords: []
 params:

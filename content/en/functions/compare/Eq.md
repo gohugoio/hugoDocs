@@ -1,5 +1,6 @@
 ---
 title: compare.Eq
+linkTitle: Eq
 description: Reports whether the first argument is equal to any of the subsequent arguments.
 keywords: []
 params:

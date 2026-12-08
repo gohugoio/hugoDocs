@@ -25,7 +25,7 @@
 						dark:hover:text-blue-400
 {{ end }}"
 						href="{{ .RelPermalink }}"
-					>{{ .LinkTitle }}</a
+					>{{ cond (isset .Params "functions_and_methods") .Title .LinkTitle }}</a
 					>
 				</li>
 			{{- end }}

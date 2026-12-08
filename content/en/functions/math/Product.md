@@ -1,5 +1,6 @@
 ---
 title: math.Product
+linkTitle: Product
 description: Returns the product of all numbers. Accepts scalars, slices, or both.
 keywords: []
 params:

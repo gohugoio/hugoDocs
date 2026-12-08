@@ -1,5 +1,6 @@
 ---
 title: os.ReadFile
+linkTitle: ReadFile
 description: Returns the contents of a file.
 keywords: []
 params:

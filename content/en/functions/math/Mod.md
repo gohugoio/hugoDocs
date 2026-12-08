@@ -1,5 +1,6 @@
 ---
 title: math.Mod
+linkTitle: Mod
 description: Returns the modulus of two integers.
 keywords: []
 params:

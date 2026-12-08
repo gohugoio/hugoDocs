@@ -1,5 +1,6 @@
 ---
 title: images.Gamma
+linkTitle: Gamma
 description: Returns an image filter that performs gamma correction on an image.
 keywords: []
 params:

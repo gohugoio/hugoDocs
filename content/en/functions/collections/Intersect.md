@@ -1,5 +1,6 @@
 ---
 title: collections.Intersect
+linkTitle: Intersect
 description: Returns a slice containing the common elements found in two given slices, in the same order as the first slice.
 keywords: []
 params:

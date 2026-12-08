@@ -1,5 +1,6 @@
 ---
 title: urls.PathUnescape
+linkTitle: PathUnescape
 description: Returns the given string, replacing all percent-encoded sequences with the corresponding unescaped characters.
 keywords: []
 params:

@@ -1,5 +1,6 @@
 ---
 title: css.ChromaStyles
+linkTitle: ChromaStyles
 description: Returns a CSS stylesheet for the syntax highlighter.
 keywords: [highlight]
 params:

@@ -1,5 +1,6 @@
 ---
 title: images.GaussianBlur
+linkTitle: GaussianBlur
 description: Returns an image filter that applies a Gaussian blur to an image.
 keywords: []
 params:

@@ -1,5 +1,6 @@
 ---
 title: reflect.IsSite
+linkTitle: IsSite
 description: Reports whether the given value is a Site object.
 keywords: []
 params:

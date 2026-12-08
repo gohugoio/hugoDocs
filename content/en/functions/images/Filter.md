@@ -1,5 +1,6 @@
 ---
 title: images.Filter
+linkTitle: Filter
 description: Returns a new image resource created by applying one or more image filters to the given image resource.
 keywords: [filter]
 params:

@@ -1,5 +1,6 @@
 ---
 title: path.Base
+linkTitle: Base
 description: Returns the last element of the given path.
 keywords: []
 params:

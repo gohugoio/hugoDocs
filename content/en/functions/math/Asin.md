@@ -1,5 +1,6 @@
 ---
 title: math.Asin
+linkTitle: Asin
 description: Returns the arcsine, in radians, of the given number.
 keywords: []
 params:

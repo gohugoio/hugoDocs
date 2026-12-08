@@ -1,5 +1,6 @@
 ---
 title: crypto.HMAC
+linkTitle: HMAC
 description: Returns a cryptographic hash that uses a key to sign a message.
 keywords: []
 params:

@@ -1,5 +1,6 @@
 ---
 title: images.UnsharpMask
+linkTitle: UnsharpMask
 description: Returns an image filter that sharpens an image.
 keywords: []
 params:

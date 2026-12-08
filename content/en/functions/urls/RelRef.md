@@ -1,5 +1,6 @@
 ---
 title: urls.RelRef
+linkTitle: RelRef
 description: Returns the relative URL of the page with the given logical path.
 keywords: []
 params:

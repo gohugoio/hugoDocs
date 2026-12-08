@@ -1,5 +1,6 @@
 ---
 title: resources.GetMatch
+linkTitle: GetMatch
 description: Returns the first global resource from paths matching the given glob pattern, or nil if none found.
 keywords: []
 params:

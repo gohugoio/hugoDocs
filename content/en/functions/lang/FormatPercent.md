@@ -1,5 +1,6 @@
 ---
 title: lang.FormatPercent
+linkTitle: FormatPercent
 description: Returns a percentage representation of a number with the given precision for the current language and region.
 keywords: []
 params:

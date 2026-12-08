@@ -1,5 +1,6 @@
 ---
 title: strings.ReplaceRE
+linkTitle: ReplaceRE
 description: Returns the given string, replacing all occurrences of a regular expression with a replacement pattern.
 keywords: []
 params:

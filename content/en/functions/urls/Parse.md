@@ -1,5 +1,6 @@
 ---
 title: urls.Parse
+linkTitle: Parse
 description: Returns a URL structure parsed from the given URL.
 keywords: []
 params:

@@ -1,5 +1,6 @@
 ---
 title: strings.ToUpper
+linkTitle: ToUpper
 description: Returns the given string, converting all characters to uppercase.
 keywords: []
 params:

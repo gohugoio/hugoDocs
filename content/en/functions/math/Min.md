@@ -1,5 +1,6 @@
 ---
 title: math.Min
+linkTitle: Min
 description: Returns the smallest of all numbers. Accepts scalars, slices, or both.
 keywords: []
 params:

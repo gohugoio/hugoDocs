@@ -1,5 +1,6 @@
 ---
 title: time.Now
+linkTitle: Now
 description: Returns the current local time.
 keywords: []
 params:

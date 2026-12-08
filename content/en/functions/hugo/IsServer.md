@@ -1,5 +1,6 @@
 ---
 title: hugo.IsServer
+linkTitle: IsServer
 description: Reports whether the built-in development server is running.
 keywords: []
 params:

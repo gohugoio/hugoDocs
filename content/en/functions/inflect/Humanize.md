@@ -1,5 +1,6 @@
 ---
 title: inflect.Humanize
+linkTitle: Humanize
 description: Returns the humanized version of the input with the first letter capitalized.
 keywords: []
 params:

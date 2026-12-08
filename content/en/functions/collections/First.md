@@ -1,5 +1,6 @@
 ---
 title: collections.First
+linkTitle: First
 description: Returns the first N elements of the given slice or string.
 keywords: []
 params:
