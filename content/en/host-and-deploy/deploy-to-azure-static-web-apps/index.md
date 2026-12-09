@@ -89,10 +89,10 @@ Step 3
   name: Build and deploy
   env:
     # Define tool versions
-    DART_SASS_VERSION: 1.108.2
-    GO_VERSION: 1.27.4
-    HUGO_VERSION: 0.171.2
-    NODE_VERSION: 26.14.0
+    DART_SASS_VERSION: 1.109.0
+    GO_VERSION: 1.27.5
+    HUGO_VERSION: 0.172.0
+    NODE_VERSION: 26.15.0
 
     # Set the build time zone
     TZ: Europe/Oslo
