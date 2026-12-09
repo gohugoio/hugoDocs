@@ -23,7 +23,7 @@ immediate descendants.
 		{{ .Content }}
 		{{ with .Pages }}
 			{{ range . }}
-				{{ $linkTitle := cond .Params.functions_and_methods .Title .LinkTitle }}
+				{{ $linkTitle := cond .Params.isFunctionOrMethod .Title .LinkTitle }}
 				{{/* Use page Path as the link destination for render hook to resolve correctly. */}}
 				{{ if .Params.isFunctionOrMethod }}
 [`{{ $linkTitle }}`]({{ .Path }}){{/* Do not indent. */}}
