@@ -330,7 +330,6 @@ Field|Description|Required
 `params.minversion`|Applicable to the quick start page: the minimum Hugo version required|&nbsp;
 `params.permalink`|Reserved for use by the news content adapter|&nbsp;
 `params.reference`|Applicable to glossary entries: the URL of a page with additional information, either the logical path of a page on this site, optionally followed by a fragment, or an absolute URL|&nbsp;
-`params.searchable`|Whether to add the content of this page to the search index. The default value is cascaded down from the project configuration. It is `true` if the page kind is `page`, and `false` if the page kind is one of `home`, `section`, `taxonomy`, or `term`. Add this field to override the default value.|&nbsp;
 `params.show_publish_date`|Whether to show the `publishDate` when rendering the page|&nbsp;
 `params.variants`|Applicable to glossary entries: an array of other forms of the term, in lowercase, that link to the entry, such as `chaining` for `chain`. Do not include singular and plural forms, which link to the entry automatically.|&nbsp;
 `weight`|The page weight|&nbsp;
@@ -426,6 +425,18 @@ Each record has these fields:
 : (`string`) The date you added the record, in `YYYY-MM-DD` format. Maintainers use this field to identify and remove aged redirects.
 
 Keep the records sorted by `source`.
+
+## Search index
+
+The [search settings][] in the project configuration determine which pages appear in the search index. Hugo indexes each page that matches a page matcher in `search.includes`, unless the page also matches a page matcher in `search.excludes`.
+
+To add a page to the search index or remove it, edit the `search.includes` or `search.excludes` page matchers in `hugo.toml`. Set the `path` keyword to a [glob pattern](g) that matches the page's [logical path](g). For example, this setting removes a page from the search index:
+
+{{< code-toggle file=hugo >}}
+[search]
+  [[search.excludes]]
+    path = '/section/page-name'
+{{< /code-toggle >}}
 
 ## Guide pages
 
@@ -1112,5 +1123,6 @@ Step 9
 [project repository]: https://github.com/gohugoio/hugo
 [raw HTML]: https://spec.commonmark.org/current/#raw-html
 [related content]: /content-management/related-content/
+[search settings]: /configuration/search/
 [setext]: https://spec.commonmark.org/current/#setext-heading
 [template lookup order]: /templates/lookup-order/

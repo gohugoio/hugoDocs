@@ -36,16 +36,6 @@ disableAliases = true
     path = '{/news/**}'
 [[cascade]]
   [cascade.params]
-    searchable = true
-  [cascade.target]
-    kind = 'page'
-[[cascade]]
-  [cascade.params]
-    searchable = false
-  [cascade.target]
-    kind = '{home,section,taxonomy,term}'
-[[cascade]]
-  [cascade.params]
     isFunctionOrMethod = true
   [cascade.target]
     path = '{/functions/**,/methods/**}'
