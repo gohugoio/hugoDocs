@@ -12,7 +12,6 @@ cascade:
 layout: single
 params:
   hide_in_this_section: true
-  searchable: true
 ---
 
 {{% glossary %}}
