@@ -56,10 +56,9 @@ relref shortcodes. Unless you set the error level to ignore, you should not use
 either of these shortcodes in conjunction with this render hook.
 
 @context {string} Destination The link destination.
-@context {page} Page A reference to the page containing the link.
-@context {page} PageInner A reference to a page nested via the RenderShortcodes method.
-@context {string} PlainText The link description as plain text.
-@context {template.HTML} Text The link description.
+@context {page} Page A reference to the current page.
+@context {page} PageInner A reference to the nested page when rendering content inserted by the RenderShortcodes method, otherwise the current page.
+@context {template.HTML} Text The link text.
 @context {string} Title The link title.
 
 @returns {template.HTML}
@@ -219,7 +218,7 @@ either of these shortcodes in conjunction with this render hook.
     Validates the fragment portion of a link destination.
 
     @context {string} contentPath The path to the page containing the link.
-    @context {string} errorLevel The error level when unable to resolve destination; ignore (default), warning, or error.
+    @context {string} errorLevel The error level when unable to resolve a destination: ignore (default), warning, or error.
     @context {page} page The page corresponding to the link destination.
     @context {struct} parsedURL The link destination parsed by urls.Parse.
     @context {string} templateName The name of the calling template.
@@ -280,9 +279,9 @@ either of these shortcodes in conjunction with this render hook.
     Instead, via its fragment, it points to an entry on the glossary page.
 
     @context {string} contentPath The path to the page containing the link.
-    @context {string} errorLevel The error level when unable to resolve destination; ignore (default), warning, or error.
+    @context {string} errorLevel The error level when unable to resolve a destination: ignore (default), warning, or error.
     @context {string} templateName The name of the calling template.
-    @context {string} text The link text.
+    @context {template.HTML} text The link text.
   */}}
 
 {{- /* Get context. */}}
