@@ -84,7 +84,7 @@ useEmbedded = 'fallback'
 
 By default, Hugo uses the embedded image render hook unless your project or its modules define custom image render hooks. You can also configure Hugo to `always` use the embedded image render hook, or to `never` use it.
 
-The embedded image render hook resolves internal Markdown destinations by looking for a matching page resource, falling back to a matching [global resource](g). It passes remote destinations through unchanged, and does not log an error or warning if it cannot resolve a destination. It does not perform image processing.
+The embedded image render hook resolves internal Markdown destinations by looking for a matching page resource, falling back to a matching [global resource](g). It replaces destinations that use the `javascript`, `vbscript`, or `file` scheme with `#ZgotmplZ`, the value that Go's `html/template` package uses for unsafe URLs. It also replaces destinations that use the `data` scheme, unless the data is a PNG, GIF, JPEG, or WebP image. It passes all other external destinations through unchanged, and does not log an error or warning if it cannot resolve a destination. It does not perform image processing.
 
 {{% include "/_common/static-to-assets-mount.md" %}}
 
