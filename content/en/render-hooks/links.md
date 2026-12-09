@@ -64,7 +64,7 @@ useEmbedded = 'fallback'
 
 By default, Hugo uses the embedded link render hook unless your project or its modules define custom link render hooks. You can also configure Hugo to `always` use the embedded link render hook, or to `never` use it.
 
-The embedded link render hook resolves internal Markdown destinations by looking for a matching page, falling back to a matching page resource, then falling back to a matching [global resource](g). It passes remote destinations through unchanged, and does not log an error or warning if it cannot resolve a destination.
+The embedded link render hook resolves internal Markdown destinations by looking for a matching page, falling back to a matching page resource, then falling back to a matching [global resource](g). It replaces destinations that use the `javascript`, `vbscript`, `file`, or `data` scheme with `#ZgotmplZ`, the value that Go's `html/template` package uses for unsafe URLs, and passes all other external destinations through unchanged. It does not log an error or warning if it cannot resolve a destination.
 
 {{% include "/_common/static-to-assets-mount.md" %}}
 
