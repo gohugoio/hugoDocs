@@ -196,6 +196,8 @@ Term lookups are case-insensitive, ignore formatting, and support singular and p
 [`Global Resources`](g)
 ```
 
+To link to a glossary term using another form of the term, such as `chaining` for `chain`, add that form to the `params.variants` field in the [front matter](#front-matter) of the glossary entry.
+
 Use the [`glossary-term`](#glossary-term) shortcode to insert a term definition:
 
 ```md {file="content/example.md"}
@@ -327,9 +329,10 @@ Field|Description|Required
 `params.label`|Applicable to second-level section pages such as concepts, guides, references, and tutorials: a lowercase 3-letter code to identify the section, used in the `related` partial|&nbsp;
 `params.minversion`|Applicable to the quick start page: the minimum Hugo version required|&nbsp;
 `params.permalink`|Reserved for use by the news content adapter|&nbsp;
-`params.reference`|Applicable to glossary entries: a URL for additional information|&nbsp;
+`params.reference`|Applicable to glossary entries: the URL of a page with additional information, either the logical path of a page on this site, optionally followed by a fragment, or an absolute URL|&nbsp;
 `params.searchable`|Whether to add the content of this page to the search index. The default value is cascaded down from the project configuration. It is `true` if the page kind is `page`, and `false` if the page kind is one of `home`, `section`, `taxonomy`, or `term`. Add this field to override the default value.|&nbsp;
 `params.show_publish_date`|Whether to show the `publishDate` when rendering the page|&nbsp;
+`params.variants`|Applicable to glossary entries: an array of other forms of the term, in lowercase, that link to the entry, such as `chaining` for `chain`. Do not include singular and plural forms, which link to the entry automatically.|&nbsp;
 `weight`|The page weight|&nbsp;
 `aliases`|Previous URLs used to access this page|&nbsp;
 `expiryDate`|The expiration date|&nbsp;
