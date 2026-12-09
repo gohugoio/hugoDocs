@@ -88,8 +88,6 @@ disableAliases = true
     delimiter = ""
 
 [module]
-  [module.hugoVersion]
-    min = "0.144.0"
   [[module.mounts]]
     source = "assets"
     target = "assets"
