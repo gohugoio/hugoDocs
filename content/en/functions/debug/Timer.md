@@ -18,6 +18,8 @@ The timer starts when you create it and stops when you call its `Stop` method. T
 
 Hugo groups timers by `NAME`. At the end of the build, Hugo writes one line to the console for each name, showing the number of timers with that name, their total duration, and their average and median durations. The lines are sorted by total duration in ascending order.
 
+Each timer measures the time that passes between its creation and the call to its `Stop` method, including time spent waiting. Hugo builds multiple pages at the same time, so timers with the same name often run at the same time. Because of this parallelism, the total duration is usually greater than the time the timed code adds to the build, and can be greater than the time it takes to build the project. To compare the cost of template code, compare the average and median durations.
+
 > [!NOTE]
 > Timers are active only when you set the [logging level][] to `info` or `debug` with the `--logLevel` command-line flag. Otherwise, the function returns a timer that does nothing.
 
@@ -31,7 +33,7 @@ Hugo groups timers by `NAME`. At the end of the build, Hugo writes one line to t
 {{ end }}
 ```
 
-Building the site with info-level logging:
+Building the project with info-level logging:
 
 ```sh
 hugo build --logLevel info
