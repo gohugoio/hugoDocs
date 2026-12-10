@@ -1,6 +1,6 @@
 ---
 title: Pages
-description: Returns the pages in the current pager.
+description: Returns the pages in the given pager.
 keywords: []
 params:
   functions_and_methods:

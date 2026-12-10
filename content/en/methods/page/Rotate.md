@@ -1,6 +1,6 @@
 ---
 title: Rotate
-description: Returns a collection of pages that vary along the specified dimension while sharing the current page's values for the other dimensions, including the current page, sorted by the dimension's default sort order.
+description: Returns a collection of pages that vary along the specified dimension while sharing the given page's values for the other dimensions, including the given page, sorted by the dimension's default sort order.
 keywords: []
 params:
   functions_and_methods:
@@ -10,7 +10,7 @@ params:
 
 {{< new-in 0.153.0 />}}
 
-The rotate method on a page object returns a collection of pages that vary along the specified [dimension](g), while holding the other dimensions constant. The result includes the current page and is sorted according to the rules of the specified dimension. For example, rotating along [language](g) returns all language variants that share the current page's [version](g) and [role](g).
+The rotate method on a page object returns a collection of pages that vary along the specified [dimension](g), while holding the other dimensions constant. The result includes the given page and is sorted according to the rules of the specified dimension. For example, rotating along [language](g) returns all language variants that share the given page's [version](g) and [role](g).
 
 The `DIMENSION` argument must be one of `language`, `version`, or `role`.
 

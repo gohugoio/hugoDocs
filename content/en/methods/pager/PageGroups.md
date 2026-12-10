@@ -1,6 +1,6 @@
 ---
 title: PageGroups
-description: Returns the page groups in the current pager.
+description: Returns the page groups in the given pager.
 keywords: []
 params:
   functions_and_methods:

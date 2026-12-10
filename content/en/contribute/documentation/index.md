@@ -537,6 +537,11 @@ For function and method pages, start the front matter `description` with "Return
 - `Reports whether the given page is in the given section.`
 - `Logs a WARNING from a template.`
 
+Use "given" to refer to the object on which a method is called, such as "the given page" or "the given pager." Use "current page" only to refer to the page being rendered, such as in an example that calls a method on the dot (`.`).
+
+No → `Returns the last modification date of the current page.`\
+Yes → `Returns the last modification date of the given page.`
+
 #### Structure {#function-and-method-structure}
 
 Structure the body of a function or method reference page with these level 2 headings, in this order:

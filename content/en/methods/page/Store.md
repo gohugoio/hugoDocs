@@ -1,6 +1,6 @@
 ---
 title: Store
-description: Returns a persistent data structure for storing and manipulating keyed values, scoped to the current page.
+description: Returns a persistent data structure for storing and manipulating keyed values, scoped to the given page.
 keywords: []
 params:
   functions_and_methods:
@@ -10,7 +10,7 @@ params:
 
 ## Usage
 
-The `Store` method on a `Page` object returns a persistent data structure for storing and manipulating keyed values, scoped to the current page. Use a different function or method to create a data structure with a different [scope](#scope).
+The `Store` method on a `Page` object returns a persistent data structure for storing and manipulating keyed values, scoped to the given page. Use a different function or method to create a data structure with a different [scope](#scope).
 
 ### Methods
 

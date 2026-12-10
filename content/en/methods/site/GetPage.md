@@ -10,7 +10,7 @@ params:
 
 ## Usage
 
-The `GetPage` method on a `Site` object returns the page with the given [logical path](g), relative to the `content` directory. The [`GetPage`][] method on a `Page` object also accepts a path relative to the current page.
+The `GetPage` method on a `Site` object returns the page with the given [logical path](g), relative to the `content` directory. The [`GetPage`][] method on a `Page` object also accepts a path relative to the page on which it is called.
 
 If the path does not contain a slash and Hugo has not found the page, the method searches for a page with the same base name. If more than one page has the same base name, Hugo throws an error and fails the build.
 

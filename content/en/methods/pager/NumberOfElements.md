@@ -1,6 +1,6 @@
 ---
 title: NumberOfElements
-description: Returns the number of pages in the current pager.
+description: Returns the number of pages in the given pager.
 keywords: []
 params:
   functions_and_methods:
