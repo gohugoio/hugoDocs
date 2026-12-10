@@ -704,8 +704,7 @@ Structure the body of a configuration category page with these level 2 headings,
 
 1. `## Usage`: Required. Prose describing what the category controls, its scope, and where to define it.
 1. `## Base settings`: Optional. A definition list describing the general settings that control the category, such as `defaultContentLanguage`.
-1. `## Settings`: Required unless the category has no predefined keys, such as `params`. The default configuration followed by a definition list describing each key.
-1. Nested key sections: Required for each nested key that has its own default configuration or several settings of its own. Use the key name in sentence case as the heading, such as `## Build stats` or `## Mounts`.
+1. `## Settings`: Required unless the category has no predefined keys, such as `params`. The default configuration followed by a definition list describing each key, and a level 3 section for each nested key that has its own default configuration or several settings of its own.
 1. Topic sections: Optional. Behavior that does not fit in the sections above, such as evaluation rules or sort order. Use a heading that describes the content.
 1. `## Examples`: Optional. Examples that combine several settings or show a complete configuration.
 
@@ -733,7 +732,9 @@ If the default value is a slice or a map, or varies by entry, and the default co
 
 If a description continues after its first paragraph, such as with a list, a table, a code example, or a callout, end the first paragraph with the default value, and place the additional content in subsequent paragraphs.
 
-Under each nested key section, follow the same conventions as `## Settings`. Use level 3 headings for keys nested more deeply.
+Describe each key of the category under `## Settings`, so that readers find every key in one section. Give each nested key that has its own default configuration or several settings of its own a level 3 section, after the definition list. Use the key name in sentence case as the heading, such as `### Build stats` or `### Mounts`. Give a key nested within such a key a level 4 section, such as `#### CSS` for the `minify.tdewolff.css` key. Under each nested key section, follow the same conventions as `## Settings`.
+
+The markup page is an exception, because its nested keys are nested too deeply to fit within heading levels 2 through 4. On the markup page, use `## General settings` for the keys of the `markup` category itself, and give each nested key, such as `goldmark`, a level 2 section.
 
 Under `## Examples`, do not repeat examples shown in earlier sections. Introduce each example as described in [example lead-ins](#example-lead-ins).
 
