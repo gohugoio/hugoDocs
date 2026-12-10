@@ -1,6 +1,6 @@
 ---
 title: SearchClient
-description: Returns the embedded JavaScript search client resource for the current site, or nil if search is disabled.
+description: Returns the embedded JavaScript search client resource for the given site, or nil if search is disabled.
 keywords: []
 params:
   functions_and_methods:
@@ -12,7 +12,7 @@ params:
 
 ## Usage
 
-The `SearchClient` method on a `Site` object returns the embedded JavaScript search client [resource](g) for the current site, or `nil` if [search][] is disabled.
+The `SearchClient` method on a `Site` object returns the embedded JavaScript search client [resource](g) for the given site, or `nil` if [search][] is disabled.
 
 > [!NOTE]
 > Built-in search is experimental. The feature is here to stay, but the configuration settings and JavaScript client API may change before stabilizing.
@@ -22,7 +22,7 @@ Each site receives an ES module preconfigured with that site's language stemmer 
 The module exports a `createSearch` function that returns a client object with these methods:
 
 `init`
-: Loads `meta.json` for the current site. Calling `search` also initializes the client if needed.
+: Loads `meta.json` for that site. Calling `search` also initializes the client if needed.
 
 `search`
 : Runs a query against the index and returns a promise resolving to an object with `total` and `results` properties. Accepts a query string and an optional options object (`limit`, `offset`, `filters`, and `groupByPage`).

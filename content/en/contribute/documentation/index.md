@@ -537,7 +537,7 @@ For function and method pages, start the front matter `description` with "Return
 - `Reports whether the given page is in the given section.`
 - `Logs a WARNING from a template.`
 
-Use "given" to refer to the object on which a method is called, such as "the given page" or "the given pager." Use "current page" only to refer to the page being rendered, such as in an example that calls a method on the dot (`.`).
+Use "given" to refer to the object on which a method is called, such as "the given page," "the given pager," or "the given site." Use "current page" or "current site" only to refer to the page or site being rendered, such as in an example that calls a method on the dot (`.`) or on the result of the global `site` function.
 
 No → `Returns the last modification date of the current page.`\
 Yes → `Returns the last modification date of the given page.`
