@@ -1,6 +1,6 @@
 ---
 title: Pages
-description: Returns a collection of all pages.
+description: Returns a collection of all pages in the given site.
 keywords: []
 params:
   functions_and_methods:
@@ -8,7 +8,7 @@ params:
     signatures: [SITE.Pages]
 ---
 
-This method returns all page [kinds](g) in the current language, in the [default sort order](g). That includes the home page, section pages, taxonomy pages, term pages, and regular pages.
+The `Pages` method on a `Site` object returns all page [kinds](g) in the given site, in the [default sort order](g). That includes the home page, section pages, taxonomy pages, term pages, and regular pages.
 
 In most cases you should use the [`RegularPages`][] method instead.
 

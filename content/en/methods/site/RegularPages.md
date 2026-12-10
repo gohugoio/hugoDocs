@@ -1,6 +1,6 @@
 ---
 title: RegularPages
-description: Returns a collection of all regular pages.
+description: Returns a collection of all regular pages in the given site.
 keywords: []
 params:
   functions_and_methods:
@@ -8,7 +8,7 @@ params:
     signatures: [SITE.RegularPages]
 ---
 
-The `RegularPages` method on a `Site` object returns a collection of all [regular pages](g), in the [default sort order](g).
+The `RegularPages` method on a `Site` object returns a collection of all [regular pages](g) in the given site, in the [default sort order](g).
 
 ```go-html-template
 {{ range site.RegularPages }}
