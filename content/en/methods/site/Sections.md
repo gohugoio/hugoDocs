@@ -1,6 +1,6 @@
 ---
 title: Sections
-description: Returns a collection of top-level section pages.
+description: Returns a collection of top-level section pages in the given site.
 keywords: []
 params:
   functions_and_methods:
@@ -8,7 +8,7 @@ params:
     signatures: [SITE.Sections]
 ---
 
-The `Sections` method on a `Site` object returns a collection of top-level [section pages](g), in the [default sort order](g).
+The `Sections` method on a `Site` object returns a collection of top-level [section pages](g) in the given site, in the [default sort order](g).
 
 Given this content structure:
 
