@@ -5,7 +5,7 @@ keywords: []
 params:
   functions_and_methods:
     returnType: maps.Scratch
-    signatures: [site.Store]
+    signatures: [SITE.Store]
 ---
 
 ## Usage
