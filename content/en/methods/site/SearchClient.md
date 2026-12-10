@@ -5,7 +5,7 @@ keywords: []
 params:
   functions_and_methods:
     returnType: resource.Resource
-    signatures: [site.SearchClient]
+    signatures: [SITE.SearchClient]
 ---
 
 {{< new-in 0.172.0 />}}
