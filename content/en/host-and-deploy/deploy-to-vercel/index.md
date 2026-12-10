@@ -193,7 +193,7 @@ Step 10
 
   ![screen capture](vercel-06.png)
 
-  Your browser will be redirected to the Cloudflare dashboard.
+  Your browser will be redirected to the Vercel dashboard.
 
 Step 11
 : Press the **Import** button to the right of the name of your GitHub repository.
