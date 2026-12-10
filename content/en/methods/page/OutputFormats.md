@@ -18,7 +18,7 @@ Use these methods on the `OutputFormats` object.
 
 `Canonical`
 : {{< new-in 0.154.4 />}}
-: (`page.OutputFormat`) Returns the [canonical output format](g) for the current page, if defined. Once you have captured the object, use any of its [associated methods][].
+: (`page.OutputFormat`) Returns the [canonical output format](g) for the given page, if defined. Once you have captured the object, use any of its [associated methods][].
 
   ```go-html-template
   {{ with site.Home.OutputFormats.Canonical }}
