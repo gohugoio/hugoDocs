@@ -96,12 +96,12 @@ Step 2
   [build]
     [build.buildStats]
       enable = true
-    [[build.cachebusters]]
+    [[build.cacheBusters]]
       source = 'assets/notwatching/hugo_stats\.json'
       target = 'css'
-    [[build.cachebusters]]
-      source = '(postcss|tailwind)\.config\.js'
-      target = 'css'
+    [[build.cacheBusters]]
+      source = '(postcss|tailwind)\.config\.(js|mjs|cjs)'
+      target = '(css|styles|scss|sass)'
   [module]
     [[module.mounts]]
       source = 'assets'

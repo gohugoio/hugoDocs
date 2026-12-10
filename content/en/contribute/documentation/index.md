@@ -134,13 +134,13 @@ Tutorial
 : A tutorial teaches through a series of steps that produce a working result. Link to prerequisites at the beginning and to next steps at the end. Do not link to other pages within the steps, because each link pulls readers out of the lesson.
 
 Guide
-: A guide describes how to complete a specific task. Link to prerequisites, and to the reference entries for the settings, functions, and methods used in each step. Do not link to explanations that readers do not need to complete the task.
+: A guide gives goal-oriented directions to complete a specific task. Link to prerequisites, and to the reference entries for the settings, functions, and methods used in each step. Do not link to explanations that readers do not need to complete the task.
 
 Concept
 : A concept page explains how something works and why. Link to related concepts, and to the reference entries that the explanation depends on.
 
 Reference
-: A reference page describes a setting, function, method, or other component. Link to other reference entries, such as data types and related functions or settings. Link to a concept page for background instead of explaining the concept in the entry.
+: A reference page describes Hugo's components, such as commands, settings, functions, and methods. Link to other reference entries, such as data types and related functions or settings. Link to a concept page for background instead of explaining the concept in the entry.
 
 ### Section headings
 
@@ -441,7 +441,7 @@ To add a page to the search index or remove it, edit the `search.includes` or `s
 
 ## Guide pages
 
-Guide pages describe how to complete a specific task. They follow specific conventions for the title, the front matter description, and the page structure.
+Guide pages are goal-oriented directions that help readers complete a specific task, such as deploying a site or adding a menu. Write each guide from the perspective of what the reader wants to achieve, not what a feature can do, and assume that the reader already understands the basics. Guide pages follow specific conventions for the title, the front matter description, and the page structure.
 
 ### Scope {#guide-scope}
 
@@ -519,11 +519,17 @@ Step 1
     ```
 ````
 
-## Function and method pages
+## Reference pages
 
-Function and method pages follow specific conventions for the front matter description and the page structure.
+Reference pages are information-oriented technical descriptions of Hugo's components and how to use them, such as commands, settings, functions, and methods. Readers consult reference pages while they work instead of reading them from start to finish, so describe each component accurately, completely, and consistently. Describe how something behaves, and use examples to illustrate its usage, but leave task instructions to guide pages and background explanations to concept pages.
 
-### Descriptions {#function-and-method-descriptions}
+The types of reference pages described below follow specific conventions for the front matter description and the page structure. Other reference pages do not have a prescribed structure. Follow the general guidelines, and use similar existing pages as a model.
+
+### Function and method pages
+
+Function and method pages are reference pages that describe Hugo's template functions and the methods available on Hugo's objects. They follow specific conventions for the front matter description and the page structure.
+
+#### Descriptions {#function-and-method-descriptions}
 
 For function and method pages, start the front matter `description` with "Returns" to describe the value returned, or with "Reports whether" if the returned value is a boolean. If a function or method is used primarily for its side effects, describe the action it performs instead, using third-person present tense. For example:
 
@@ -531,7 +537,7 @@ For function and method pages, start the front matter `description` with "Return
 - `Reports whether the given page is in the given section.`
 - `Logs a WARNING from a template.`
 
-### Structure {#function-and-method-structure}
+#### Structure {#function-and-method-structure}
 
 Structure the body of a function or method reference page with these level 2 headings, in this order:
 
@@ -615,18 +621,18 @@ Comparing `string` and `template.HTML` input, showing the raw HTML output:
 ```
 ````
 
-## Shortcode pages
+### Shortcode pages
 
-Shortcode pages describe Hugo's embedded shortcodes. They follow specific conventions for the front matter description and the page structure. To use a shortcode within this documentation, see [shortcodes](#shortcodes).
+Shortcode pages are reference pages that describe Hugo's embedded shortcodes. They follow specific conventions for the front matter description and the page structure. To use a shortcode within this documentation, see [shortcodes](#shortcodes).
 
-### Descriptions {#shortcode-descriptions}
+#### Descriptions {#shortcode-descriptions}
 
 For shortcode pages, write the front matter `description` in imperative present tense, naming the shortcode at the end. For example:
 
 - `Insert a QR code into your content using the qr shortcode.`
 - `Insert syntax-highlighted code into your content using the highlight shortcode.`
 
-### Structure {#shortcode-structure}
+#### Structure {#shortcode-structure}
 
 Structure the body of a shortcode page with these level 2 headings, in this order:
 
@@ -648,18 +654,18 @@ Under `## Examples`, show each shortcode call in an `md` code block with the `fi
 
 Introduce each example as described in [example lead-ins](#example-lead-ins).
 
-## Render hook pages
+### Render hook pages
 
 Render hook pages are reference pages that describe each type of Markdown render hook. They follow specific conventions for the front matter description and the page structure. A separate page explains how render hooks work, how Hugo selects them, and how the `Page` and `PageInner` methods differ. Do not repeat that material on the page for each render hook. Link to it instead.
 
-### Descriptions {#render-hook-descriptions}
+#### Descriptions {#render-hook-descriptions}
 
 For render hook pages, write the front matter `description` in imperative present tense, using this pattern: "Create ELEMENT render hook templates to override the rendering of Markdown ELEMENTS to HTML." For example:
 
 - `Create link render hook templates to override the rendering of Markdown links to HTML.`
 - `Create table render hook templates to override the rendering of Markdown tables to HTML.`
 
-### Structure {#render-hook-structure}
+#### Structure {#render-hook-structure}
 
 Structure the body of a render hook page with these level 2 headings, in this order:
 
@@ -681,18 +687,18 @@ End the `## Embedded render hook` section with a tip describing how to override 
 
 Under `## Examples`, open with a template that reproduces Hugo's default rendering of the element, if possible, introduced with "To create a render hook that does the same thing:". Place each template in a `go-html-template` code block with the `file` attribute set to the template path and the `copy` attribute set to `true`. Introduce each subsequent example with a short lead-in that begins with "To" and ends with a colon, such as "To render standalone images within `figure` elements:". If you cannot reproduce the default rendering, introduce the first example as described in [example lead-ins](#example-lead-ins).
 
-## Configuration pages
+### Configuration pages
 
-Configuration pages are reference pages that describe Hugo's configuration settings. Each configuration category, such as `build` or `markup`, has its own page. A separate page lists every top-level key. Both types of page follow specific conventions for the front matter description and the page structure. The introduction to the configuration section is a concept page, and these conventions do not apply to it.
+Configuration pages are reference pages that describe Hugo's configuration settings. Each configuration category, such as `build` or `markup`, has its own page. A separate page lists every top-level key. Configuration category pages and the all settings page follow specific conventions for the front matter description and the page structure. The introduction to the configuration section is a concept page, and these conventions do not apply to it.
 
-### Descriptions {#configuration-descriptions}
+#### Descriptions {#configuration-descriptions}
 
 For configuration category pages, write the front matter `description` in imperative present tense, beginning with "Configure" and describing what the settings control. Do not repeat the title. For example:
 
 No → `Configure file caches.`\
 Yes → `Configure the file caches that Hugo uses to store data between builds.`
 
-### Structure {#configuration-structure}
+#### Structure {#configuration-structure}
 
 Structure the body of a configuration category page with these level 2 headings, in this order:
 
@@ -700,7 +706,7 @@ Structure the body of a configuration category page with these level 2 headings,
 1. `## Base settings`: Optional. A definition list describing the general settings that control the category, such as `defaultContentLanguage`.
 1. `## Settings`: Required unless the category has no predefined keys, such as `params`. The default configuration followed by a definition list describing each key.
 1. Nested key sections: Required for each nested key that has its own default configuration or several settings of its own. Use the key name in sentence case as the heading, such as `## Build stats` or `## Mounts`.
-1. Topic sections: Optional. Behavior or tasks that do not fit in the sections above. Use a heading that describes the content.
+1. Topic sections: Optional. Behavior that does not fit in the sections above, such as evaluation rules or sort order. Use a heading that describes the content.
 1. `## Examples`: Optional. Examples that combine several settings or show a complete configuration.
 
 Do not add other level 2 headings. When related pages share a topic section, use the same heading on each page, such as `## Map form`, `## Array form`, and `## Target` on the cascade and permalinks pages. Use these headings for common topics:
@@ -711,15 +717,27 @@ Do not add other level 2 headings. When related pages share a topic section, use
 - `## Environment variables`
 - `## Template selection`, as described in [section headings](#section-headings)
 
+Do not add sections that give step-by-step instructions to complete a task, such as creating a custom output format. Place task instructions on a guide page, and link to it.
+
 Open the `## Usage` section with a complete sentence that names the top-level key, wrapped in backticks. Place glossary terms, scope callouts, and links to concept pages within `## Usage`. If the entire category is new, place the `new-in` shortcode on the first line of the page body, before the first heading.
 
-Under `## Settings`, introduce the default configuration with "This is the default configuration:" followed by the `code-toggle` shortcode with the `config` argument. Then describe each key alphabetically using a definition list. Wrap each term in backticks, begin each description with the data type in parentheses, and end it with the default value, such as "Default is `false`." Use a dotted term, such as `http.urls`, for a nested key that does not have its own section. Do not describe a key that has its own section, because each term and heading creates an anchor, and the duplicate anchor breaks links to the section. When the category contains entries that you name, such as languages or output formats, introduce the list with "Each ENTRY accepts these settings:".
+Under `## Settings`, when the category or key has a default configuration, introduce it with "This is the default configuration:" followed by the `code-toggle` shortcode with the `config` argument. You may add a brief qualifier before the colon when it helps readers, such as "This is the default configuration, matching the table above:". Then describe each key alphabetically using a definition list. Wrap each term in backticks, begin each description with the data type in parentheses, and end it with the default value, such as "Default is `false`." Use a dotted term, such as `http.urls`, for a nested key that does not have its own section. Do not describe a key that has its own section, because each term and heading creates an anchor, and the duplicate anchor breaks links to the section. When the category contains entries that you name, such as languages or output formats, introduce the list with "Each ENTRY accepts these settings:".
+
+Prefer the `config` argument, which renders the current default values. If the rendered configuration would include nested keys described in their own sections, and would be too long to read easily, you may write the default configuration by hand using the `file` argument instead. Use the values that Hugo uses by default.
+
+When each key is a name that you choose, such as a page kind, a section name, or a media type, and each value is a single value or a slice rather than a map of settings, describe the keys and values in prose instead of a definition list. When another page documents the settings in detail, such as the privacy settings of embedded templates, link to that page instead of repeating the descriptions.
+
+If the setting has no default value, or if the default value is an empty string, an empty slice, or an empty map, omit the default value unless the empty value has a specific effect, such as disabling a feature. In that case, describe the effect instead.
+
+If the default value is a slice or a map, or varies by entry, and the default configuration on the page shows it, omit the default value. These values are easier to read in the default configuration than in a sentence. Examples include the date sources on the front matter page and the `maxAge` value of each file cache. Do not add a sentence that only refers readers to the default configuration. If entries that you create have a default value, state it, such as "Default is `alternate` for output formats that you create."
+
+If a description continues after its first paragraph, such as with a list, a table, a code example, or a callout, end the first paragraph with the default value, and place the additional content in subsequent paragraphs.
 
 Under each nested key section, follow the same conventions as `## Settings`. Use level 3 headings for keys nested more deeply.
 
 Under `## Examples`, do not repeat examples shown in earlier sections. Introduce each example as described in [example lead-ins](#example-lead-ins).
 
-### All settings page
+#### All settings page
 
 Structure the body of the page that lists every top-level key with these level 2 headings, in this order:
 
@@ -729,7 +747,7 @@ Structure the body of the page that lists every top-level key with these level 2
 
 Do not add other level 2 headings.
 
-Under `## General settings`, describe each key alphabetically using a definition list. Wrap each term in backticks, begin each description with the data type in parentheses, and end it with the default value. When a general setting has a detail section, link to that section from its description.
+Under `## General settings`, describe each key alphabetically using a definition list. Wrap each term in backticks, begin each description with the data type in parentheses, and end it with the default value, following the default value conventions described in [structure](#configuration-structure). When a general setting has a detail section, link to that section from its description.
 
 Under `## Configuration categories`, describe each key alphabetically using a definition list. Wrap each term in backticks, and write each description as `See [configure CATEGORY][].` Do not include the data type. The category page describes it.
 
@@ -773,7 +791,7 @@ This example follows these conventions:
 
 ### Example lead-ins
 
-These guidelines apply to the `## Examples` section of any page, including function, method, shortcode, and render hook pages. The page type sections above may add specific lead-ins.
+These guidelines apply to the `## Examples` section of any page, including the [reference pages](#reference-pages) described above. The section for each type of reference page may add specific lead-ins.
 
 A lead-in sentence before the first code block is optional, unless the examples are comparative as described below. Add one when readers need context to understand the example, such as the front matter or content structure that the example uses. Also add one when the example is complex enough that readers would otherwise have to work out what it does, such as an example that combines several functions or renders a list of pages. Write the lead-in as a complete sentence that describes what the example does:
 
