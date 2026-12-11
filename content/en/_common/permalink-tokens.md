@@ -44,11 +44,11 @@ _comment: Do not remove front matter.
 : The `slug` as defined in front matter, else the `title` as defined in front matter, else the automatic title. Hugo generates titles automatically for section, taxonomy, and term pages that are not backed by a file.
 
 `:filename`
-: {{< deprecated-in v0.144.0 />}}
+: {{< deprecated-in 0.144.0 />}}
 : Use the [`:contentbasename`](#contentbasename) token instead.
 
 `:slugorfilename`
-: {{< deprecated-in v0.144.0 />}}
+: {{< deprecated-in 0.144.0 />}}
 : Use the [`:slugorcontentbasename`](#slugorcontentbasename) token instead.
 
 `:contentbasename`

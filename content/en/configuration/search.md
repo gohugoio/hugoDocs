@@ -1,111 +1,137 @@
 ---
 title: Configure search
 linkTitle: Search
-description: Configure Hugo's built-in client-side search index.
+description: Configure the client-side search index that Hugo generates for each site in your project.
 keywords: []
 ---
 
 {{< new-in 0.172.0 />}}
 
-Hugo can generate a static, chunked client-side search index for each [site](g) in your project alongside an embedded JavaScript search client.
+## Usage
+
+The `search` key controls the static client-side search index that Hugo generates for each [site](g) in your project. Hugo publishes each site's index alongside an embedded JavaScript search client, which you access with the [`SearchClient`][] method on a `Site` object.
 
 > [!NOTE]
 > Built-in search is experimental. The feature is here to stay, but the configuration settings and JavaScript client API may change before stabilizing.
 
-## Configuration
+You can define these settings separately for each language, as described in [localized settings][].
 
-These are the default search configuration settings:
+## Settings
+
+This is the default configuration:
 
 {{< code-toggle config=search />}}
 
-> [!TIP]
-> The search on this documentation site uses Hugo's built-in search. Try it in the header, or see the [Hugo documentation search implementation][] for a working example using Alpine.js.
-
 `chunkSize`
-: (`int`) The target raw JSON size in bytes for each inverted-index chunk. When the full index fits within this limit, Hugo inlines it into `meta.json`. Default is `81920`.
+: (`int`) The target size, in bytes, of each chunk of the inverted index. When the entire index fits within this size, Hugo includes it in the `meta.json` file instead of splitting it into chunks. Default is `81920`.
 
 `enable`
-: (`bool`) Whether to generate the search index and enable the [`SearchClient`][] method on a `Site` object. Default is `false`.
+: (`bool`) Whether to generate the search index and enable the `SearchClient` method on a `Site` object. Default is `false`.
 
 `excludes`
-: (`[]map`) A slice of [page matchers](#page-matcher) excluding matching pages from the index. Exclusions take precedence over `includes`.
+: (`slice`) A slice of [page matchers](#page-matchers) that select the pages to omit from the index. Exclusions take precedence over `includes`.
 
 `facets`
-: (`[]string`) A slice of taxonomy or page parameter names to expose as filterable facets in the index.
+: (`[]string`) A slice of taxonomy or page parameter names whose values you can use to filter search results.
 
 `fields`
-: (`map`) A map of page field names to ranking weights. Supported built-in fields are `title`, `linktitle`, `summary`, `description`, `keywords`, `content`, and `headings`. Other keys match page parameters. Set a field's weight to `0` to omit it.
+: (`map`) A map of the page fields to index, where each key is a field name, and each value is a weight that determines how much a match in that field contributes to the ranking of a search result. Use these built-in field names, or the name of a page parameter:
+
+  - `content`
+  - `description`
+  - `headings`
+  - `keywords`
+  - `linktitle`
+  - `summary`
+  - `title`
+
+  Hugo indexes the `linktitle` field only when the page's link title differs from its title.
+
+  To index a page parameter, use its name without the `params` prefix, such as `author` for a parameter defined as `params.author` in front matter. Hugo does not index a parameter whose value is a map, or a parameter nested within a map, such as `params.book.isbn`.
+
+  Each weight is a positive number, and does not need to be an integer. A match in a field with a higher weight raises the ranking of a search result more than a match in a field with a lower weight. Only the ratios between the weights affect the ranking, so multiplying every weight by the same number does not change the ranking. Hugo omits a field with a weight of `0` or less from the index.
+
+  A value you set for `fields` replaces the default value, so include each field that you want to index. If a [module](g) sets `fields` and your project does not, Hugo uses the value from the module. This configuration indexes a custom `author` page parameter in addition to the default fields:
+
+  {{< code-toggle file=hugo >}}
+  [search.fields]
+  author = 2
+  content = 1
+  description = 2
+  headings = 3
+  keywords = 3
+  summary = 2
+  title = 5
+  {{< /code-toggle >}}
+
+  The `headings` field contains the link titles of the page's ancestor sections. When you index the `content` field or enable the `fragments` setting, it also contains the page's headings. If you omit the `headings` field or set its weight to `0`, Hugo does not index the link titles of the page's ancestor sections. When you also index the `content` field, Hugo indexes the page's headings as part of the `content` field.
 
 `fragments`
-: (`bool`) Whether to split rendered HTML content into sub-page records on anchored headings (`h1` through `h6` with an `id` attribute) and `dt` elements with an `id` attribute. Default is `false`.
+: (`bool`) Whether to index each section of a page separately, splitting the rendered content at each heading or description term that has an `id` attribute. Hugo adds an `id` attribute to description terms only when you enable the [`parser.autoDefinitionTermID`][] setting. Default is `false`.
+
+  When you enable this setting, Hugo indexes the text of each section heading as the title of the section, using the weight of the `title` field. If you do not index the `title` field, Hugo indexes the text of each section heading with the weight of the `headings` field, or with the weight of the `content` field if you do not index the `headings` field.
 
 `includes`
-: (`[]map`) A slice of [page matchers](#page-matcher) selecting which pages to include. When empty, Hugo indexes pages of kind `page`, `section`, and `home`.
+: (`slice`) A slice of [page matchers](#page-matchers) that select the pages to include in the index. If you omit `includes`, Hugo indexes pages of kind `home`, `page`, and `section`.
 
 `outputFormat`
-: (`string`) The [canonical output format](g) to index. Default is `html`.
+: (`string`) The name of the [output format](g) to index. If Hugo does not render any pages in this output format, it does not generate the index, and does not report an error. Default is `html`.
 
 `path`
-: (`string`) The directory path under each site's root where Hugo publishes the search index files and client module. Default is `_search`.
+: (`string`) The directory, relative to the root of each site, where Hugo publishes the search index and the search client. Default is `_search`.
 
 `positions`
 : (`bool`) Whether to store word positions in the index to support phrase search and proximity ranking. Default is `true`.
 
-## Page matcher
+## Page matchers
 
-Use `includes` and `excludes` to select which pages Hugo indexes.
+The `includes` and `excludes` settings each accept a slice of page matchers. A page matches the slice if it matches any page matcher in the slice. Hugo indexes a page if it matches the `includes` slice, or you omit `includes`, and it does not match the `excludes` slice.
 
 {{% include "/_common/page-matcher.md" %}}
 
-## Setup
+## Cache headers
 
-Enable search in your project configuration and select which pages to index. This example enables fragment indexing and restricts the index to regular pages:
+When you build your project in any [environment](g) other than `development`, Hugo includes a hash of the file content in the name of each chunk, record bucket, and facet file in the search index, such as `c_004cd3a6e0.json`. Because the file name changes when the content changes, you can configure your server to cache these files indefinitely. Do not cache the `meta.json` file this way, because it lists the names of the current files.
+
+For example, to set cache headers for these files when you deploy to Netlify:
+
+```toml {file="netlify.toml"}
+[[headers]]
+for = "/_search/c_*.json"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/_search/r_*.json"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/_search/f_*.json"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+```
+
+If you change the [`path`](#path) setting, change the paths in these headers to match.
+
+Hugo does not remove index files created by previous builds. To remove these stale files before you deploy, clear the `public` directory before you build, or build with the `--cleanDestinationDir` flag or the [`cleanDestinationDir`][] configuration option enabled.
+
+> [!WARNING]
+> In the `development` environment, Hugo uses sequential file names such as `c_0.json`, and the content of each file changes between builds. Do not deploy a project built in the `development` environment with these cache headers. Visitors would continue to use outdated files, and search would return incorrect results.
+
+## Examples
+
+This example enables search, indexes each section of a page separately, and limits the index to pages of kind `page`:
 
 {{< code-toggle file=hugo >}}
 [search]
-  enable = true
-  fragments = true
-  [[search.includes]]
-    kind = 'page'
+enable = true
+fragments = true
+[[search.includes]]
+kind = 'page'
 {{< /code-toggle >}}
 
-Use the [`SearchClient`][] method on a `Site` object to publish the embedded ES module for the current site. In a multilingual project, each site receives its own client module preconfigured with that site's language stemmer and index path. Rather than bundling the search client into your main script or building a separate bundle per language, pass the client URL at runtime via an HTML data attribute and load it with a dynamic `import()` statement:
-
-```go-html-template {file="layouts/_partials/search.html"}
-{{ with site.SearchClient }}
-  {{ $client := . }}
-  {{ if not hugo.IsDevelopment }}
-    {{ $client = $client | minify | fingerprint }}
-  {{ end }}
-  <input type="search" data-search-client="{{ $client.RelPermalink }}" placeholder="Search">
-{{ end }}
-```
-
-In your shared JavaScript bundle, import the client module on demand when a visitor interacts with the search input:
-
-```js {file="assets/js/main.js"}
-const input = document.querySelector('[data-search-client]');
-if (input) {
-  let clientPromise;
-  const getClient = () => {
-    if (!clientPromise) {
-      clientPromise = import(input.dataset.searchClient).then(async ({ createSearch }) => {
-        const client = createSearch();
-        await client.init();
-        return client;
-      });
-    }
-    return clientPromise;
-  };
-
-  input.addEventListener('focus', () => getClient(), { once: true });
-  input.addEventListener('input', async () => {
-    const client = await getClient();
-    const { results } = await client.search(input.value, { limit: 20 });
-    // Render results.
-  });
-}
-```
-
-[Hugo documentation search implementation]: https://github.com/gohugoio/hugoDocs/blob/master/assets/js/alpinejs/data/search.js
 [`SearchClient`]: /methods/site/searchclient/
+[`cleanDestinationDir`]: /configuration/build/#clean-destination-directory
+[`parser.autoDefinitionTermID`]: /configuration/markup/#parserautodefinitiontermid
+[localized settings]: /configuration/languages/#localized-settings

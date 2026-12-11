@@ -1,39 +1,43 @@
 ---
 title: Configure related content
 linkTitle: Related content
-description: Configure related content.
+description: Configure how Hugo identifies related content.
 keywords: []
 ---
 
-Hugo provides a sensible default configuration for identifying related content, but you can customize it in your project configuration, either globally or per language. Use the [`Pages.Related`][] method to render related content in your templates.
+## Usage
 
-## Default configuration
+The `related` key controls how Hugo identifies related content. Hugo provides a sensible default configuration, but you can customize it in your project configuration. Use the [`Pages.Related`][] method to render related content in your templates.
+
+> [!NOTE]
+> If you define the `related` key in your project configuration, Hugo does not apply the default values of the settings that you omit, including the default indices. For example, if you define only the `threshold` setting, Hugo has no indices, and the `Pages.Related` method returns no pages. Define every setting that you need, using the [default configuration](#settings) as a starting point.
+
+You can define these settings separately for each language, as described in [localized settings][].
+
+## Settings
 
 This is the default configuration:
 
 {{< code-toggle config=related />}}
 
-> [!NOTE]
-> Adding a `related` section to your project configuration requires you to provide a full configuration. You cannot override individual default values without specifying all related settings.
-
-## Top-level settings
-
-`threshold`
-: (`int`) A value in the range `[0, 100]`. A lower value will return more, but maybe not so relevant, matches.
-
 `includeNewer`
 : (`bool`) Whether to include pages newer than the current page in the related content listing. The output for older posts may change as new related content is added. Default is `false`.
 
-`toLower`
-: (`bool`) Whether to transform keywords in both the indexes and the queries to lower case. This may give more accurate results at a slight performance penalty. Default is `false`.
+`threshold`
+: (`int`) The minimum relevance score, in the range `[0, 100]`, that a page must reach to be included in the results. A lower value returns more matches, some of which may be less relevant. Default is `80`.
 
-## Per-index settings
+`toLower`
+: (`bool`) Whether to transform keywords in both the indexes and the queries to lower case. This may give more accurate results at a slight performance penalty. When `true`, this setting applies to every index, overriding the `toLower` setting of each index. Default is `false`.
+
+### Indices
+
+Use the `indices` key to define a slice of indices. The default indices include `tags` only when you define a `tag` taxonomy. Each index accepts these settings:
 
 `applyFilter`
-: (`bool`) Apply a `type` specific filter to the result of a search. This is only used for the `fragments` type. Default is `false`.
+: (`bool`) Whether to apply a filter specific to the index `type` to the search results. This is only used for the `fragments` type. Default is `false`.
 
 `cardinalityThreshold`
-: (`int`) The percentage threshold, in the range `[1, 100]`, above which indexed values are removed from the index. For example, a value of `60` removes all indexed values that appear in more than 60% of the documents. A value of `0` disables filtering. Default is `0`.
+: (`int`) The percentage threshold, in the range `[0, 100]`, above which indexed values are removed from the index. For example, a value of `60` removes all indexed values that appear in more than 60% of the documents. A value of `0` disables filtering. Default is `0`.
 
 `minTokenLength`
 : {{< new-in 0.166.0 />}}
@@ -43,11 +47,11 @@ This is the default configuration:
 : (`string`) The index name. This value maps directly to a page parameter. Hugo supports string values such as `author`, lists such as `tags` and `keywords`, and time and date objects.
 
 `pattern`
-: (`string`) This is only relevant for dates. When listing related content, you may want to list content that is also close in time. Setting `2006`, the default value for date indexes, as the pattern for a date index will add weight to pages published in the same year. For busier blogs, `200601`, representing year and month, may be a better default.
+: (`string`) The layout used to convert a date value to a string before indexing. This is only relevant for date indexes. When listing related content, you may want to list content that is also close in time. With the pattern `2006`, Hugo adds weight to pages published in the same year. For busier blogs, `200601`, representing year and month, may be a better choice. Default is `2006` for date indexes.
 
 `tokenize`
 : {{< new-in 0.166.0 />}}
-: (`bool`) Whether to tokenize string values by splitting on whitespace before indexing.
+: (`bool`) Whether to tokenize string values by splitting on whitespace before indexing. Default is `false`.
 
   For indices of type `fragments`, non-heading fragments such as [description list terms][] are always indexed by their exact identifier.
 
@@ -55,10 +59,8 @@ This is the default configuration:
 
   Singular and plural forms such as `apple` and `apples` are treated as distinct words, and [CJK](g) languages and other scripts without whitespace word boundaries are not supported.
 
-  Default is `false`.
-
 `toLower`
-: (`bool`) Whether to transform keywords in both the indexes and the queries to lower case. This may give more accurate results at a slight performance penalty. Default is `false`.
+: (`bool`) Whether to transform keywords in both the index and the queries to lower case. This may give more accurate results at a slight performance penalty. If the top-level [`toLower`](#tolower) setting is `true`, Hugo ignores this setting. Default is `false`.
 
 `type`
 : (`string`) One of `basic` or `fragments`. Default is `basic`.
@@ -72,7 +74,7 @@ The following examples demonstrate common configuration patterns.
 
 ### Related by taxonomy terms
 
-Imagine we're building a book review site. Our main content will be book reviews, and we'll use genres and authors as taxonomies. When someone views a book review, we want to show a short list of related reviews based on shared authors and genres.
+Consider a book review site that uses genres and authors as taxonomies. When a visitor views a book review, the site shows a short list of related reviews based on shared authors and genres.
 
 Create the content:
 
@@ -109,7 +111,7 @@ name = 'genres'
 weight = 1
 {{< /code-toggle >}}
 
-We've configured the `authors` index with a weight of `2` and the `genres` index with a weight of `1`. This means Hugo prioritizes shared `authors` as twice as significant as shared `genres`.
+This configuration gives the `authors` index a weight of `2` and the `genres` index a weight of `1`. This means Hugo prioritizes shared `authors` as twice as significant as shared `genres`.
 
 Then render a list of 5 related reviews with a _partial_ template like this:
 
@@ -126,7 +128,7 @@ Then render a list of 5 related reviews with a _partial_ template like this:
 
 ### Related by title words
 
-Imagine we're building a blog. We want to show related posts based on shared words in the title. For example, a post titled "Hugo image processing" should match any post whose title contains `Hugo`, `image`, or `processing`.
+Consider a blog that shows related posts based on shared words in the title. For example, a post titled "Hugo image processing" should match any post whose title contains `Hugo`, `image`, or `processing`.
 
 Configure the related content identification:
 
@@ -145,3 +147,4 @@ With `tokenize` set to `true`, Hugo splits each page title on whitespace and ind
 
 [`Pages.Related`]: /methods/pages/related/
 [description list terms]: /configuration/markup/#parserautodefinitiontermid
+[localized settings]: /configuration/languages/#localized-settings

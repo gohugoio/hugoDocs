@@ -75,6 +75,8 @@ Adhere to these Markdown conventions:
   [link]: https://example.org
   ```
 
+- Place link reference definitions at the end of the page, sorted with a case-sensitive line sort, such as the "Sort Lines Ascending, Case Sensitive" command in Visual Studio Code.
+
 - When linking to another page on this site, set the link destination to the page's URL path, not its file path. Begin and end the path with a slash, and place any fragment after the trailing slash. For example:
 
   ```md {file="content/example.md"}
@@ -100,6 +102,7 @@ Adhere to these Markdown conventions:
 - Do not use the `&nbsp;` HTML entity in prose to prevent line breaks. Use it only to fill an empty table cell.
 - Do not use bold text in place of a heading or description term (`dt`).
 - Do not use Hugo's `ref` or `relref` shortcodes.
+- Do not use footnotes. Place the information in the text, or link to it within a sentence.
 - Do not place a list immediately after a heading. Always precede it with a sentence.
 - Remove consecutive blank lines.
 - Remove trailing spaces.
@@ -112,7 +115,7 @@ Follow these guidelines when adding links:
 
 - Link to a page, including a glossary term, once per page at its first occurrence. On reference pages, where readers often arrive at a fragment instead of the top of the page, you may link to it once per level 2 section. This guideline applies only to the links you write. Content inserted by a shortcode, such as a glossary definition inserted by the [`glossary-term`](#glossary-term) shortcode or a snippet inserted by the [`include`](#include) shortcode, may link to a page that you also link to.
 - Do not link to common technologies and formats that readers already know, such as HTML, CSS, JSON, or Markdown, unless the link points to a specification that the text depends on.
-- Write link text that describes the destination. Do not use "here," "this page," or "this link" as link text.
+- Write link text that describes the destination. Do not use "details," "here," "this page," or "this link" as link text.
 - Do not place links in headings.
 - Format all of the link text or none of it. Do not combine formatted text, such as code, bold, or italic, with unformatted text in the same link. Move the unformatted text outside the link, or remove the formatting.
 
@@ -703,23 +706,32 @@ For configuration category pages, write the front matter `description` in impera
 No → `Configure file caches.`\
 Yes → `Configure the file caches that Hugo uses to store data between builds.`
 
+For the all settings page, write the front matter `description` as a noun phrase that describes the page: `The complete list of Hugo configuration settings.`
+
 #### Structure {#configuration-structure}
 
 Structure the body of a configuration category page with these level 2 headings, in this order:
 
 1. `## Usage`: Required. Prose describing what the category controls, its scope, and where to define it.
 1. `## Base settings`: Optional. A definition list describing the general settings that control the category, such as `defaultContentLanguage`.
-1. `## Settings`: Required unless the category has no predefined keys, such as `params`. The default configuration followed by a definition list describing each key, and a level 3 section for each nested key that has its own default configuration or several settings of its own.
+1. `## Settings`: Required unless the category has no predefined keys, such as `params`, or its keys are described in topic sections, such as the map form, array form, and `target` sections of the cascade and permalinks pages. The default configuration followed by a definition list describing each key, and a level 3 section for each nested key that has its own default configuration or several settings of its own.
 1. Topic sections: Optional. Behavior that does not fit in the sections above, such as evaluation rules or sort order. Use a heading that describes the content.
 1. `## Examples`: Optional. Examples that combine several settings or show a complete configuration.
 
 Do not add other level 2 headings. When related pages share a topic section, use the same heading on each page, such as `## Map form`, `## Array form`, and `## Target` on the cascade and permalinks pages. Use these headings for common topics:
 
-- `## Tokens`
+- `## Tokens`: A definition list of the tokens that a setting accepts, introduced with a sentence that names the setting, such as "Use these tokens in the `dir` setting:". Do not include a data type in the description of a token.
 - `## Sort order`
-- `## Localized settings`
 - `## Environment variables`
 - `## Template selection`, as described in [section headings](#section-headings)
+
+Do not add a section that describes how to define the settings of a category separately for each language. The languages page describes localized settings and lists the settings that you can localize. If the category appears in that list, end the `## Usage` section with this sentence instead, linking to the localized settings section of the languages page:
+
+```md {file="content/example.md"}
+You can define these settings separately for each language, as described in [localized settings][].
+
+[localized settings]: /configuration/languages/#localized-settings
+```
 
 Do not add sections that give step-by-step instructions to complete a task, such as creating a custom output format. Place task instructions on a guide page, and link to it.
 
@@ -727,15 +739,31 @@ Open the `## Usage` section with a complete sentence that names the top-level ke
 
 Under `## Settings`, when the category or key has a default configuration, introduce it with "This is the default configuration:" followed by the `code-toggle` shortcode with the `config` argument. You may add a brief qualifier before the colon when it helps readers, such as "This is the default configuration, matching the table above:". Then describe each key alphabetically using a definition list. Wrap each term in backticks, begin each description with the data type in parentheses, and end it with the default value, such as "Default is `false`." Use a dotted term, such as `http.urls`, for a nested key that does not have its own section. Do not describe a key that has its own section, because each term and heading creates an anchor, and the duplicate anchor breaks links to the section. When the category contains entries that you name, such as languages or output formats, introduce the list with "Each ENTRY accepts these settings:".
 
+Use Go type notation for scalar types and slices of scalars, such as `string`, `int`, `[]string`, and `[][]string`. Use `map` for a map, and `slice` for a slice of maps, describing its elements in the description. Use `any` only when a value can be of any type. When a value accepts a fixed set of types, list them, such as (`bool` or `string`). Use "array" only to describe TOML, YAML, or JSON syntax, such as the array form of a setting.
+
+After the data type, begin the description of a boolean setting with "Whether to," such as "Whether to enable the extension." Begin the description of a setting that selects when something happens with "When to," and list its values, such as "When to use the embedded image render hook. One of `fallback`, `always`, or `never`." When a setting is deprecated, has no effect, or must warn readers before they use it, describe that instead.
+
+List the valid values of a setting in a separate sentence that begins with "One of," such as "One of `lossy` or `lossless`." If you list only some of the valid values, write "Common values include" instead, and link to the complete list.
+
+Under `## Base settings`, introduce the default values with "This is the default configuration:" followed by the `code-toggle` shortcode with the `file` argument. The base settings are root keys, so the `config` argument cannot render them.
+
 Prefer the `config` argument, which renders the current default values. If the rendered configuration would include nested keys described in their own sections, and would be too long to read easily, you may write the default configuration by hand using the `file` argument instead. Use the values that Hugo uses by default.
 
-When each key is a name that you choose, such as a page kind, a section name, or a media type, and each value is a single value or a slice rather than a map of settings, describe the keys and values in prose instead of a definition list. When another page documents the settings in detail, such as the privacy settings of embedded templates, link to that page instead of repeating the descriptions.
+When each key is a name that you choose, such as a page kind, a section name, or a media type, and each value is a single value or a slice rather than a map of settings, describe the keys and values in prose instead of a definition list.
+
+Describe every key on the configuration page, even when another page also discusses the setting, so that readers do not have to leave the page to understand a setting. On other pages, such as the page for a shortcode or an embedded template, link to the setting on the configuration page instead of describing it.
 
 If the setting has no default value, or if the default value is an empty string, an empty slice, or an empty map, omit the default value unless the empty value has a specific effect, such as disabling a feature. In that case, describe the effect instead.
 
-If the default value is a slice or a map, or varies by entry, and the default configuration on the page shows it, omit the default value. These values are easier to read in the default configuration than in a sentence. Examples include the date sources on the front matter page and the `maxAge` value of each file cache. Do not add a sentence that only refers readers to the default configuration. If entries that you create have a default value, state it, such as "Default is `alternate` for output formats that you create."
+If the default value is a slice or a map, or varies by entry, and the default configuration on the page shows it, omit the default value. These values are easier to read in the default configuration than in a sentence. Examples include the date sources on the front matter page and the `maxAge` value of each file cache. Do not add a sentence that only refers readers to the default configuration. If entries that you create have a default value, state it, such as "Default is `alternate` for output formats that you create." If the default configuration includes an entry whose values differ from the defaults of entries that you create, state the default for entries that you create, such as "Default is `false` for polling configurations that you define."
+
+If Hugo replaces a value of `0` or an empty value with another value at build time, state the effective value before the default value, such as "If this value is `0s`, Hugo uses 500 milliseconds. Default is `0s`."
 
 If a description continues after its first paragraph, such as with a list, a table, a code example, or a callout, end the first paragraph with the default value, and place the additional content in subsequent paragraphs.
+
+Describe a deprecated key with two description lines: the `deprecated-in` shortcode, followed by a sentence that links to the replacement, such as ``Use the [`files`](#files) setting instead.`` Use the version number without a leading `v`. If the key has no replacement, describe its current behavior instead, such as "This setting has no effect."
+
+When a definition list term repeats a term or heading elsewhere on the page, Hugo appends a numeric suffix to the `id` attribute of the later one, such as `#quality-1`. Hugo cannot assign a custom `id` attribute to a definition list term. Link to the suffixed `id` when necessary, and rely on the link checker to report broken links if the order changes. When a heading repeats a term, you may give the heading a custom `id` attribute, as described in [Markdown attributes][].
 
 Describe each key of the category under `## Settings`, so that readers find every key in one section. Give each nested key that has its own default configuration or several settings of its own a level 3 section, after the definition list. Use the key name in sentence case as the heading, such as `### Build stats` or `### Mounts`. Give a key nested within such a key a level 4 section, such as `#### CSS` for the `minify.tdewolff.css` key. Under each nested key section, follow the same conventions as `## Settings`.
 
@@ -1185,11 +1213,11 @@ Step 9
 : Wait for a project maintainer to review your PR. The maintainer may request changes. After the maintainer merges your PR, you may delete your branch.
 
 [ATX]: https://spec.commonmark.org/current/#atx-headings
+[Basic English]: https://simple.wikipedia.org/wiki/Basic_English
 [Glossary]: /quick-reference/glossary/
+[Markdown attributes]: /content-management/markdown-attributes/
 [`aliases`]: /content-management/front-matter/#aliases
 [`layout`]: /content-management/front-matter/#layout
-[layout_method]: /methods/page/layout/
-[Basic English]: https://simple.wikipedia.org/wiki/Basic_English
 [collapsed link references]: https://discourse.gohugo.io/t/55714
 [developer documentation style guide]: https://developers.google.com/style
 [documentation repository]: https://github.com/gohugoio/hugoDocs/
@@ -1197,6 +1225,7 @@ Step 9
 [indented code blocks]: https://spec.commonmark.org/current/#indented-code-blocks
 [inline links]: https://discourse.gohugo.io/t/55714
 [issues]: https://github.com/gohugoio/hugoDocs/issues
+[layout_method]: /methods/page/layout/
 [list items]: https://spec.commonmark.org/current/#list-items
 [predefined threshold]: https://github.com/gohugoio/hugoDocs/blob/master/layouts/_partials/layouts/blocks/feature-state.html
 [project repository]: https://github.com/gohugoio/hugo

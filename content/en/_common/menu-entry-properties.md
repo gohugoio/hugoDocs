@@ -28,4 +28,4 @@ This description list intentionally excludes the `pageRef` and `url` properties.
 : (`string`) The HTML `title` attribute of the rendered menu entry.
 
 `weight`
-: (`int`) A non-zero integer indicating the entry's position relative the root of the menu, or to its parent for a child entry. Lighter entries float to the top, while heavier entries sink to the bottom.
+: (`int`) A non-zero integer indicating the entry's position relative to the root of the menu, or to its parent for a child entry. Lighter entries float to the top, while heavier entries sink to the bottom.

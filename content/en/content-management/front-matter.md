@@ -105,7 +105,7 @@ The most common front matter fields are `date`, `draft`, `title`, and `weight`, 
 : Alias to `publishDate`.
 
 `resources`
-: (`map array`) An array of maps to provide metadata for [page resources][]. Each element supports the `src`, `name`, `title`, and `params` keys.
+: (`slice`) A slice of maps that provide metadata for [page resources][]. Each map accepts the `src`, `name`, `title`, and `params` keys.
 
 `sitemap`
 : (`map`) A map of options for the [sitemap template][]. Access these values from a template using the [`Sitemap`][] method on a `Page` object.

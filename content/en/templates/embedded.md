@@ -51,12 +51,7 @@ When previewing your site locally, Hugo replaces the Disqus widget with the mess
 
 ### Privacy {#privacy-disqus}
 
-Adjust the relevant privacy settings in your project configuration.
-
-{{< code-toggle config=privacy.disqus />}}
-
-`disable`
-: (`bool`) Whether to disable the template. Default is `false`.
+To disable the template, use the [`privacy.disqus.disable`][] setting in your project configuration.
 
 ## Google Analytics
 
@@ -84,15 +79,7 @@ id = 'G-MEASUREMENT_ID'
 
 ### Privacy {#privacy-google-analytics}
 
-Adjust the relevant privacy settings in your project configuration.
-
-{{< code-toggle config=privacy.googleAnalytics />}}
-
-`disable`
-: (`bool`) Whether to disable the template. Default is `false`.
-
-`respectDoNotTrack`
-: (`bool`) Whether to respect the browser's "do not track" setting. Default is `true`.
+To disable the template, or to control whether it respects the visitor's "do not track" browser setting, use the [`privacy.googleAnalytics`][] settings in your project configuration.
 
 ## Open Graph
 
@@ -320,6 +307,8 @@ Hugo also emits the following metadata:
 [Open Graph protocol]: https://ogp.me/
 [X (Twitter) Cards]: https://developer.x.com/en/docs/twitter-for-websites/cards/overview/abouts-cards
 [`partial`]: /functions/partials/include/
+[`privacy.disqus.disable`]: /configuration/privacy/#disqusdisable
+[`privacy.googleAnalytics`]: /configuration/privacy/#googleanalyticsdisable
 [front matter]: /content-management/front-matter/
 [microdata]: https://html.spec.whatwg.org/multipage/microdata.html#microdata
 [pagination]: /templates/pagination/

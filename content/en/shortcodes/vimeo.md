@@ -9,18 +9,7 @@ keywords: []
 
 The `vimeo` shortcode embeds the Vimeo video with the given ID. The ID is the last segment of the video's URL. For example, the ID of the video at `https://vimeo.com/19899678` is `19899678`.
 
-Adjust the privacy settings for this shortcode in your project configuration. These are the default settings:
-
-{{< code-toggle config=privacy.vimeo />}}
-
-`disable`
-: (`bool`) Whether to disable the shortcode. Default is `false`.
-
-`enableDNT`
-: (`bool`) Whether to block the Vimeo player from tracking session data and analytics. Default is `false`.
-
-`simple`
-: (`bool`) Whether to enable simple mode. If `true`, Hugo fetches the video thumbnail from Vimeo and overlays it with a play button. Clicking the thumbnail opens the video on Vimeo in a new browser tab. Default is `false`.
+To disable the shortcode, to block tracking, or to enable simple mode, use the [`privacy.vimeo`][] settings in your project configuration.
 
 > [!TIP]
 > To override Hugo's embedded `vimeo` shortcode, copy the [source code][] to a file with the same name in the `layouts/_shortcodes` directory. To override simple mode, also copy the [simple mode source code][].
@@ -68,5 +57,6 @@ Your browser displays this:
 
 {{< vimeo id=19899678 loading=lazy title="A Vimeo video" >}}
 
+[`privacy.vimeo`]: /configuration/privacy/#vimeodisable
 [simple mode source code]: <{{% eturl vimeo_simple %}}>
 [source code]: <{{% eturl vimeo %}}>

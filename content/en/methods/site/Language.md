@@ -83,19 +83,19 @@ weight = 2
   ```
 
 `Lang`
-: {{<deprecated-in 0.158.0 />}}
+: {{< deprecated-in 0.158.0 />}}
 : Use [`Name`](#name) instead.
 
 `LanguageCode`
-: {{<deprecated-in 0.158.0 />}}
+: {{< deprecated-in 0.158.0 />}}
 : Use [`Locale`](#locale) instead.
 
 `LanguageDirection`
-: {{<deprecated-in 0.158.0 />}}
+: {{< deprecated-in 0.158.0 />}}
 : Use [`Direction`](#direction) instead.
 
 `LanguageName`
-: {{<deprecated-in 0.158.0 />}}
+: {{< deprecated-in 0.158.0 />}}
 : Use [`Label`](#label) instead.
 
 `Locale`
@@ -131,7 +131,7 @@ weight = 2
   ```
 
 `Weight`
-: {{<deprecated-in 0.158.0 />}}
+: {{< deprecated-in 0.158.0 />}}
 
 ## Example
 

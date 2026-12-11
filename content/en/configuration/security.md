@@ -1,13 +1,17 @@
 ---
 title: Configure security
 linkTitle: Security
-description: Configure security.
+description: Configure the security policy that restricts external executables, environment variables, remote resources, and Node tools.
 keywords: []
 ---
 
-Hugo's built-in security policy, which restricts access to `os/exec`, remote communication, and similar operations, is configured via allowlists. By default, access is restricted. If a build attempts to use a feature not included in the allowlist, it will fail, providing a detailed message.
+## Usage
 
-This is the default security configuration:
+The `security` key configures Hugo's built-in security policy, which restricts access to `os/exec`, remote communication, and similar operations using allowlists. By default, access is restricted. If a build attempts to use a feature not included in the allowlist, it will fail, providing a detailed message.
+
+## Settings
+
+This is the default configuration:
 
 {{< code-toggle config=security />}}
 
@@ -15,7 +19,7 @@ This is the default security configuration:
 : {{< new-in 0.162.0 />}}
 : (`[]string`) A slice of [regular expressions](g) matching the [media type](g) of [content formats](g) allowed in the `content` directory. By default, Hugo denies the following content formats:
 
-  - Emacs Org Mode (media type `text/org`): Hugo renders export blocks and `@@html:...@@` snippets verbatim, which can allow arbitrary JavaScript execution. See [details](https://orgmode.org/manual/Quoting-HTML-tags.html#Quoting-HTML-tags-1).
+  - Emacs Org Mode (media type `text/org`): Hugo renders export blocks and `@@html:...@@` snippets verbatim, which can allow arbitrary JavaScript execution, as described in [quoting HTML tags][].
   - HTML (media type `text/html`): Hugo renders HTML file content verbatim, which can allow arbitrary JavaScript execution.
 
   See the [classification][] table for a mapping of content formats to media types.
@@ -27,33 +31,29 @@ This is the default security configuration:
 : (`[]string`) A slice of [regular expressions](g) matching the names of external executables that Hugo is allowed to run.
 
 `exec.osEnv`
-: (`[]string`) A slice of [regular expressions](g) matching the names of operating system environment variables that Hugo is allowed to access.
+: (`[]string`) A slice of [regular expressions](g) matching the names of operating system environment variables that Hugo passes to external executables.
 
 `funcs.getenv`
 : (`[]string`) A slice of [regular expressions](g) matching the names of operating system environment variables that Hugo is allowed to access with the [`os.Getenv`][] function.
 
-`http.methods`
-: (`[]string`) A slice of [regular expressions](g) matching the HTTP methods that the [`resources.GetRemote`][] function is allowed to use.
-
 `http.mediaTypes`
-: (`[]string`) Applicable to the `resources.GetRemote` function, a slice of [regular expressions](g) matching the `Content-Type` in HTTP responses that Hugo trusts, bypassing file content analysis for media type detection.
+: (`[]string`) Applicable to the [`resources.GetRemote`][] function, a slice of [regular expressions](g) matching the `Content-Type` in HTTP responses that Hugo trusts, bypassing file content analysis for media type detection.
+
+`http.methods`
+: (`[]string`) A slice of [regular expressions](g) matching the HTTP methods that the `resources.GetRemote` function is allowed to use.
 
 `http.proxyFromEnvironment`
 : {{< new-in 0.166.0 />}}
-: (`bool`) Whether the `resources.GetRemote` function honors the `HTTP_PROXY`, `HTTPS_PROXY`, and `NO_PROXY` environment variables. Default is `false`. When a proxy is used, Hugo connects to the proxy rather than the destination, so the resolved address validation described under `http.urls` does not apply.
+: (`bool`) Whether to honor the `HTTP_PROXY`, `HTTPS_PROXY`, and `NO_PROXY` environment variables in the `resources.GetRemote` function. When a proxy is used, Hugo connects to the proxy rather than the destination, so the resolved address validation described under `http.urls` does not apply. Default is `false`.
 
 `http.urls`
 : (`[]string`) A slice of [regular expressions](g) matching the URLs that the `resources.GetRemote` function is allowed to access.
 
   The default allowlist denies URLs with an IP address or `localhost` as the host name. In addition, with the default allowlist, Hugo validates the resolved address when connecting and rejects connections to loopback, private, link-local, and other non-public addresses, such as a host name that resolves to a cloud metadata endpoint. This validation is disabled if you override `http.urls`, as the override may intentionally allow access to hosts on your local network, such as a development server.
 
-`node.permissions.disable`
-: {{< new-in 0.161.0 />}}
-: (`bool`) Whether to disable the Node.js [permission model][]. When `false`, Hugo runs Node tools with the `--permission` flag, restricting their file system and resource access to what is explicitly allowed below. Default is `false`.
-
 `node.permissions.allowAddons`
 : {{< new-in 0.161.0 />}}
-: (`[]string`) A slice of Node tool names permitted to load native addons. For these tools, Hugo passes the `--allow-addons` flag to `node`.
+: (`[]string`) A slice of Node.js tool names permitted to load native addons. For these tools, Hugo passes the `--allow-addons` flag to `node`.
 
 `node.permissions.allowChildProcess`
 : {{< new-in 0.161.0 />}}
@@ -61,7 +61,7 @@ This is the default security configuration:
 
 `node.permissions.allowRead`
 : {{< new-in 0.161.0 />}}
-: (`[]string`) A slice of file system paths that Node tools, such as those used by [`js.Babel`][], [`css.PostCSS`][], and [`css.TailwindCSS`][], are allowed to read. Hugo passes these paths to `node` with the `--allow-fs-read` flag. Paths are relative to the working directory, where `"."` means the working directory itself. Use `"*"` to allow all paths. Default is `["."]`.
+: (`[]string`) A slice of file system paths that Node tools, such as those used by [`js.Babel`][], [`css.PostCSS`][], and [`css.TailwindCSS`][], are allowed to read. Hugo passes these paths to `node` with the `--allow-fs-read` flag. Paths are relative to the working directory, where `"."` means the working directory itself. Use `"*"` to allow all paths.
 
   Hugo also allows reading from the `assets` directories of the project and its modules. Node tools can also read from the `node_modules` directory where they are installed.
 
@@ -79,6 +79,10 @@ This is the default security configuration:
 : {{< new-in 0.161.0 />}}
 : (`[]string`) A slice of file system paths that Node tools are allowed to write. Hugo passes these paths to `node` with the `--allow-fs-write` flag. Paths are relative to the working directory, where `"."` means the working directory itself. Use `"*"` to allow all paths.
 
+`node.permissions.disable`
+: {{< new-in 0.161.0 />}}
+: (`bool`) Whether to disable the Node [permission model][]. When `false`, Hugo runs Node tools with the `--permission` flag, restricting their file system and resource access to what is explicitly allowed by the other `node.permissions` settings. Default is `false`.
+
 ## Negation rules
 
 {{< new-in 0.161.0 />}}
@@ -87,10 +91,10 @@ Any pattern in an allowlist can be negated by prefixing it with an exclamation m
 
 For example, to allow all URLs except those pointing to `evil.example.org`:
 
-```toml
+{{< code-toggle file=hugo >}}
 [security.http]
 urls = ['.*', '! ^https?://evil\.example\.org']
-```
+{{< /code-toggle >}}
 
 Setting an allowlist to the string `none` will completely disable the associated feature.
 
@@ -98,11 +102,11 @@ Setting an allowlist to the string `none` will completely disable the associated
 
 You can also override your project configuration with environment variables. For example, to block `resources.GetRemote` from accessing any URL:
 
-```txt
+```sh
 export HUGO_SECURITY_HTTP_URLS=none
 ```
 
-Learn more about [using environment variables][] to configure your site.
+Learn more about [using environment variables][] to configure your project.
 
 [`css.Build`]: /functions/css/build/
 [`css.PostCSS`]: /functions/css/postcss/
@@ -116,5 +120,6 @@ Learn more about [using environment variables][] to configure your site.
 [classification]: /content-management/formats/#classification
 [inline shortcodes]: /content-management/shortcodes/#inline
 [permission model]: https://nodejs.org/api/permissions.html#permission-model
+[quoting HTML tags]: https://orgmode.org/manual/Quoting-HTML-tags.html#Quoting-HTML-tags-1
 [symbolic links]: /getting-started/directory-structure/#symbolic-links
 [using environment variables]: /configuration/introduction/#environment-variables

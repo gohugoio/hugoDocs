@@ -10,7 +10,7 @@ The `TZ` environment variable sets the time zone of the system running Hugo. Thi
 
 To set the time zone that Hugo uses to parse dates without a time zone offset, such as dates in front matter, use the [`timeZone`][] setting in your project configuration instead.
 
-[`timeZone`]: /configuration/all/#timezone
 [`time.Format`]: /functions/time/format/
 [`time.Now`]: /functions/time/now/
+[`timeZone`]: /configuration/all/#timezone
 [front matter configuration]: /configuration/front-matter/#tokens
