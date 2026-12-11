@@ -2,18 +2,9 @@
 _comment: Do not remove front matter.
 ---
 
-Hugo determines the _next_ and _previous_ page by sorting the page collection according to this sorting hierarchy:
+Hugo determines the _next_ and _previous_ page from the page collection in its current order, without sorting it. The _previous_ page is the page after the given page in the collection, and the _next_ page is the page before it. The method returns `nil` when there is no page to return, such as when the given page is the first or last page in the collection, or is not in the collection.
 
-Field|Precedence|Sort direction
-:--|:--|:--
-[`weight`][]|1|descending
-[`date`][]|2|descending
-[`linkTitle`][]|3|descending
-[`path`][]|4|descending
-
-The sorted page collection used to determine the _next_ and _previous_ page is independent of other page collections, which may lead to unexpected behavior.
-
-For example, with this content structure:
+Sort the page collection before calling the method. Consider a section with three regular pages, each with a different weight:
 
 ```tree
 content/
@@ -25,13 +16,11 @@ content/
 └── _index.md
 ```
 
-And these templates:
+When you sort the collection with `.CurrentSection.Pages.ByWeight`, on page-2 the `Prev` method returns page-3, and the `Next` method returns page-1. To reverse the meaning of _next_ and _previous_, chain the [`Reverse`][] method to the page collection.
 
-```go-html-template {file="layouts/section.html"}
-{{ range .Pages.ByWeight }}
-  <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
-{{ end }}
-```
+## Examples
+
+Sorting by weight:
 
 ```go-html-template {file="layouts/page.html"}
 {{ $pages := .CurrentSection.Pages.ByWeight }}
@@ -45,12 +34,7 @@ And these templates:
 {{ end }}
 ```
 
-When you visit page-2:
-
-- The `Prev` method points to page-3
-- The `Next` method points to page-1
-
-To reverse the meaning of _next_ and _previous_ you can chain the [`Reverse`][] method to the page collection definition:
+Sorting by weight in reverse order:
 
 ```go-html-template {file="layouts/page.html"}
 {{ $pages := .CurrentSection.Pages.ByWeight.Reverse }}
@@ -64,12 +48,4 @@ To reverse the meaning of _next_ and _previous_ you can chain the [`Reverse`][] 
 {{ end }}
 ```
 
-> [!TIP]
-> If you also need the page's position within the collection, use the [`IndexOf`][] method instead. For example, use it to render "post 2 of 3" alongside the previous and next links.
-
-[`IndexOf`]: /methods/pages/indexof/
 [`Reverse`]: /methods/pages/reverse/
-[`date`]: /content-management/front-matter/#date
-[`linkTitle`]: /content-management/front-matter/#linktitle
-[`path`]: /methods/page/path/
-[`weight`]: /content-management/front-matter/#weight

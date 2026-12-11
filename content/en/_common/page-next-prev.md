@@ -2,18 +2,13 @@
 _comment: Do not remove front matter.
 ---
 
-Hugo determines the _next_ and _previous_ page by sorting the site's collection of regular pages according to this sorting hierarchy:
+Hugo determines the _next_ and _previous_ page from the regular pages in the site of the given page, sorted by the [default sort order](g).
 
-Field|Precedence|Sort direction
-:--|:--|:--
-[`weight`][]|1|descending
-[`date`][]|2|descending
-[`linkTitle`][]|3|descending
-[`path`][]|4|descending
+{{% include "/_common/page-next-prev-direction.md" %}}
 
-The sorted page collection used to determine the _next_ and _previous_ page is independent of other page collections, which may lead to unexpected behavior.
+To reverse the meaning of _next_ and _previous_, set the [`nextPrevSortOrder`][] setting to `asc` in your project configuration.
 
-For example, with this content structure:
+Consider a project whose only regular pages are these three:
 
 ```tree
 content/
@@ -25,13 +20,11 @@ content/
 └── _index.md
 ```
 
-And these templates:
+On page-2, the `Prev` method returns page-3, and the `Next` method returns page-1.
 
-```go-html-template {file="layouts/section.html"}
-{{ range .Pages.ByWeight }}
-  <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
-{{ end }}
-```
+## Examples
+
+This template renders a link to the previous and next page:
 
 ```go-html-template {file="layouts/page.html"}
 {{ with .Prev }}
@@ -43,17 +36,4 @@ And these templates:
 {{ end }}
 ```
 
-When you visit page-2:
-
-- The `Prev` method points to page-3
-- The `Next` method points to page-1
-
-To reverse the meaning of _next_ and _previous_ you can change the sort direction in your [project configuration][], or use the [`Next`][] and [`Prev`][] methods on a `Pages` object for more flexibility.
-
-[`Next`]: /methods/pages/next/
-[`Prev`]: /methods/pages/prev/
-[`date`]: /content-management/front-matter/#date
-[`linkTitle`]: /content-management/front-matter/#linktitle
-[`path`]: /methods/page/path/
-[`weight`]: /content-management/front-matter/#weight
-[project configuration]: /configuration/page/
+[`nextPrevSortOrder`]: /configuration/page/#nextprevsortorder

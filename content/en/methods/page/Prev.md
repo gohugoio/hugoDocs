@@ -1,11 +1,15 @@
 ---
 title: Prev
-description: Returns the previous page in a site's collection of regular pages, relative to the given page.
+description: Returns the previous regular page in the same site, relative to the given page.
 keywords: []
 params:
   functions_and_methods:
     returnType: page.Page
     signatures: [PAGE.Prev]
 ---
+
+## Usage
+
+The `Prev` method on a `Page` object returns the previous regular page in the same site, relative to the given page.
 
 {{% include "/_common/page-next-prev.md" %}}
