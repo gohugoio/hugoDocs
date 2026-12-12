@@ -29,7 +29,7 @@ Step 1
   ```toml {file="netlify.toml" copy=true}
   [build.environment]
   GO_VERSION = "1.27.5"
-  HUGO_VERSION = "0.172.0"
+  HUGO_VERSION = "0.172.2"
   NODE_VERSION = "26.15.0"
   TZ = "Europe/Oslo"
 
@@ -47,7 +47,7 @@ Step 1
   [build.environment]
   DART_SASS_VERSION = "1.109.0"
   GO_VERSION = "1.27.5"
-  HUGO_VERSION = "0.172.0"
+  HUGO_VERSION = "0.172.2"
   NODE_VERSION = "26.15.0"
   TZ = "Europe/Oslo"
 
