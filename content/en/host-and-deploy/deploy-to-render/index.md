@@ -40,7 +40,7 @@ Step 1
         - key: GO_VERSION
           value: 1.27.5
         - key: HUGO_VERSION
-          value: 0.172.0
+          value: 0.172.2
         - key: NODE_VERSION
           value: 26.15.0
         - key: TZ
