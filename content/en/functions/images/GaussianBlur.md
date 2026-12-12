@@ -17,7 +17,7 @@ The `images.GaussianBlur` function returns an image filter that applies a Gaussi
 ## Arguments
 
 `SIGMA`
-: (`float`) The amount of blur, in pixels. The filter blends each pixel with neighboring pixels up to three times this distance away. A value of `0` or less has no effect.
+: (`float64`) The amount of blur, in pixels. The filter blends each pixel with neighboring pixels up to three times this distance away. A value of `0` or less has no effect.
 
 ## Examples
 

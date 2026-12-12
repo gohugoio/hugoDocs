@@ -29,7 +29,7 @@ Use these methods on the `Sitemap` object.
   ```
 
 `Priority`
-: (`float`) The priority of a page relative to any other page on the site. Valid values range from 0.0 to 1.0. With the default value of `-1` Hugo will omit this field from the sitemap. See [details][prioritydef].
+: (`float64`) The priority of a page relative to any other page on the site. Valid values range from 0.0 to 1.0. With the default value of `-1` Hugo will omit this field from the sitemap. See [details][prioritydef].
 
   ```go-html-template
   {{ .Sitemap.Priority }}

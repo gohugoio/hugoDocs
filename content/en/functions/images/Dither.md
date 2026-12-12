@@ -74,7 +74,7 @@ The `images.Dither` function accepts an options map.
 : (`bool`) Applicable to error diffusion dithering methods, whether to process every other row from right to left instead of from left to right. This reduces streaks in the dither pattern. Default is `true`.
 
 `strength`
-: (`float`) How strongly to apply the dither pattern, typically in the range `[0, 1]`. A lower value produces fewer scattered dots and more contrast, so a value such as `0.8` can reduce noise in the dithered image. Default is `1.0`.
+: (`float64`) How strongly to apply the dither pattern, typically in the range `[0, 1]`. A lower value produces fewer scattered dots and more contrast, so a value such as `0.8` can reduce noise in the dithered image. Default is `1.0`.
 
 ## Examples
 

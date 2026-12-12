@@ -17,7 +17,7 @@ The `images.Sepia` function returns an image filter that produces a sepia-toned 
 ## Arguments
 
 `STRENGTH`
-: (`float`) The strength of the effect, as a percentage in the range `[0, 100]`. A value of `0` has no effect.
+: (`float64`) The strength of the effect, as a percentage in the range `[0, 100]`. A value of `0` has no effect.
 
 ## Examples
 

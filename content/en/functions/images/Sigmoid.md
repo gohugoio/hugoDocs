@@ -17,10 +17,10 @@ The `images.Sigmoid` function returns an image filter that changes the contrast 
 ## Arguments
 
 `MIDPOINT`
-: (`float`) The brightness level around which the filter changes the contrast, on a scale from `0` (black) to `1` (white). When the filter increases contrast, tones darker than this level become darker, and tones lighter than this level become lighter. A value of `0.5` centers the change on middle gray, a lower value focuses the change on the shadows, and a higher value focuses the change on the highlights. Values outside the range `[0, 1]` are treated as `0` or `1`.
+: (`float64`) The brightness level around which the filter changes the contrast, on a scale from `0` (black) to `1` (white). When the filter increases contrast, tones darker than this level become darker, and tones lighter than this level become lighter. A value of `0.5` centers the change on middle gray, a lower value focuses the change on the shadows, and a higher value focuses the change on the highlights. Values outside the range `[0, 1]` are treated as `0` or `1`.
 
 `FACTOR`
-: (`float`) The change in contrast, typically in the range `[-10, 10]`. A positive value increases contrast, a negative value decreases contrast, and a value of `0` has no effect. Values close to `0`, such as `2` or `-2`, produce a subtle change, and values close to `10` or `-10` produce a strong change.
+: (`float64`) The change in contrast, typically in the range `[-10, 10]`. A positive value increases contrast, a negative value decreases contrast, and a value of `0` has no effect. Values close to `0`, such as `2` or `-2`, produce a subtle change, and values close to `10` or `-10` produce a strong change.
 
 ## Examples
 

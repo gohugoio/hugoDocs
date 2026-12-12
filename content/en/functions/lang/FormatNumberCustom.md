@@ -22,7 +22,7 @@ The result does not depend on the current language and region. To format a numbe
 : (`int`) The number of decimal places.
 
 `NUMBER`
-: (`int` or `float`) The number to format.
+: (`float64`) The number to format.
 
 `FORMAT`
 : (`string`) The minus sign, decimal separator, and grouping separator, in that order, separated by `DELIMITER`. If you specify fewer than three fields, the function omits the characters for the missing fields. Default is `- . ,`.

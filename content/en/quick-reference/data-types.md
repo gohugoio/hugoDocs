@@ -25,6 +25,8 @@ Data type|Description|Example
 `int`, `int64`|An [integer](g)|`42`
 `string`|A sequence of characters|`"Hugo"`
 
+When a function, method, or setting expects a `float64`, you can pass an integer, such as `5` instead of `5.0`. Hugo converts the integer to a floating point number.
+
 When you combine numbers, the data type of the result depends on the data types of the operands:
 
 - If both operands are integers, the result is an integer. For example, `div 7 2` returns `3`, not `3.5`.

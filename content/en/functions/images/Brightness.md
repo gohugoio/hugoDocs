@@ -17,7 +17,7 @@ The `images.Brightness` function returns an image filter that changes the bright
 ## Arguments
 
 `AMOUNT`
-: (`float`) The percentage change in brightness, in the range `[-100, 100]`. A value of `0` has no effect, a value of `-100` produces a solid black image, and a value of `100` produces a solid white image.
+: (`float64`) The percentage change in brightness, in the range `[-100, 100]`. A value of `0` has no effect, a value of `-100` produces a solid black image, and a value of `100` produces a solid white image.
 
 ## Examples
 

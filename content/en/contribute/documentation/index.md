@@ -528,6 +528,12 @@ Reference pages are information-oriented technical descriptions of Hugo's compon
 
 The types of reference pages described below follow specific conventions for the front matter description and the page structure. Other reference pages do not have a prescribed structure. Follow the general guidelines, and use similar existing pages as a model.
 
+### Data types
+
+Data types appear in the `returnType` front matter field, in parentheses at the beginning of a description, and in tables that describe properties. Use Go type notation for scalar types and slices of scalars, such as `string`, `int`, `float64`, `[]string`, and `[][]string`. Use `map` for a map, and `slice` for a slice of maps, describing its elements in the description. Use `any` only when a value can be of any type. When a value accepts a fixed set of types, list them, such as (`bool` or `string`). Use "array" only to describe TOML, YAML, or JSON syntax, such as the array form of a setting.
+
+Use `float64` for every floating-point value, not `float` or `float32`, even if Hugo uses another floating-point type internally. Do not list `int` as an alternative to `float64`. Hugo converts an integer to a floating-point number where one is expected, as described on the [data types page][].
+
 ### Function and method pages
 
 Function and method pages are reference pages that describe Hugo's template functions and the methods available on Hugo's objects. They follow specific conventions for the front matter description and the page structure.
@@ -739,7 +745,7 @@ Open the `## Usage` section with a complete sentence that names the top-level ke
 
 Under `## Settings`, when the category or key has a default configuration, introduce it with "This is the default configuration:" followed by the `code-toggle` shortcode with the `config` argument. You may add a brief qualifier before the colon when it helps readers, such as "This is the default configuration, matching the table above:". Then describe each key alphabetically using a definition list. Wrap each term in backticks, begin each description with the data type in parentheses, and end it with the default value, such as "Default is `false`." Use a dotted term, such as `http.urls`, for a nested key that does not have its own section. Do not describe a key that has its own section, because each term and heading creates an anchor, and the duplicate anchor breaks links to the section. When the category contains entries that you name, such as languages or output formats, introduce the list with "Each ENTRY accepts these settings:".
 
-Use Go type notation for scalar types and slices of scalars, such as `string`, `int`, `[]string`, and `[][]string`. Use `map` for a map, and `slice` for a slice of maps, describing its elements in the description. Use `any` only when a value can be of any type. When a value accepts a fixed set of types, list them, such as (`bool` or `string`). Use "array" only to describe TOML, YAML, or JSON syntax, such as the array form of a setting.
+Describe each data type as described in [data types](#data-types).
 
 After the data type, begin the description of a boolean setting with "Whether to," such as "Whether to enable the extension." Begin the description of a setting that selects when something happens with "When to," and list its values, such as "When to use the embedded image render hook. One of `fallback`, `always`, or `never`." When a setting is deprecated, has no effect, or must warn readers before they use it, describe that instead.
 
@@ -1219,6 +1225,7 @@ Step 9
 [`aliases`]: /content-management/front-matter/#aliases
 [`layout`]: /content-management/front-matter/#layout
 [collapsed link references]: https://discourse.gohugo.io/t/55714
+[data types page]: /quick-reference/data-types/#scalars
 [developer documentation style guide]: https://developers.google.com/style
 [documentation repository]: https://github.com/gohugoio/hugoDocs/
 [fenced code blocks]: https://spec.commonmark.org/current/#fenced-code-blocks

@@ -17,7 +17,7 @@ The `images.Hue` function returns an image filter that rotates the hue of an ima
 ## Arguments
 
 `SHIFT`
-: (`float`) The angle, in degrees, by which to rotate the hue, typically in the range `[-180, 180]`. A positive value moves each color toward the next hue on the color wheel, such as red toward yellow, and a negative value moves it the other way, such as red toward magenta. A value of `180` or `-180` replaces each color with its opposite, such as red with cyan or blue with yellow. A value of `0` has no effect. Values outside the range `[-180, 180]` wrap around the color wheel, so `420` is the same as `60`.
+: (`float64`) The angle, in degrees, by which to rotate the hue, typically in the range `[-180, 180]`. A positive value moves each color toward the next hue on the color wheel, such as red toward yellow, and a negative value moves it the other way, such as red toward magenta. A value of `180` or `-180` replaces each color with its opposite, such as red with cyan or blue with yellow. A value of `0` has no effect. Values outside the range `[-180, 180]` wrap around the color wheel, so `420` is the same as `60`.
 
 ## Examples
 

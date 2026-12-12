@@ -38,7 +38,7 @@ The module exports a `createSearch` function that returns a client object with t
   `pageCrumbs`|`[]string`|The link titles of the page's ancestor sections, excluding the home page, followed by the page's link title.
   `pageId`|`int`|The page identifier.
   `pageUrl`|`string`|The relative permalink of the page.
-  `score`|`float`|The relevance score.
+  `score`|`float64`|The relevance score.
   `snippet`|`string`|A plain text excerpt of the record.
   `title`|`string`|The page title for a page record, or the text of the section heading for a section record.
   `url`|`string`|The relative permalink of the page, followed by the anchor for a section record.

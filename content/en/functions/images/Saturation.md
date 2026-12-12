@@ -17,7 +17,7 @@ The `images.Saturation` function returns an image filter that changes the satura
 ## Arguments
 
 `AMOUNT`
-: (`float`) The percentage change in saturation, in the range `[-100, 500]`. A value of `0` has no effect.
+: (`float64`) The percentage change in saturation, in the range `[-100, 500]`. A value of `0` has no effect.
 
 ## Examples
 

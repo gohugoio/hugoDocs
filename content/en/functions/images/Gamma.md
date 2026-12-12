@@ -17,7 +17,7 @@ The `images.Gamma` function returns an image filter that performs gamma correcti
 ## Arguments
 
 `GAMMA`
-: (`float`) The gamma value, typically in the range `[0.5, 2]`. A value greater than `1` lightens the midtones, a value less than `1` darkens the midtones, and a value of `1` has no effect. A value of `0` or less produces a black image.
+: (`float64`) The gamma value, typically in the range `[0.5, 2]`. A value greater than `1` lightens the midtones, a value less than `1` darkens the midtones, and a value of `1` has no effect. A value of `0` or less produces a black image.
 
 ## Examples
 

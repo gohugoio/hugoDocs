@@ -19,13 +19,13 @@ Each argument is a percentage change in the range `[-100, 500]`, where `-100` re
 ## Arguments
 
 `RED`
-: (`float`) The percentage change in the red channel.
+: (`float64`) The percentage change in the red channel.
 
 `GREEN`
-: (`float`) The percentage change in the green channel.
+: (`float64`) The percentage change in the green channel.
 
 `BLUE`
-: (`float`) The percentage change in the blue channel.
+: (`float64`) The percentage change in the blue channel.
 
 ## Examples
 

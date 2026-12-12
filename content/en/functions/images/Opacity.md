@@ -19,7 +19,7 @@ The filter is most useful when the target format supports transparency, such as 
 ## Arguments
 
 `OPACITY`
-: (`float`) The opacity, which must be in the range `[0, 1]`. A value of `0` produces a transparent image, a value of `0.5` produces a semi-transparent image, and a value of `1` produces an opaque image.
+: (`float64`) The opacity, which must be in the range `[0, 1]`. A value of `0` produces a transparent image, a value of `0.5` produces a semi-transparent image, and a value of `1` produces an opaque image.
 
 ## Examples
 
