@@ -61,7 +61,7 @@ Rendering a nested list of sections:
 
 [`define`]: /functions/go-template/define/
 [`isPlainText`]: /configuration/output-formats/#isplaintext
-[`partials.Include`]: /functions/partials/include/
 [`partials.IncludeCached`]: /functions/partials/includecached/
+[`partials.Include`]: /functions/partials/include/
 [`return`]: /functions/go-template/return/
 [base]: /templates/types/#base

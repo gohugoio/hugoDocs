@@ -30,6 +30,6 @@ Learn more about [date configuration][].
 
 [`GitInfo`]: /methods/page/gitinfo/
 [`time.Format`]: /functions/time/format/
+[`time.Time`]: /quick-reference/data-types/#dates-and-times
 [date configuration]: /configuration/front-matter/#dates
 [time methods]: /methods/time/
-[`time.Time`]: /quick-reference/data-types/#dates-and-times

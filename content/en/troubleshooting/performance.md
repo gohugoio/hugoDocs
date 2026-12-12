@@ -188,9 +188,9 @@ Hugo executes some _partial_ templates, such as sidebars or menus, many times du
 Use the [`debug.Timer`][] function to measure the execution time of a block of code and find performance bottlenecks in your templates.
 
 [Microsoft Defender Antivirus documentation]: https://support.microsoft.com/en-us/topic/how-to-add-a-file-type-or-process-exclusion-to-windows-security-e524cbc2-3975-63c2-f9d1-7c2eb5331e53
+[`IsHome`]: /methods/page/ishome/
 [`debug.Timer`]: /functions/debug/timer/
 [`fmt.Errorf`]: /functions/fmt/errorf/
 [`fmt.Warnf`]: /functions/fmt/warnf/
-[`IsHome`]: /methods/page/ishome/
-[`partials.Include`]: /functions/partials/include/
 [`partials.IncludeCached`]: /functions/partials/includecached/
+[`partials.Include`]: /functions/partials/include/

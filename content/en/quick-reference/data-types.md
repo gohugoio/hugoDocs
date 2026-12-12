@@ -195,6 +195,18 @@ Some function and method pages show `any` as the returned data type. This means 
 
 Similarly, some function pages show `[]any` as the returned data type when the function returns a slice whose data type depends on the arguments. For example, the [`collections.Where`][] function returns a `resource.Resources` value when you pass it a `resource.Resources` value. The [`collections.Apply`][] function is an exception. It always returns a `[]any` value, regardless of its arguments.
 
+[Duration]: /methods/duration/
+[Group]: /quick-reference/page-collections/#group
+[Menu entry]: /methods/menu-entry/
+[Menu]: /methods/menu/
+[Output format]: /methods/output-format/
+[Page]: /methods/page/
+[Pager]: /methods/pager/
+[Pages]: /methods/pages/
+[Resource]: /methods/resource/
+[Site]: /methods/site/
+[Taxonomy]: /methods/taxonomy/
+[Time]: /methods/time/
 [`After`]: /methods/time/after/
 [`Before`]: /methods/time/before/
 [`Content`]: /methods/page/content/
@@ -203,6 +215,7 @@ Similarly, some function pages show `[]any` as the returned data type when the f
 [`Params`]: /methods/page/params/
 [`Position`]: /methods/shortcode/position/
 [`Resources`]: /methods/page/resources/
+[`Sub`]: /methods/time/sub/
 [`cast.ToFloat`]: /functions/cast/tofloat/
 [`cast.ToInt`]: /functions/cast/toint/
 [`cast.ToString`]: /functions/cast/tostring/
@@ -231,7 +244,6 @@ Similarly, some function pages show `[]any` as the returned data type when the f
 [`safe.JS`]: /functions/safe/js/
 [`safe.URL`]: /functions/safe/url/
 [`strings.Split`]: /functions/strings/split/
-[`Sub`]: /methods/time/sub/
 [`time.AsTime`]: /functions/time/astime/
 [`time.Format`]: /functions/time/format/
 [`time.In`]: /functions/time/in/
@@ -239,18 +251,6 @@ Similarly, some function pages show `[]any` as the returned data type when the f
 [`timeZone`]: /configuration/all/#timezone
 [`transform.Markdownify`]: /functions/transform/markdownify/
 [`with`]: /functions/go-template/with/
-[Duration]: /methods/duration/
-[Group]: /quick-reference/page-collections/#group
-[Menu]: /methods/menu/
-[Menu entry]: /methods/menu-entry/
-[Output format]: /methods/output-format/
-[Page]: /methods/page/
-[Pager]: /methods/pager/
-[Pages]: /methods/pages/
-[Resource]: /methods/resource/
-[Site]: /methods/site/
-[Taxonomy]: /methods/taxonomy/
-[Time]: /methods/time/
 [custom page parameter]: /content-management/front-matter/#parameters
 [front matter dates]: /content-management/front-matter/#dates
 [time methods]: /methods/time/

@@ -201,13 +201,13 @@ Hugo renders a link to the video on the home page, and an embedded video player 
 
 Do not use the `Page` object to determine where Hugo renders the content. Within a _shortcode_ or _render hook_ template, the `Page` object is the page that owns the content, not the page being rendered, so methods such as `IsHome`, `Path`, and `Title` return the same values in every scope.
 
-[`Content`]: /methods/page/content/
 [`ContentWithoutSummary`]: /methods/page/contentwithoutsummary/
+[`Content`]: /methods/page/content/
 [`Fragments`]: /methods/page/fragments/
 [`FuzzyWordCount`]: /methods/page/fuzzywordcount/
 [`Len`]: /methods/page/len/
-[`Plain`]: /methods/page/plain/
 [`PlainWords`]: /methods/page/plainwords/
+[`Plain`]: /methods/page/plain/
 [`ReadingTime`]: /methods/page/readingtime/
 [`RenderShortcodes`]: /methods/page/rendershortcodes/
 [`RenderString`]: /methods/page/renderstring/

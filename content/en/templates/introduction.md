@@ -570,6 +570,7 @@ In the template example above, each of the keys is a valid identifier. For examp
 {{ index .Params "key-with-hyphens" }} → must use index function
 ```
 
+[Markdown notation]: /content-management/shortcodes/#notation
 [`Date`]: /methods/page/date/
 [`Page`]: /methods/page/
 [`Site`]: /methods/site/
@@ -590,7 +591,6 @@ In the template example above, each of the keys is a valid identifier. For examp
 [`strings.ToUpper`]: /functions/strings/toupper/
 [`text/template`]: https://pkg.go.dev/text/template
 [`with`]: /functions/go-template/with/
-[Markdown notation]: /content-management/shortcodes/#notation
 [data type]: /quick-reference/data-types/
 [embedded templates]: /templates/embedded/
 [front matter fields]: /content-management/front-matter/#fields

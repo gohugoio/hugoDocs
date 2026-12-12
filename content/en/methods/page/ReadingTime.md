@@ -48,6 +48,6 @@ We cast the `.WordCount` to a float to obtain a float when we divide by the read
 
 To render the content in a named scope, call [`Markup.Render.ReadingTime`][] on a `Page` object.
 
+[`Markup.Render.ReadingTime`]: /methods/page/markup/#readingtime
 [`hasCJKLanguage`]: /configuration/all/#hascjklanguage
 [`isCJKLanguage`]: /content-management/front-matter/#iscjklanguage
-[`Markup.Render.ReadingTime`]: /methods/page/markup/#readingtime

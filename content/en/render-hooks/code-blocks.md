@@ -136,6 +136,6 @@ Then include this snippet at the bottom of your _base_ template, before the clos
 [`RenderShortcodes`]: /methods/page/rendershortcodes/
 [`text.Position`]: /quick-reference/data-types/#source-position
 [highlighting options]: /functions/transform/highlight/#options-1
-[source code]: <{{% eturl render-codeblock-goat %}}>
 [nested page]: /render-hooks/introduction/#nested-pages
+[source code]: <{{% eturl render-codeblock-goat %}}>
 [template lookup order]: /templates/lookup-order/

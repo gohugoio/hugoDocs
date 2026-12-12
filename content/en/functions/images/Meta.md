@@ -88,9 +88,9 @@ This example resizes the image, copies the date and GPS position from the origin
 {{ end }}
 ```
 
-[`fields`]: /configuration/imaging/#fields
-[`Meta`]: /methods/resource/meta/
-[`timeZone`]: /configuration/all/#timezone
 [Exif]: https://en.wikipedia.org/wiki/Exif
-[parsable representation]: /functions/time/astime/#usage
 [XMP]: https://en.wikipedia.org/wiki/Extensible_Metadata_Platform
+[`Meta`]: /methods/resource/meta/
+[`fields`]: /configuration/imaging/#fields
+[`timeZone`]: /configuration/all/#timezone
+[parsable representation]: /functions/time/astime/#usage

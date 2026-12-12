@@ -26,6 +26,6 @@ The expiry date is a [`time.Time`][] value. Format and localize the value with t
 In the example above we explicitly set the expiry date in front matter. With Hugo's default configuration, the `ExpiryDate` method returns the front matter value. This behavior is configurable, allowing you to set fallback values if the expiry date is not defined in front matter. See [details][].
 
 [`time.Format`]: /functions/time/format/
+[`time.Time`]: /quick-reference/data-types/#dates-and-times
 [details]: /configuration/front-matter/#dates
 [time methods]: /methods/time/
-[`time.Time`]: /quick-reference/data-types/#dates-and-times
