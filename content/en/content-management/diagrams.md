@@ -74,6 +74,40 @@ sequenceDiagram
 ```
 ````
 
+## D2 diagrams
+
+Hugo does not provide a built-in template for [D2][] diagrams. Create your own using a code block render hook that sends the diagram to a [Kroki][] server with the [`resources.GetRemote`][] function, and renders the SVG that the server returns:
+
+```go-html-template {file="layouts/_markup/render-codeblock-d2.html" copy=true}
+{{ $url := "https://kroki.io/d2/svg" }}
+{{ $opts := dict
+  "method" "post"
+  "body" .Inner
+  "headers" (dict "Content-Type" "text/plain")
+}}
+{{ with try (resources.GetRemote $url $opts) }}
+  {{ with .Err }}
+    {{ errorf "%s" . }}
+  {{ else with .Value }}
+    {{ .Content | safeHTML }}
+  {{ else }}
+    {{ errorf "Unable to render the D2 diagram at %s" $.Position }}
+  {{ end }}
+{{ end }}
+```
+
+Hugo caches each response, so it sends a new request only when a diagram changes. To keep your diagrams on your own server, run your own Kroki instance and change the URL.
+
+With that you can use the `d2` language in Markdown code blocks:
+
+````md {file="content/example.md" copy=true}
+```d2
+client -> server: request
+server -> database: query
+database: {shape: cylinder}
+```
+````
+
 ## Goat ASCII diagram examples
 
 The following examples demonstrate the range of diagrams you can create with GoAT.
@@ -259,3 +293,6 @@ Created from <https://arthursonzogni.com/Diagon/#Tree>
 [GoAT]: https://github.com/bep/goat
 [code block render hook]: /render-hooks/code-blocks/
 [embedded code block render hook]: <{{% eturl render-codeblock-goat %}}>
+[D2]: https://d2lang.com/
+[Kroki]: https://kroki.io/
+[`resources.GetRemote`]: /functions/resources/getremote/
