@@ -93,12 +93,11 @@ go install -tags withdeploy github.com/gohugoio/hugo@latest
 :--|:--:|:--:|:--:
 Easy to install?|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:
 Easy to upgrade?|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:
-Easy to downgrade?|:heavy_check_mark:|:heavy_check_mark: [^1]|:heavy_check_mark:
-Automatic updates?|:x:|:x: [^2]|:x:
+Easy to downgrade?|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:
+Automatic updates?|:x:|:x:|:x:
 Latest version available?|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:
 
-[^1]: Easy if a previous version is still installed.
-[^2]: Possible but requires advanced configuration.
+With a package manager, downgrading is easy only if a previous version is still installed, and automatic updates are possible but require advanced configuration.
 
 [Chocolatey]: https://chocolatey.org/
 [Git]: https://git-scm.com/book/en/v2/Getting-Started-Installing-Git

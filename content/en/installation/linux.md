@@ -157,12 +157,11 @@ sudo xbps-install -S hugo
 :--|:--:|:--:|:--:|:--:
 Easy to install?|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:
 Easy to upgrade?|:heavy_check_mark:|:heavy_check_mark:|varies|:heavy_check_mark:
-Easy to downgrade?|:heavy_check_mark:|:heavy_check_mark: [^1]|varies|:heavy_check_mark:
-Automatic updates?|:x:|varies [^2]|:x:|:x:
+Easy to downgrade?|:heavy_check_mark:|:heavy_check_mark:|varies|:heavy_check_mark:
+Automatic updates?|:x:|varies|:x:|:x:
 Latest version available?|:heavy_check_mark:|:heavy_check_mark:|varies|:heavy_check_mark:
 
-[^1]: Easy if a previous version is still installed.
-[^2]: Snap packages are automatically updated. Homebrew requires advanced configuration.
+With a package manager, downgrading is easy only if a previous version is still installed. Snap packages update automatically, but automatic updates with Homebrew require advanced configuration.
 
 [Alpine Linux]: https://alpinelinux.org/
 [Arch Linux]: https://archlinux.org/

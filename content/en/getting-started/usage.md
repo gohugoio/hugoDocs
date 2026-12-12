@@ -124,9 +124,7 @@ public/
 
 In a simple hosting environment, where you typically `ftp`, `rsync`, or `scp` your files to the root of a virtual host, the contents of the `public` directory are all that you need.
 
-Most of our users deploy their sites to a [CI/CD](g) platform, where a push[^1] to their remote Git repository triggers a build and deployment. Learn more in the [host and deploy][] section.
-
-[^1]: The Git repository contains the entire project directory, typically excluding the `public` directory because the project is built _after_ the push.
+You can also deploy your site to a [CI/CD](g) platform, where a push to your remote Git repository triggers a build and deployment. Because the platform builds your project after the push, your repository contains the entire project directory, typically excluding the `public` directory. Learn more in the [host and deploy][] section.
 
 [LiveReload]: https://github.com/livereload/livereload-js
 [`--destination`]: /commands/hugo/#options
