@@ -17,7 +17,7 @@ The `images.Contrast` function returns an image filter that changes the contrast
 ## Arguments
 
 `AMOUNT`
-: (`float`) The percentage change in contrast, in the range `[-100, 100]`. A value of `0` has no effect, a value of `-100` produces a solid gray image, and a value of `100` produces an over-contrasted image.
+: (`float64`) The percentage change in contrast, in the range `[-100, 100]`. A value of `0` has no effect, a value of `-100` produces a solid gray image, and a value of `100` produces an over-contrasted image.
 
 ## Examples
 

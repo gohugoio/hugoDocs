@@ -69,7 +69,7 @@ The `transform.ToMath` function accepts an options map. These options are a subs
   ```
 
 `minRuleThickness`
-: (`float`) The minimum thickness of the fraction lines in `em`. Default is `0.04`.
+: (`float64`) The minimum thickness of the fraction lines in `em`. Default is `0.04`.
 
 `output`
 : (`string`) Determines the markup language of the output, one of `html`, `mathml`, or `htmlAndMathml`. Default is `mathml`.
