@@ -261,23 +261,23 @@ duplicateResourceFiles = true
 
 [`ByType`]: /methods/page/resources/#bytype
 [`Content`]: /methods/resource/content/
-[`contentTypes`]: /configuration/content-types/
-[`Get`]: /methods/page/resources/#get
 [`GetMatch`]: /methods/page/resources/#getmatch
 [`GetPage`]: /methods/page/getpage/
+[`Get`]: /methods/page/resources/#get
 [`Match`]: /methods/page/resources/#match
 [`Name`]: /methods/resource/name/
 [`Params`]: /methods/resource/params/
 [`Permalink`]: /methods/resource/permalink/
 [`Publish`]: /methods/resource/publish/
 [`RelPermalink`]: /methods/resource/relpermalink/
+[`ResourceType`]: /methods/resource/resourcetype/
+[`Resource`]: /methods/resource/
+[`Title`]: /methods/resource/title/
+[`contentTypes`]: /configuration/content-types/
 [`renderHooks.image.useEmbedded`]: /configuration/markup/#renderhooksimageuseembedded
 [`renderHooks.link.useEmbedded`]: /configuration/markup/#renderhookslinkuseembedded
-[`Resource`]: /methods/resource/
-[`resources`]: /functions/resources/
 [`resources.Publish`]: /functions/resources/publish/
-[`ResourceType`]: /methods/resource/resourcetype/
-[`Title`]: /methods/resource/title/
+[`resources`]: /functions/resources/
 [build option]: /content-management/build-options/
 [content formats]: /content-management/formats/
 [embedded image render hook]: /render-hooks/images/#embedded-render-hook

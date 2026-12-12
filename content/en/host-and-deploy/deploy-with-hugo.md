@@ -107,10 +107,10 @@ For more information on deploying your site with Hugo, consult the documentation
 - [Configure deployment][], including file inclusion and exclusion, HTTP headers, upload order, and CDN cache invalidation
 - [`hugo deploy`][] command reference
 
-[Amazon S3]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html
-[Application Default Credentials]: https://cloud.google.com/docs/authentication/application-default-credentials
 [AWS CLI]: https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html
 [AWS environment variables]: https://docs.aws.amazon.com/sdkref/latest/guide/environment-variables.html
+[Amazon S3]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html
+[Application Default Credentials]: https://cloud.google.com/docs/authentication/application-default-credentials
 [Azure Blob Storage]: https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blob-static-website
 [Azure CLI]: https://learn.microsoft.com/en-us/cli/azure/install-azure-cli
 [Azure credential chains]: https://learn.microsoft.com/en-us/azure/developer/go/sdk/authentication/credential-chains

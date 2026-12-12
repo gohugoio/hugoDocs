@@ -218,10 +218,10 @@ When you run the `hugo server` command or watch for changes, Hugo polls Sanity a
 
 For more control, see [caching][] in the `resources.GetRemote` documentation.
 
-[caching]: /functions/resources/getremote/#caching
 [Portable Text]: https://www.portabletext.org/
 [RFC 7234]: https://tools.ietf.org/html/rfc7234
 [Sanity]: https://www.sanity.io/
+[caching]: /functions/resources/getremote/#caching
 [code-input]: https://www.sanity.io/plugins/code-input
 [content adapter]: /content-management/content-adapters/
 [image render hook]: /render-hooks/images/

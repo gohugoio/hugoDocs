@@ -325,16 +325,16 @@ If a date/time string includes a time zone offset, Hugo uses that offset. Otherw
 [`timeZone`]: /configuration/all/#timezone
 [aliases]: /content-management/urls/#aliases
 [build options]: /content-management/build-options/
-[output formats for the page kind]: /configuration/outputs/#outputs-per-page
+[cascade values in your project configuration]: /configuration/cascade/
 [content format]: /content-management/formats/
 [content formats]: /content-management/formats/#classification
-[cascade values in your project configuration]: /configuration/cascade/
 [leaf bundles]: /content-management/organization/#leaf-bundles
 [menus]: /content-management/menus/#define-in-front-matter
+[output formats for the page kind]: /configuration/outputs/#outputs-per-page
 [output formats]: /configuration/output-formats/
 [page resources]: /content-management/page-resources/#metadata
 [sitemap template]: /templates/sitemap/
+[slug]: /content-management/urls/#slug
 [target a specific template]: /templates/lookup-order/#target-a-template
 [term names]: /content-management/taxonomies/#term-names
-[slug]: /content-management/urls/#slug
 [url]: /content-management/urls/#url

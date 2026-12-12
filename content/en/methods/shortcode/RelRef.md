@@ -35,5 +35,5 @@ These examples use a shortcode called from a page in the English site of a multi
 {{ .RelRef $opts }} → /de/books/book-1/index.json
 ```
 
-[`urls.RelRef`]: /functions/urls/relref/
 [`Ref`]: /methods/shortcode/ref/
+[`urls.RelRef`]: /functions/urls/relref/

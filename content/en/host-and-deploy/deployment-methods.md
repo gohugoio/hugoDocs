@@ -35,13 +35,13 @@ Build your site on your local machine or in your own environment, then transfer 
 [Azure Static Web Apps]: /host-and-deploy/deploy-to-azure-static-web-apps/
 [Cloudflare]: /host-and-deploy/deploy-to-cloudflare/
 [Codeberg Pages]: /host-and-deploy/deploy-to-codeberg-pages/
+[FTP]: /host-and-deploy/deploy-with-ftp/
 [Firebase]: /host-and-deploy/deploy-to-firebase/
 [GitHub Pages]: /host-and-deploy/deploy-to-github-pages/
 [GitLab Pages]: /host-and-deploy/deploy-to-gitlab-pages/
-[Netlify]: /host-and-deploy/deploy-to-netlify/
-[Render]: /host-and-deploy/deploy-to-render/
-[Vercel]: /host-and-deploy/deploy-to-vercel/
-[FTP]: /host-and-deploy/deploy-with-ftp/
 [Hugo]: /host-and-deploy/deploy-with-hugo/
+[Netlify]: /host-and-deploy/deploy-to-netlify/
 [Rclone]: /host-and-deploy/deploy-with-rclone/
+[Render]: /host-and-deploy/deploy-to-render/
 [Rsync]: /host-and-deploy/deploy-with-rsync/
+[Vercel]: /host-and-deploy/deploy-to-vercel/

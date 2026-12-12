@@ -35,5 +35,5 @@ These examples use a page in the English site of a multilingual project:
 {{ .RelRef $opts }} → /de/books/book-1/index.json
 ```
 
-[`urls.RelRef`]: /functions/urls/relref/
 [`Ref`]: /methods/page/ref/
+[`urls.RelRef`]: /functions/urls/relref/

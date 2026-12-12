@@ -46,5 +46,5 @@ With the locale set to `de-DE`:
 {{ lang.FormatAccounting 0 "USD" -1234.5 }} → -1.235 $
 ```
 
-[`lang.FormatCurrency`]: /functions/lang/formatcurrency/
 [ISO 4217]: https://www.iso.org/iso-4217-currency-codes.html
+[`lang.FormatCurrency`]: /functions/lang/formatcurrency/

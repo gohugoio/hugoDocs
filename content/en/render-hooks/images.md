@@ -129,6 +129,6 @@ To render standalone images within `figure` elements, set `wrapStandAloneImageWi
 [`RenderShortcodes`]: /methods/page/rendershortcodes/
 [`renderHooks.image.useEmbedded`]: /configuration/markup/#renderhooksimageuseembedded
 [`text.Position`]: /quick-reference/data-types/#source-position
-[source code]: <{{% eturl render-image %}}>
 [nested page]: /render-hooks/introduction/#nested-pages
+[source code]: <{{% eturl render-image %}}>
 [template lookup order]: /templates/lookup-order/

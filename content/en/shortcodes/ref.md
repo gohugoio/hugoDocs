@@ -61,9 +61,9 @@ Hugo renders this to:
 <p><a href="https://example.org/de/books/book-1/index.json">Link D</a></p>
 ```
 
-[`renderHooks.link.useEmbedded`]: /configuration/markup/#renderhookslinkuseembedded
-[`relref`]: /shortcodes/relref/
 [Markdown notation]: /content-management/shortcodes/#notation
+[`relref`]: /shortcodes/relref/
+[`renderHooks.link.useEmbedded`]: /configuration/markup/#renderhookslinkuseembedded
 [embedded link render hook]: /render-hooks/links/#embedded-render-hook
 [render hooks]: /render-hooks/
 [source code]: <{{% eturl ref %}}>

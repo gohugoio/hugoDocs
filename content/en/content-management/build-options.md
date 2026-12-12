@@ -284,7 +284,7 @@ public/
 [`Permalink`]: /methods/resource/permalink/
 [`Publish`]: /methods/resource/publish/
 [`RelPermalink`]: /methods/resource/relpermalink/
-[`resources.Publish`]: /functions/resources/publish/
 [`Site.GetPage`]: /methods/site/getpage/
+[`resources.Publish`]: /functions/resources/publish/
 [page bundles]: /content-management/organization/#page-bundles
 [page resources]: /content-management/page-resources/

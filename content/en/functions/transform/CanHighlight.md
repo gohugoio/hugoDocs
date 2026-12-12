@@ -23,6 +23,6 @@ If the syntax highlighter does not support a language, it renders the code witho
 {{ transform.CanHighlight "klingon" }} → false
 ```
 
-[`transform.Highlight`]: /functions/transform/highlight/
 [`transform.HighlightCodeBlock`]: /functions/transform/highlightcodeblock/
+[`transform.Highlight`]: /functions/transform/highlight/
 [supported languages]: /content-management/syntax-highlighting/#languages

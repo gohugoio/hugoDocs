@@ -43,7 +43,7 @@ Counting words in the page above:
 ```
 
 [`FuzzyWordCount`]: /methods/page/fuzzywordcount/
+[`Markup.Render.WordCount`]: /methods/page/markup/#wordcount
 [`hasCJKLanguage`]: /configuration/all/#hascjklanguage
 [`isCJKLanguage`]: /content-management/front-matter/#iscjklanguage
-[`Markup.Render.WordCount`]: /methods/page/markup/#wordcount
 [`strings.CountWords`]: /functions/strings/countwords/

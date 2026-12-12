@@ -104,6 +104,6 @@ To add a `rel` attribute set to `external` to links with an absolute URL:
 [`RenderShortcodes`]: /methods/page/rendershortcodes/
 [`renderHooks.link.useEmbedded`]: /configuration/markup/#renderhookslinkuseembedded
 [`text.Position`]: /quick-reference/data-types/#source-position
-[source code]: <{{% eturl render-link %}}>
 [nested page]: /render-hooks/introduction/#nested-pages
+[source code]: <{{% eturl render-link %}}>
 [template lookup order]: /templates/lookup-order/

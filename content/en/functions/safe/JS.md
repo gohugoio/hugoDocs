@@ -37,6 +37,6 @@ The rendered output:
 <script>const b = x + y</script>
 ```
 
-[`transform.Unmarshal`]: /functions/transform/unmarshal/
 [Go documentation]: https://pkg.go.dev/html/template#JS
+[`transform.Unmarshal`]: /functions/transform/unmarshal/
 [safe types]: /quick-reference/data-types/#safe-types

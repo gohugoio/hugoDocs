@@ -183,10 +183,10 @@ Import the variables in the CSS entry file:
 ```
 
 [Node.js]: https://nodejs.org/en
-[modern browser]: https://tailwindcss.com/docs/compatibility#browser-support
-[standalone binary]: https://github.com/tailwindlabs/tailwindcss/releases/latest
 [`css.Build`]: /functions/css/build/
 [`externals`]: /functions/css/build/#externals
 [`templates.Defer`]: /functions/templates/defer/
 [`vars`]: /functions/css/build/#vars
+[modern browser]: https://tailwindcss.com/docs/compatibility#browser-support
+[standalone binary]: https://github.com/tailwindlabs/tailwindcss/releases/latest
 [typography plugin]: https://github.com/tailwindlabs/tailwindcss-typography

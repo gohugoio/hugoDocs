@@ -87,13 +87,13 @@ Which page methods trigger content rendering?
 
 For other questions, visit the forum.
 
+[Go template documentation]: https://pkg.go.dev/text/template#hdr-Variables
 [`Paginate`]: /methods/page/paginate/
 [`Paginator`]: /methods/page/paginator/
 [`Store`]: /methods/page/store/
 [environment variables]: /configuration/introduction/#environment-variables
 [forum]: https://discourse.gohugo.io
-[shortcode notation]: /content-management/shortcodes/#notation
 [page bundles]: /content-management/organization/#page-bundles
 [pagination]: /templates/pagination/
 [requesting help]: https://discourse.gohugo.io/t/requesting-help/9132
-[Go template documentation]: https://pkg.go.dev/text/template#hdr-Variables
+[shortcode notation]: /content-management/shortcodes/#notation

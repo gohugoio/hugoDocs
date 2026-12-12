@@ -25,8 +25,8 @@ To render the content in a named scope, call [`Markup.Render.FuzzyWordCount`][] 
 {{ .FuzzyWordCount }} → 200
 ```
 
+[`Markup.Render.FuzzyWordCount`]: /methods/page/markup/#fuzzywordcount
+[`WordCount`]: /methods/page/wordcount/
 [`hasCJKLanguage`]: /configuration/all/#hascjklanguage
 [`isCJKLanguage`]: /content-management/front-matter/#iscjklanguage
-[`Markup.Render.FuzzyWordCount`]: /methods/page/markup/#fuzzywordcount
 [`strings.CountWords`]: /functions/strings/countwords/
-[`WordCount`]: /methods/page/wordcount/

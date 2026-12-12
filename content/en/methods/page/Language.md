@@ -159,11 +159,11 @@ Use the code below to create a language selector, allowing users to navigate bet
 
 [RFC 5646]: https://datatracker.ietf.org/doc/html/rfc5646
 [`direction`]: /configuration/languages/#direction
+[`label`]: /configuration/languages/#label
 [`lang.FormatAccounting`]: /functions/lang/formataccounting/
 [`lang.FormatCurrency`]: /functions/lang/formatcurrency/
 [`lang.FormatNumber`]: /functions/lang/formatnumber/
 [`lang.FormatPercent`]: /functions/lang/formatpercent/
 [`lang.Translate`]: /functions/lang/translate/
-[`label`]: /configuration/languages/#label
 [`locale`]: /configuration/languages/#locale
 [details]: /methods/site/language/
