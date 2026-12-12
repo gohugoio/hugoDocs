@@ -21,7 +21,7 @@ There are several common [reasons for deprecation][]:
 
 After the project team deprecates something in code, Hugo does the following:
 
-1. Logs an INFO message for 3 minor releases.[^1]
+1. Logs an INFO message for 3 minor releases. For example, an upgrade from v0.1.1 to v0.2.0 is a minor release.
 1. Logs a WARN message for another 12 minor releases.
 1. Logs an ERROR message and fails the build after that.
 
@@ -44,7 +44,5 @@ hugo build --logLevel info | grep deprecate
 ```
 
 Run this command every time you upgrade Hugo.
-
-[^1]: For example, an upgrade from v0.1.1 to v0.2.0 is a minor release.
 
 [reasons for deprecation]: https://en.wikipedia.org/wiki/Deprecation
