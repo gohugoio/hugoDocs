@@ -286,7 +286,9 @@ For more information on hosting and managing your site with Firebase Hosting, co
 
 - [General documentation][]
 - [Custom domain setup][]
+- [Custom 404 page][]
 
+[Custom 404 page]: https://firebase.google.com/docs/hosting/full-config#404
 [Custom domain setup]: https://firebase.google.com/docs/hosting/custom-domain
 [Firebase console]: https://console.firebase.google.com/
 [General documentation]: https://firebase.google.com/docs/hosting

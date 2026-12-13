@@ -256,8 +256,10 @@ For more information on hosting and managing your site with Codeberg Pages, cons
 
 - [General documentation][]
 - [Custom domain setup][]
+- [Custom 404 page][]
 
 [Codeberg documentation]: https://docs.codeberg.org/codeberg-pages/forgejo-actions/
+[Custom 404 page]: https://docs.codeberg.org/codeberg-pages/advanced-usage/#custom-error-page-for-404s
 [Custom domain setup]: https://docs.codeberg.org/codeberg-pages/using-custom-domain/
 [General documentation]: https://docs.codeberg.org/codeberg-pages/
 [`cacheDir`]: /configuration/all/#cachedir

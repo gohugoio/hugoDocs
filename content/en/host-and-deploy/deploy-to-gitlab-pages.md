@@ -204,7 +204,9 @@ For more information on hosting and managing your site with GitLab Pages, consul
 
 - [General documentation][]
 - [Custom domain setup][]
+- [Custom 404 page][]
 
+[Custom 404 page]: https://docs.gitlab.com/user/project/pages/introduction/#custom-error-codes-pages
 [Custom domain setup]: https://docs.gitlab.com/user/project/pages/custom_domains_ssl_tls_certification/
 [General documentation]: https://docs.gitlab.com/ee/user/project/pages/
 [`baseURL`]: /configuration/all/#baseurl

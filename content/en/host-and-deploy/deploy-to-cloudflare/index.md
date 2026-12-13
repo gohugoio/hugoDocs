@@ -276,7 +276,9 @@ For more information on hosting and managing your site with Cloudflare Workers, 
 
 - [General documentation][]
 - [Custom domain setup][]
+- [Custom 404 page][]
 
+[Custom 404 page]: https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/#custom-404-pages
 [Custom domain setup]: https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
 [General documentation]: https://developers.cloudflare.com/workers/
 [Google Cloud Scheduler]: https://docs.cloud.google.com/scheduler/docs/overview
