@@ -107,15 +107,26 @@ For more information on deploying your site with Hugo, consult the documentation
 - [Configure deployment][], including file inclusion and exclusion, HTTP headers, upload order, and CDN cache invalidation
 - [`hugo deploy`][] command reference
 
+To serve a custom 404 page, consult the official documentation for your storage service or CDN:
+
+- [Amazon CloudFront custom error responses][]
+- [Amazon S3 custom error document][]
+- [Azure Blob Storage error document][]
+- [Google Cloud Storage error page][]
+
 [AWS CLI]: https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html
 [AWS environment variables]: https://docs.aws.amazon.com/sdkref/latest/guide/environment-variables.html
+[Amazon CloudFront custom error responses]: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/GeneratingCustomErrorResponses.html
+[Amazon S3 custom error document]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/CustomErrorDocSupport.html
 [Amazon S3]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html
 [Application Default Credentials]: https://cloud.google.com/docs/authentication/application-default-credentials
+[Azure Blob Storage error document]: https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blob-static-website-how-to#enable-static-website-hosting
 [Azure Blob Storage]: https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blob-static-website
 [Azure CLI]: https://learn.microsoft.com/en-us/cli/azure/install-azure-cli
 [Azure credential chains]: https://learn.microsoft.com/en-us/azure/developer/go/sdk/authentication/credential-chains
 [Configure deployment]: /configuration/deployment/
 [Google Cloud CLI]: https://cloud.google.com/sdk/docs/install
+[Google Cloud Storage error page]: https://cloud.google.com/storage/docs/static-website#error-page
 [Google Cloud Storage]: https://cloud.google.com/storage/docs/hosting-static-website
 [SignInLocalDevelopmentAccess]: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/SignInLocalDevelopmentAccess.html
 [Storage Blob Data Contributor]: https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/storage#storage-blob-data-contributor

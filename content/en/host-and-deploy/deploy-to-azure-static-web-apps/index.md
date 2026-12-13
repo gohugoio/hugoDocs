@@ -286,7 +286,9 @@ For more information on hosting and managing your site with Azure Static Web App
 
 - [General documentation][]
 - [Custom domain setup][]
+- [Custom 404 page][]
 
+[Custom 404 page]: https://learn.microsoft.com/en-us/azure/static-web-apps/configuration#response-overrides
 [Custom domain setup]: https://learn.microsoft.com/en-us/azure/static-web-apps/custom-domain-external
 [General documentation]: https://learn.microsoft.com/en-us/azure/static-web-apps/overview
 [Static Web Apps]: https://portal.azure.com/#browse/Microsoft.Web%2FStaticSites

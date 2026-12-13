@@ -227,7 +227,9 @@ For more information on hosting and managing your site with Vercel, consult the 
 
 - [General documentation][]
 - [Custom domain setup][]
+- [Custom 404 page][]
 
+[Custom 404 page]: https://vercel.com/docs/routing/custom-404-pages
 [Custom domain setup]: https://vercel.com/docs/domains/working-with-domains/add-a-domain
 [General documentation]: https://vercel.com/docs
 [`cacheDir`]: /configuration/all/#cachedir

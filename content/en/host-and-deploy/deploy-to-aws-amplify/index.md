@@ -200,8 +200,10 @@ For more information on hosting and managing your site with AWS Amplify, consult
 
 - [General documentation][]
 - [Custom domain setup][]
+- [Custom 404 page][]
 
 [Amplify Console]: https://console.aws.amazon.com/amplify/apps
+[Custom 404 page]: https://docs.aws.amazon.com/amplify/hosting/userguide/redirect-rewrite-examples.html
 [Custom domain setup]: https://docs.aws.amazon.com/amplify/latest/userguide/custom-domains.html
 [General documentation]: https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html
 [`cacheDir`]: /configuration/all/#cachedir
