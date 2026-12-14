@@ -21,7 +21,7 @@ The `urls.RelLangURL` function returns a relative URL with a language prefix, if
 
 In most cases, omit the leading slash so that the result includes the path of the `baseURL`.
 
-The language prefix is the language key of the current site. The function omits the prefix for the [default language](g) unless you set [`defaultContentLanguageInSubdir`][] to `true` in your project configuration. If the input already begins with the language prefix, the function does not add it again. In a monolingual project, or in a [multihost][] project, the function behaves like the [`urls.RelURL`][] function.
+The language prefix is the language key of the current site. The function omits the prefix for the [default language](g) unless you set [`defaultContentLanguageInSubdir`][] to `true` in your project configuration. If the input already begins with the language prefix, the function does not add it again. In a monolingual project, or in a [multihost](g) project, the function behaves like the [`urls.RelURL`][] function.
 
 ## Examples
 
@@ -90,4 +90,3 @@ A protocol-relative URL:
 [`baseURL`]: /configuration/all/#baseurl
 [`defaultContentLanguageInSubdir`]: /configuration/all/#defaultcontentlanguageinsubdir
 [`urls.RelURL`]: /functions/urls/relurl/
-[multihost]: /configuration/languages/#multihost

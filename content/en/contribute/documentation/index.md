@@ -220,6 +220,7 @@ Link to glossary terms as described in [links](#links), and use terms consistent
 - "home page" (two words)
 - "map" (instead of "dictionary")
 - "Markdown" (capitalized)
+- "multihost" (one word) and "single-host" (hyphenated), both lowercase, as in "a multihost project" or "a single-host project." Do not write "multilingual multihost," because every multihost project is multilingual. Write "multilingual single-host" only when the statement does not apply to a project with one language.
 - "Node.js" (first mention per page), "Node" (subsequent mentions), "node" (for the executable), "npm" (always lowercase)
 - "open source" (noun), "open-source" (adjective)
 - "print" (to write a value to the output, such as with an action like `{{ .Title }}`)

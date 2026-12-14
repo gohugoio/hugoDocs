@@ -24,7 +24,7 @@ Search engines that honor the Robots Exclusion Protocol interpret this as permis
 
 To override the embedded template, create a `layouts/robots.txt` file in your project or in a [module](g).
 
-In a multilingual project with a single host, Hugo generates one robots.txt file in the root of the `public` directory. In a [multihost][] project, Hugo generates a robots.txt file for each language. To use a different template for a language, include the language key in the file name, such as `layouts/robots.de.txt`.
+In a [single-host](g) project, Hugo generates one robots.txt file in the root of the `public` directory. In a [multihost](g) project, Hugo generates a robots.txt file for each language. To use a different template for a language, include the language key in the file name, such as `layouts/robots.de.txt`.
 
 ## Example
 
@@ -46,4 +46,3 @@ This template creates a robots.txt file with a `Disallow` directive for each pag
 > Remember that Hugo copies everything in the `static` directory to the root of the `public` directory when you build your project.
 
 [embedded template]: <{{% eturl robots %}}>
-[multihost]: /configuration/languages/#multihost

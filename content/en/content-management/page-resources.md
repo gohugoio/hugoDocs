@@ -189,7 +189,7 @@ Each `src` pattern has its own `:counter` for `name` and its own `:counter` for 
 
 ## Multilingual
 
-A page resource without a language identifier in its file name is shared by every translation of the page. By default, with a multilingual single-host project, Hugo publishes each shared page resource once, instead of once per language.
+A page resource without a language identifier in its file name is shared by every translation of the page. By default, in a multilingual [single-host](g) project, Hugo publishes each shared page resource once, instead of once per language.
 
 > [!NOTE]
 > This behavior is limited to Markdown content. Hugo copies the shared page resources of pages in other content formats to each language.

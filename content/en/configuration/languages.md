@@ -151,7 +151,7 @@ weight = 2
 
 ## Multihost
 
-Hugo supports multiple languages in a multihost configuration. This means you can define a `baseURL` for each language.
+{{% glossary-term multihost %}}
 
 > [!NOTE]
 > If you define a `baseURL` for one language, you must define a unique `baseURL` for all languages. Hugo does not report an error if you omit one or reuse one, but the published sites will have incorrect URLs.

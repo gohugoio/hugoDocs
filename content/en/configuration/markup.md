@@ -223,7 +223,7 @@ Each setting other than `disable` is the replacement for the punctuation shown b
 These settings configure the Goldmark parser, renderer, and render hooks:
 
 `duplicateResourceFiles`
-: (`bool`) Whether to duplicate shared page resources for each language on multilingual single-host projects. See [multilingual page resources][] for details. Default is `false`.
+: (`bool`) Whether to duplicate shared page resources for each language on multilingual [single-host](g) projects. See [multilingual page resources][] for details. Default is `false`.
 
 `parser.attribute.block`
 : (`bool`) Whether to enable [Markdown attributes][] for block elements. Default is `false`.
