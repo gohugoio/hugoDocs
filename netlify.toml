@@ -3,7 +3,7 @@
 	command = "npm ls && hugo --gc --minify --logLevel info"
 
 	[build.environment]
-		HUGO_VERSION = "0.172.2"
+		HUGO_VERSION = "0.172.3"
 
 [context.production.environment]
 	HUGO_ENV           = "production"
