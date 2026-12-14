@@ -124,7 +124,7 @@ The `params` category is an exception. Hugo merges the custom parameters that yo
 
 ## Language keys
 
-Language keys must conform to the syntax described in [RFC 5646][]. For example:
+Language keys should conform to the syntax described in [RFC 5646][]. Hugo converts language keys to lowercase, so the key `pt-BR` produces the URL path `/pt-br/` and the [`Language.Name`][] value `pt-br`. The [`locale`](#locale) setting preserves its case. For example:
 
 {{< code-toggle file=hugo >}}
 defaultContentLanguage = 'de'
@@ -154,7 +154,7 @@ weight = 2
 Hugo supports multiple languages in a multihost configuration. This means you can define a `baseURL` for each language.
 
 > [!NOTE]
-> If you define a `baseURL` for one language, you must define a unique `baseURL` for all languages.
+> If you define a `baseURL` for one language, you must define a unique `baseURL` for all languages. Hugo does not report an error if you omit one or reuse one, but the published sites will have incorrect URLs.
 
 For example, this configuration defines a different `baseURL` for each of two languages:
 
@@ -215,8 +215,9 @@ In the example above, omit `contentDir` if [translating by file name][].
 [RFC 5646]: https://datatracker.ietf.org/doc/html/rfc5646#section-2.1
 [`Language.Direction`]: /methods/site/language/#direction
 [`Language.Label`]: /methods/site/language/#label
+[`Language.Name`]: /methods/site/language/#name
 [`Title`]: /methods/site/title/
 [`defaultContentRoleInSubdir`]: /configuration/all/#defaultcontentroleinsubdir
 [`defaultContentVersionInSubdir`]: /configuration/all/#defaultcontentversioninsubdir
-[`dir`]: https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/dir
+[`dir`]: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir
 [translating by file name]: /content-management/multilingual/#translation-by-file-name

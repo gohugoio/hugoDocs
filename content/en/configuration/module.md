@@ -102,6 +102,9 @@ Each import accepts these settings:
 `ignoreImports`
 : (`bool`) Whether to ignore module imports. Default is `false`.
 
+`mounts`
+: (`slice`) The mounts for this import, each using the settings described in [mounts](#mounts-1). If set, Hugo uses these mounts instead of the mounts defined in the module's configuration.
+
 `noMounts`
 : (`bool`) Whether to disable directory mounting for this import. Default is `false`.
 

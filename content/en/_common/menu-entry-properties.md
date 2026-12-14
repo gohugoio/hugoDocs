@@ -7,7 +7,7 @@ This description list intentionally excludes the `pageRef` and `url` properties.
 -->
 
 `identifier`
-: (`string`) Required when two or more menu entries have the same `name`, or when localizing the `name` using translation tables. Must start with a letter, followed by letters, digits, or underscores.
+: (`string`) Required when two or more menu entries have the same `name`, or when localizing the `name` using translation tables. Must be a valid [identifier](g).
 
 `name`
 : (`string`) The text to display when rendering the menu entry.

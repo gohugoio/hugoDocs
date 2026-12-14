@@ -67,7 +67,7 @@ To use a different configuration file when building your project, use the `--con
 hugo build --config other.toml
 ```
 
-To combine two or more configuration files, list them separated by commas. Hugo loads the files from left to right:
+To combine two or more configuration files, list them separated by commas. Hugo loads the files from left to right, and ignores any file that does not exist without reporting an error:
 
 ```sh
 hugo build --config a.toml,b.yaml,c.json
@@ -92,6 +92,8 @@ my-project/
     └── production/
         └── params.toml
 ```
+
+If your project also has a configuration file in the root of the project directory, Hugo loads that file first, so for a conflicting key, the value from the configuration directory wins.
 
 The configuration categories are {{< configuration-categories >}}.
 
@@ -126,7 +128,7 @@ pageRef = '/'
 weight = 10
 {{< /code-toggle >}}
 
-For pure slice-typed keys such as `cascade` and `permalinks`, including the category name is required. For example:
+For pure slice-typed keys such as `cascade` and `permalinks`, always include the category name. For example:
 
 {{< code-toggle file=config/_default/cascade >}}
 [[cascade]]
@@ -282,17 +284,17 @@ title = 'My New Hugo Site'
 theme = ['theme-a','theme-b']
 {{< /code-toggle >}}
 
-A root-level `_merge` set to `none` disables merging of module configuration entirely, regardless of any `_merge` value set on individual configuration categories. A root-level `_merge` set to `shallow` or `deep` instead changes the default merge strategy for configuration categories that do not specify their own `_merge` value.
+A root-level `_merge` set to `none` disables merging of module configuration entirely, regardless of any `_merge` value set on individual configuration categories. A root-level `_merge` set to `shallow` or `deep` instead changes the default merge strategy for configuration categories that do not specify their own `_merge` value. A root-level `_merge` set to `deep` also merges module values for general settings and slice-typed categories that the project configuration does not define, such as `copyright`, `disableKinds`, and `cascade`.
 
 > [!NOTE]
-> Hugo can merge map configuration values from modules into the project configuration, but cannot merge slice values. This applies to slice-typed configuration categories such as `menus`, as well as to map keys whose values are slices, such as the per-kind format lists in `outputs`.
+> Hugo can merge map configuration values from modules into the project configuration, but never combines two slices. If the project configuration defines a key whose value is a slice, Hugo uses the project's slice and ignores the module's slice. If the project configuration does not define the key, Hugo copies the module's slice, subject to the merge strategy. This applies to any key whose value is a slice, such as each menu in `menus`, which maps menu names to slices of menu entries, and the per-kind format lists in `outputs`.
 
 ### Security implications
 
 Most configuration categories default to a `none` merge strategy specifically to protect your project from third-party modules.
 
 > [!WARNING]
-> Setting `_merge` to `shallow` or `deep` removes that protection, whether applied directly to a security-sensitive key such as `markup` or `security`, or set at the root of your configuration to change the default for every key. Only use a permissive `_merge` value for these keys if you trust every module in your project.
+> Setting `_merge` to `shallow` or `deep` removes that protection, whether applied directly to a security-sensitive key such as `markup` or `security`, or set at the root of your configuration to change the default for every key. A root-level `_merge` set to `deep` also allows modules to set general settings that your project configuration does not define, including the legacy `enableInlineShortcodes` setting, which enables inline shortcodes. Only use a permissive `_merge` value for these keys if you trust every module in your project.
 
 ## Localized settings
 
@@ -341,6 +343,8 @@ In addition to configuring standard settings, environment variables may be used 
 `DART_SASS_BINARY`
 : (`string`) The absolute path to the Dart Sass executable. By default, Hugo searches for the executable in each of the paths in the `PATH` environment variable.
 
+  You must also add the absolute path to the [`security.exec.allow`][] allowlist, otherwise Hugo fails to run the executable. A value you set for `security.exec.allow` replaces the default value, so include the default patterns to continue allowing those executables.
+
 `HUGO_ENVIRONMENT`
 : (`string`) The build environment. The `--environment` command-line flag overrides this value. Default is `development` when running `hugo server`, and `production` otherwise.
 
@@ -348,7 +352,7 @@ In addition to configuring standard settings, environment variables may be used 
 : (`string`) A format string for the file path, line number, and column number displayed when reporting errors, or when calling the `Position` method from a shortcode or Markdown render hook. Valid tokens are `:file`, `:line`, and `:col`. Default is `":file::line::col"`, where the quotation marks are part of the format.
 
 `HUGO_MEMORYLIMIT`
-: (`int`) The maximum amount of system memory, in gigabytes, that Hugo can use while building your project. Hugo treats this value as a best-effort limit, so do not expect Hugo to build a million pages with only 1 GB of memory. To see how Hugo manages memory during the build, run `hugo build --logLevel info` and look for the `dynacache` label in the output. Default is 25% of total system memory.
+: (`float64`) The amount of memory, in gigabytes, that Hugo can use for its in-memory caches while building your project, such as `0.5` or `4`. When memory usage exceeds this value, Hugo evicts entries from the caches. This value does not limit the total memory that Hugo uses, so set it lower than the available system memory. To see how Hugo manages memory during the build, run `hugo build --logLevel info` and look for the `dynacache` label in the output. Default is 25% of total system memory.
 
 `HUGO_NUMWORKERMULTIPLIER`
 : (`int`) The number of workers used in parallel processing. Default is the number of logical CPUs.
@@ -378,10 +382,10 @@ Display the complete project configuration with:
 hugo config
 ```
 
-Display a specific configuration setting with:
+The `hugo config` command prints every key in lowercase. Display a specific configuration setting with a case-insensitive search:
 
 ```sh
-hugo config | grep [key]
+hugo config | grep -i [key]
 ```
 
 Display the configured file mounts with:
@@ -400,6 +404,7 @@ hugo config mounts
 [`imaging`]: /configuration/all/#imaging
 [`locale`]: /configuration/all/#locale
 [`params`]: /configuration/all/#params
+[`security.exec.allow`]: /configuration/security/#execallow
 [`title`]: /configuration/all/#title
 [localized settings]: /configuration/languages/#localized-settings
 [permitted delimiter]: https://pubs.opengroup.org/onlinepubs/000095399/basedefs/xbd_chap08.html

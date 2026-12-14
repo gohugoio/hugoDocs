@@ -134,6 +134,7 @@ Configure the related content identification:
 
 {{< code-toggle file=hugo >}}
 [related]
+includeNewer = true
 threshold = 50
 toLower = true
 [[related.indices]]

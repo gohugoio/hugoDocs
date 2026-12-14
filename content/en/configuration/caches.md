@@ -12,7 +12,7 @@ The `caches` key configures the file caches that Hugo uses to store data on disk
 Hugo uses these file caches:
 
 `assets`
-: Caches processed CSS and Sass resources.
+: Caches the output of the [`css.PostCSS`][] and [`css.Sass`][] functions.
 
 `getresource`
 : Caches files fetched from remote URLs via the [`resources.GetRemote`][] function.
@@ -40,13 +40,13 @@ This is the default configuration:
 
 {{< code-toggle config=caches />}}
 
-Each file cache accepts these settings:
+Each file cache accepts these settings. Hugo reports an error if you configure a file cache that is not listed above.
 
 `dir`
-: (`string`) The absolute file system path where Hugo stores the cached files. You can begin the path with the `:cacheDir` or `:resourceDir` [tokens](#tokens) to anchor the cache to specific system or project locations.
+: (`string`) The absolute file system path where Hugo stores the cached files. You can begin the path with the `:cacheDir` or `:resourceDir` [tokens](#tokens) to anchor the cache to specific system or project locations. Hugo reports an error if the path does not resolve to an absolute path, unless it begins with `:resourceDir`. Hugo stores each file cache in its own subdirectory named after the file cache, so several file caches can share the same `dir` value.
 
 `maxAge`
-: (`string` or `int`) The duration a cached entry remains valid before being evicted, expressed as a [duration](g). A value of `0` disables the cache for that key, and a value of `-1` means the cache entry never expires.
+: (`int` or `string`) The duration a cached entry remains valid before being evicted, expressed as a [duration](g) such as `1h` or `30m`. A value of `0` disables the cache for that key, and a negative value such as `-1` means the cache entry never expires. Hugo interprets any other integer as a number of nanoseconds, so use a duration string for every value other than `0` and `-1`.
 
 ## Tokens
 
@@ -62,6 +62,8 @@ Use these tokens in the `dir` setting:
 : The designated directory for caching output from [asset pipelines](g), set with the [`resourceDir`][] setting.
 
 [`cacheDir`]: /configuration/all/#cachedir
+[`css.PostCSS`]: /functions/css/postcss/
+[`css.Sass`]: /functions/css/sass/
 [`resourceDir`]: /configuration/all/#resourcedir
 [`resources.GetRemote`]: /functions/resources/getremote/
 [`transform.ToMath`]: /functions/transform/tomath/

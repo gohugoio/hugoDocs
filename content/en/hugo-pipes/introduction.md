@@ -79,5 +79,5 @@ The [`css.PostCSS`][] and [`css.Sass`][] functions also write their results to d
 [`resources.Get`]: /functions/resources/get/
 [`resources.Match`]: /functions/resources/match/
 [`resources.Publish`]: /functions/resources/publish/
-[mounted]: /configuration/module/#mounts
+[mounted]: /configuration/module/#mounts-1
 [page resources]: /content-management/page-resources/

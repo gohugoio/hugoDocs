@@ -147,4 +147,4 @@ Encoding the permalink of the current page, and hiding the QR code with CSS unle
 
 [QR code]: https://en.wikipedia.org/wiki/QR_code
 [`qr`]: /shortcodes/qr/
-[hexadecimal color]: https://developer.mozilla.org/en-US/docs/Web/CSS/hex-color
+[hexadecimal color]: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/hex-color

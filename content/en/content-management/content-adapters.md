@@ -139,6 +139,8 @@ Key|Description|Required
 
 While `path` is the only required field, we recommend setting `title` as well.
 
+Hugo fills in an omitted date from the other dates you set, following the date sources defined in the [front matter configuration][]. Hugo ignores the tokens and custom front matter fields in that configuration.
+
 When setting the `path`, Hugo transforms the given string to a logical path. For example, setting `path` to `A B C` produces a logical path of `/section/a-b-c`.
 
 ## Resource map
@@ -342,6 +344,7 @@ To detect page collisions, use the `--printPathWarnings` flag when building your
 
 [content formats]: /content-management/formats/#classification
 [examples]: /methods/page/store/
+[front matter configuration]: /configuration/front-matter/
 [front matter field]: /content-management/front-matter/#fields
 [media type]: https://en.wikipedia.org/wiki/Media_type
 [syntax]: /templates/introduction/

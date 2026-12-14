@@ -11,7 +11,7 @@ The `outputFormats` key defines the output formats that Hugo can render.
 
 {{% glossary-term "output format" %}}
 
-You can output a page in as many formats as you want. Define any number of output formats, provided each resolves to a unique file system path.
+You can output a page in as many formats as you want. Define any number of output formats, provided each resolves to a unique file system path. Hugo does not report an error if two output formats resolve to the same path. Instead, one file silently overwrites the other. Use the [`printPathWarnings`][] setting to detect duplicate paths.
 
 This is the default output format configuration in tabular form:
 
@@ -69,7 +69,7 @@ Each output format accepts these settings:
 : (`bool`) Whether to exclude this output format from the values returned by the [`AlternativeOutputFormats`][] method on a `Page` object. Default is `false`.
 
 `noUgly`
-: (`bool`) Whether to disable ugly URLs for this output format when [`uglyURLs`][] is `true` in your project configuration. Default is `false`.
+: (`bool`) Whether to disable ugly URLs for this output format, overriding the [`uglyURLs`][] setting in your project configuration and the [`ugly`](#ugly) setting. Default is `false` for output formats that you create.
 
 `path`
 : (`string`) The first segment of the [publication path](g) and URL path for this output format. For example, if you set `path` to `feeds`, Hugo publishes the page with URL path `/posts/post-1/` to `feeds/posts/post-1/index.html` in this output format. If omitted, Hugo uses the same publication path as the other output formats of the page.
@@ -87,7 +87,7 @@ Each output format accepts these settings:
 : (`bool`) Whether to publish files to the root of the `public` directory. Default is `false`.
 
 `ugly`
-: (`bool`) Whether to enable ugly URLs for this output format when [`uglyURLs`][] is `false` in your project configuration. Default is `false`.
+: (`bool`) Whether to enable ugly URLs for this output format, regardless of the [`uglyURLs`][] setting in your project configuration. If [`noUgly`](#nougly) is also `true`, Hugo disables ugly URLs. Default is `false` for output formats that you create.
 
 `weight`
 : (`int`) When set to a non-zero value, Hugo uses the `weight` as the first criterion when sorting output formats, falling back to the name of the output format. Lighter items float to the top, while heavier items sink to the bottom. Hugo renders output formats sequentially based on the sort order. Default is `0`, except for the `html` output format, which has a default weight of `10`.
@@ -196,6 +196,7 @@ Each output format requires a template. Include the output format name in the te
 [`html/template`]: https://pkg.go.dev/html/template
 [`partials.IncludeCached`]: /functions/partials/includecached/
 [`partials.Include`]: /functions/partials/include/
+[`printPathWarnings`]: /configuration/all/#printpathwarnings
 [`text/template`]: https://pkg.go.dev/text/template
 [`uglyURLs`]: /configuration/ugly-urls/
 [alias redirects]: /content-management/urls/#aliases

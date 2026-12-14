@@ -402,7 +402,11 @@ Use the `rst` key to configure the reStructuredText renderer. This is the defaul
 ### Settings {#settings-restructuredtext}
 
 `syntaxHighlight`
-: (`string`) Token name set for parsing code with Pygments. One of `long`, `short`, or `none`. Default is `long`.
+: (`string`) The CSS class names that Docutils assigns to highlighted code. One of `long`, `short`, or `none`. Default is `long`.
+
+  - `long`: Uses full Pygments token names, such as `keyword`.
+  - `short`: Uses abbreviated Pygments token names, such as `k`. The CSS that the `pygmentize` command generates uses these names.
+  - `none`: Disables syntax highlighting.
 
 ### Syntax highlighting {#syntax-highlighting-restructuredtext}
 
@@ -490,27 +494,27 @@ Use the `tableOfContents` key to configure the table of contents, applicable to 
 [`transform.HighlightCodeBlock`]: /functions/transform/highlightcodeblock/
 [`transform.Highlight`]: /functions/transform/highlight/
 [`urls.Anchorize`]: /functions/urls/anchorize/
-[asciidoctor-diagram]: https://asciidoctor.org/docs/asciidoctor-diagram/
-[attributes]: https://asciidoctor.org/docs/asciidoc-syntax-quick-reference/#attributes-and-substitutions
+[asciidoctor-diagram]: https://docs.asciidoctor.org/diagram-extension/latest/
+[attributes]: https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/#attributes-and-substitutions
 [autolink]: https://github.github.com/gfm/#autolinks-extension-
 [conflict]: https://github.com/gohugoio/hugo-goldmark-extensions/commit/4d4fcd022fe45a9b51483df001c9e5f4e632d5a9
 [definition list]: https://michelf.ca/projects/php-markdown/extra/#def-list
-[deleted text]: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/del
+[deleted text]: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/del
 [embedded image render hook]: /render-hooks/images/#embedded-render-hook
 [embedded link render hook]: /render-hooks/links/#embedded-render-hook
 [footnote]: https://michelf.ca/projects/php-markdown/extra/#footnotes
 [image render hook]: /render-hooks/images/
 [includes]: https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/#includes
-[inserted text]: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ins
+[inserted text]: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ins
 [localized settings]: /configuration/languages/#localized-settings
-[mark text]: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/mark
+[mark text]: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/mark
 [mathematics in Markdown]: /content-management/mathematics/
 [multilingual page resources]: /content-management/page-resources/#multilingual
 [passthrough render hook]: /render-hooks/passthrough/
 [reStructuredText]: https://docutils.sourceforge.io/rst.html
 [security policy]: /configuration/security/
 [strikethrough]: https://github.github.com/gfm/#strikethrough-extension-
-[subscript]: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/sub
-[superscript]: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/sup
+[subscript]: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/sub
+[superscript]: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/sup
 [table]: https://github.github.com/gfm/#tables-extension-
 [task list item]: https://github.github.com/gfm/#task-list-items-extension-

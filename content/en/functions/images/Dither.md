@@ -141,4 +141,4 @@ Resizing the image, converting it to grayscale, dithering it with a grayscale pa
 ```
 
 [`makeworld-the-better-one/dither`]: https://pkg.go.dev/github.com/makeworld-the-better-one/dither/v2#pkg-variables
-[hexadecimal color]: https://developer.mozilla.org/en-US/docs/Web/CSS/hex-color
+[hexadecimal color]: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/hex-color

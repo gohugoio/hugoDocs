@@ -21,7 +21,7 @@ These settings apply to all image formats:
 : (`string`) The focal point used when cropping or filling an image. One of `topLeft`, `top`, `topRight`, `left`, `center`, `right`, `bottomLeft`, `bottom`, `bottomRight`, or `smart`. The value is case-insensitive. The `smart` option utilizes the [`muesli/smartcrop`][] package to identify the most interesting area of the image. Default is `smart`.
 
 `bgColor`
-: (`string`) The background color used when converting transparent images to formats that do not support transparency, such as PNG to JPEG. This color also fills the empty space created when rotating an image by a non-orthogonal angle if the space is not transparent and a background color is not specified in the processing specification. The value must be an RGB [hexadecimal color][]. Default is `#ffffff`.
+: (`string`) The background color used when converting transparent images to formats that do not support transparency, such as PNG to JPEG. This color also fills the empty space created when rotating an image by a non-orthogonal angle if the space is not transparent and a background color is not specified in the processing specification. The value must be a [hexadecimal color][] with 3, 4, 6, or 8 digits, with or without a leading `#`, such as `#ffffff` or `fff`. Hugo does not accept color names such as `white`. Default is `#ffffff`.
 
 `compression`
 : {{< deprecated-in 0.163.0 />}}
@@ -166,5 +166,5 @@ This is the default configuration:
 [`avifenc`]: https://github.com/aomediacodec/libavif
 [`cwebp`]: https://developers.google.com/speed/webp/docs/cwebp
 [`muesli/smartcrop`]: https://github.com/muesli/smartcrop
-[hexadecimal color]: https://developer.mozilla.org/en-US/docs/Web/CSS/hex-color
+[hexadecimal color]: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/hex-color
 [source documentation]: https://github.com/disintegration/imaging#image-resizing

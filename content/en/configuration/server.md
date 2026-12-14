@@ -52,7 +52,7 @@ Each header rule accepts these settings:
 
 ### Redirects
 
-Use the `redirects` key to define a slice of redirect rules. This rule rewrites every request in the `myspa` directory to the root of that directory:
+Use the `redirects` key to define a slice of redirect rules. Hugo applies only the first rule that matches the request, so place more specific rules before more general ones. This rule rewrites every request in the `myspa` directory to the root of that directory:
 
 {{< code-toggle file=config/development/server >}}
 [[redirects]]
@@ -128,7 +128,7 @@ to = '/en/404.html'
 status = 404
 {{< /code-toggle >}}
 
-[Content Security Policies]: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP
+[Content Security Policies]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
 [`defaultContentLanguageInSubdir`]: /configuration/all/#defaultcontentlanguageinsubdir
 [configuration directory]: /configuration/introduction/#configuration-directory
 [single-page applications]: https://en.wikipedia.org/wiki/Single-page_application

@@ -182,7 +182,7 @@ Step 4
 [`Summary`]: /methods/page/summary/
 [`mhchem`]: https://mhchem.github.io/MathJax-mhchem/
 [`misc`]: /configuration/caches/#misc
-[hexadecimal color]: https://developer.mozilla.org/en-US/docs/Web/CSS/hex-color
+[hexadecimal color]: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/hex-color
 [passthrough extension]: /configuration/markup/#passthrough
 [passthrough render hook]: /render-hooks/passthrough/
 [rendering options]: https://katex.org/docs/options.html
