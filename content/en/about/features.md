@@ -11,7 +11,7 @@ weight: 20
 : Install Hugo's single executable on Linux, macOS, Windows, and more.
 
 [Multilingual][]
-: Localize your project for each language and region, including translations, images, dates, currencies, numbers, percentages, and collation sequence. Hugo's multilingual framework supports single-host and multihost configurations.
+: Localize your project for each language and region, including translations, images, dates, currencies, numbers, percentages, and collation sequence. Hugo's multilingual framework supports [single-host](g) and [multihost](g) projects.
 
 [Output formats][]
 : Render each page of your project to one or more output formats, with granular control by page kind, section, and path. While HTML is the default output format, you can add JSON, RSS, CSV, and more. For example, create a REST API to access content.

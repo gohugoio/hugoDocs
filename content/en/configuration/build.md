@@ -93,11 +93,11 @@ This is the default configuration:
 
 `keepDirs`
 : {{< new-in 0.167.0 />}}
-: (`[]string`) A [glob slice](g) matching directories, relative to the `public` directory, to preserve when cleaning the destination directory. In a multilingual multihost project, patterns are relative to each language's subdirectory of the `public` directory. Hugo keeps a matching directory and everything beneath it, including subdirectories and their contents. The default value, shown above, matches directories whose names begin with a dot, wherever they occur in the directory tree. A value you set replaces the default rather than adding to it, so include the default pattern to continue preserving these directories.
+: (`[]string`) A [glob slice](g) matching directories, relative to the `public` directory, to preserve when cleaning the destination directory. In a [multihost](g) project, patterns are relative to each language's subdirectory of the `public` directory. Hugo keeps a matching directory and everything beneath it, including subdirectories and their contents. The default value, shown above, matches directories whose names begin with a dot, wherever they occur in the directory tree. A value you set replaces the default rather than adding to it, so include the default pattern to continue preserving these directories.
 
 `keepFiles`
 : {{< new-in 0.167.0 />}}
-: (`[]string`) A [glob slice](g) matching files, relative to the `public` directory, to preserve when cleaning the destination directory. In a multilingual multihost project, patterns are relative to each language's subdirectory of the `public` directory. The default value, shown above, matches `.git`, `.gitignore`, and `.gitattributes` files, wherever they occur in the directory tree. A value you set replaces the default rather than adding to it, so include the default pattern to continue preserving these files.
+: (`[]string`) A [glob slice](g) matching files, relative to the `public` directory, to preserve when cleaning the destination directory. In a multihost project, patterns are relative to each language's subdirectory of the `public` directory. The default value, shown above, matches `.git`, `.gitignore`, and `.gitattributes` files, wherever they occur in the directory tree. A value you set replaces the default rather than adding to it, so include the default pattern to continue preserving these files.
 
 [VS Code]: https://code.visualstudio.com/
 [`assets`]: /configuration/caches/#assets

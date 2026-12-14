@@ -1,7 +1,7 @@
 ---
 title: hugo.IsMultihost
 linkTitle: IsMultihost
-description: Reports whether each configured language has a unique base URL.
+description: Reports whether the project is multihost.
 keywords: []
 params:
   functions_and_methods:
@@ -12,7 +12,7 @@ params:
 
 ## Usage
 
-The `hugo.IsMultihost` function reports whether each configured [language](g) has a unique base URL, as described in the [multihost][] configuration. The function returns `false` if fewer than two languages are enabled.
+The `hugo.IsMultihost` function reports whether the project is [multihost](g), where two or more [languages](g) are enabled and at least one of them defines a `baseURL`. The function returns `false` if fewer than two languages are enabled.
 
 ## Examples
 
@@ -39,5 +39,3 @@ defaultContentLanguageInSubdir = true
 ```go-html-template
 {{ hugo.IsMultihost }} → true
 ```
-
-[multihost]: /configuration/languages/#multihost

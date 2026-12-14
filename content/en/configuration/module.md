@@ -162,7 +162,7 @@ Each mount accepts these settings:
 
 `sites`
 : {{< new-in 0.153.0 />}}
-: (`map`) A map to define [sites matrix](g) and [sites complements](g) for the mount. Relevant for `content` and `layouts` mounts, and `static` mounts when in multihost mode. For `static` and `layouts`, only the `matrix` keyword is supported.
+: (`map`) A map to define [sites matrix](g) and [sites complements](g) for the mount. Relevant for `content` and `layouts` mounts, and `static` mounts in a [multihost](g) project. For `static` and `layouts`, only the `matrix` keyword is supported.
 
 `source`
 : (`string`) The source directory of the mount. For the main project, this can be either project-relative or absolute, and it can be a [symbolic link][]. For other modules, it must be relative to the module root and must not resolve to a path outside of the module.
