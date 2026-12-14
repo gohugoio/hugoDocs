@@ -27,6 +27,8 @@ This is the default configuration:
 
   When Hugo runs PostCSS or Dart Sass, it writes the result to the file cache regardless of this setting.
 
+  The value is case-insensitive. Hugo uses `fallback` for any other value, without reporting an error.
+
 ### Build stats
 
 This is the default configuration:
@@ -86,6 +88,8 @@ This is the default configuration:
 `enable`
 : {{< new-in 0.167.0 />}}
 : (`bool`) Whether to clean the `public` directory before building the project. Hugo removes every file and directory in the `public` directory that does not have a corresponding file in the `static` directory of the [unified file system](g). This removes stale files, such as old rendered pages and deleted static assets, as well as files you added to the `public` directory yourself, such as a `CNAME` or `_redirects` file. Use the [`keepDirs`](#keepdirs) and [`keepFiles`](#keepfiles) settings to preserve specific directories and files. This cleanup runs even if the project has no static files. To override this setting for a single build, use the `--cleanDestinationDir` command-line flag. Default is `false`.
+
+  When you run the `hugo server` command, Hugo cleans the `public` directory once, before the initial build. Hugo does not clean the directory again when it rebuilds your project after a change, so files that become stale while the server is running remain until the next build.
 
 `keepDirs`
 : {{< new-in 0.167.0 />}}

@@ -73,7 +73,7 @@ This is the default configuration, which excludes all resources from the HTTP ca
 
 Polling is used in watch mode, such as when running `hugo server`, to detect changes in remote resources. Polling can be enabled even if HTTP caching is disabled. Detected changes trigger a rebuild of pages using the affected resource. Polling can be disabled for specific resources, typically those known to be static.
 
-Use the `polls` key to define a slice of polling configurations. This is the default configuration, which disables polling:
+Use the `polls` key to define a slice of polling configurations. Hugo uses the first polling configuration whose patterns match the resource URL, so place more specific configurations first. This is the default configuration, which disables polling:
 
 {{< code-toggle config=HTTPCache.polls />}}
 
@@ -89,10 +89,10 @@ Each polling configuration accepts these settings:
 : (`[]string`) A slice of [glob patterns](g) to include in polling for this configuration. If you omit both `for.excludes` and `for.includes`, Hugo disables polling for this configuration, regardless of the `disable` setting.
 
 `high`
-: (`string`) The maximum polling interval expressed as a [duration](g). This is used when the resource is considered stable. If this value is not greater than `low`, Hugo uses 20 seconds. Default is `0s`.
+: (`int` or `string`) The maximum polling interval expressed as a [duration](g). This is used when the resource is considered stable. Hugo interprets an integer as a number of nanoseconds. If this value is not greater than `low`, Hugo uses 20 seconds. Default is `0s`.
 
 `low`
-: (`string`) The minimum polling interval expressed as a [duration](g). This is used after a recent change and gradually increases towards `high`. If this value is `0s`, Hugo uses 500 milliseconds. Default is `0s`.
+: (`int` or `string`) The minimum polling interval expressed as a [duration](g). This is used after a recent change and gradually increases towards `high`. Hugo interprets an integer as a number of nanoseconds. If this value is `0s`, Hugo uses 500 milliseconds. Default is `0s`.
 
 ## Behavior
 
@@ -122,12 +122,12 @@ includes = ['**.json']
 excludes = []
 {{< /code-toggle >}}
 
-The glob patterns are matched against the full remote URL, using `/` as the path separator. With this configuration Hugo will:
+The glob patterns are matched against the full remote URL, including any query string, using `/` as the path separator. The matching is case-sensitive. For example, the `**.json` pattern matches `https://example.org/data.json`, but not `https://example.org/DATA.JSON` or `https://example.org/data.json?v=2`. With this configuration Hugo will:
 
 - Cache responses for remote JSON resources in the [file cache][configure file caches], honoring the `ETag` and `Last-Modified` headers returned by the server.
 - Detect changes to those resources while watching, triggering a rebuild of every page that depends on them.
 
-[304]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/304
+[304]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/304
 [RFC 9111]: https://datatracker.ietf.org/doc/html/rfc9111
 [`getresource`]: /configuration/caches/#getresource
 [`headers`]: /functions/resources/getremote/#headers

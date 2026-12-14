@@ -111,4 +111,4 @@ Using a remote font, and centering the text horizontally and vertically:
 ```
 
 [Go Regular]: https://go.dev/blog/go-fonts#sans-serif
-[hexadecimal color]: https://developer.mozilla.org/en-US/docs/Web/CSS/hex-color
+[hexadecimal color]: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/hex-color

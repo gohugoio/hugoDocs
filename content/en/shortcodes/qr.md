@@ -121,6 +121,6 @@ END:VCARD
 
 [QR code]: https://en.wikipedia.org/wiki/QR_code
 [`images.QR`]: /functions/images/qr/
-[hexadecimal color]: https://developer.mozilla.org/en-US/docs/Web/CSS/hex-color
+[hexadecimal color]: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/hex-color
 [source code]: <{{% eturl qr %}}>
 [vCard]: <https://en.wikipedia.org/wiki/VCard>

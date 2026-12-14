@@ -52,7 +52,9 @@ This is the default configuration:
 
 {{< code-toggle config=contentTypes />}}
 
-Each key is a [media type](g). With this configuration, page resources with those media types have a resource type of `page`, and Hugo does not publish them automatically. To change the resource type assignment from `page` to `text` for a given media type, remove the corresponding entry from the map.
+Each key is a [media type](g). With this configuration, page resources with those media types have a resource type of `page`, and Hugo does not publish them automatically. To change the resource type assignment from `page` to `text` for a given media type, remove the corresponding entry from the map. Removing a media type from the map also prevents Hugo from treating files of that type as pages anywhere in the `content` directory.
+
+The map you define replaces the default map, so include every media type that you want to keep. Each key must be a media type defined in the [`mediaTypes`][] configuration, otherwise Hugo reports an error.
 
 ## Examples
 
@@ -66,3 +68,5 @@ contentTypes:
   text/pandoc: {}
   text/rst: {}
 {{< /code-toggle >}}
+
+[`mediaTypes`]: /configuration/media-types/

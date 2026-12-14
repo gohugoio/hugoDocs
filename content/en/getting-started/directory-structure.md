@@ -236,4 +236,4 @@ If you are simultaneously using components from two or more modules, and there's
 [asset pipelines]: /hugo-pipes/introduction/
 [build-your-project]: /getting-started/usage/#build-your-project
 [configuration-directory]: /configuration/introduction/#configuration-directory
-[mounts]: /configuration/module/#mounts
+[mounts]: /configuration/module/#mounts-1

@@ -15,6 +15,8 @@ This is the default configuration:
 
 {{< code-toggle config=security />}}
 
+A value you set for an allowlist replaces the default value rather than adding to it, so include the default patterns that you want to keep.
+
 `allowContent`
 : {{< new-in 0.162.0 />}}
 : (`[]string`) A slice of [regular expressions](g) matching the [media type](g) of [content formats](g) allowed in the `content` directory. By default, Hugo denies the following content formats:

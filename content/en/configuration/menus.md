@@ -27,7 +27,7 @@ Each menu entry accepts these settings:
 
 {{% include "/_common/menu-entry-properties.md" %}}
 
-To define the destination of a menu entry, use one of these settings:
+To define the destination of a menu entry, use one or both of these settings:
 
 `pageRef`
 : (`string`) The [logical path](g) of the target page. The [path resolution][] rules for the `Site.GetPage` method apply. For example:
@@ -41,7 +41,7 @@ To define the destination of a menu entry, use one of these settings:
   term|`/tags/foo`
 
 `url`
-: (`string`) The destination URL. Use this for external destinations only.
+: (`string`) The destination URL. Use this for external destinations only. If you set both `pageRef` and `url`, Hugo uses `url` only when it cannot find the page, such as when the page does not exist in the current language.
 
 ## Examples
 

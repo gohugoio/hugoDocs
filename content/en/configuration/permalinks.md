@@ -27,6 +27,8 @@ articles = '/blog/'
 
 The supported page kinds are `home`, `page`, `section`, `taxonomy`, and `term`.
 
+Each pattern applies to the pages of the given kind in the top-level section and in its nested sections. For example, with the configuration above, the `articles` section and a nested `articles/reviews` section both use the `/blog/` pattern, so they publish to the same path. To give nested sections a different pattern, use the [array form](#array-form).
+
 The map form does not support the `target` key. Use the [array form](#array-form) to apply URL patterns with a [page matcher](g).
 
 ## Array form
@@ -89,12 +91,16 @@ path = '/articles/**'
 languages = 'en'
 {{< /code-toggle >}}
 
-To define a fallback that matches any page not already matched by a preceding entry, place an entry without a `target` key at the end:
+To define a fallback that matches any regular page not already matched by a preceding entry, place an entry that targets the `page` kind at the end:
 
 {{< code-toggle file=hugo >}}
 [[permalinks]]
 pattern = '/:section/:slug/'
+[permalinks.target]
+kind = 'page'
 {{< /code-toggle >}}
+
+An entry without a `target` key matches pages of every kind, including the home page and section, taxonomy, and term pages.
 
 ## Tokens
 

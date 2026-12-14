@@ -39,7 +39,7 @@ Each version accepts these settings:
 
 ## Sort order
 
-Hugo sorts versions by weight in ascending order, then by their [semantic version][] in descending order. This affects build order and complement selection.
+Hugo sorts versions by weight in ascending order, then by their [semantic version][] in descending order. Hugo sorts versions whose names are not semantic versions after the others, in ascending alphabetical order. To control the order of such versions, set the `weight` of each one. The sort order affects build order and complement selection.
 
 ## Examples
 

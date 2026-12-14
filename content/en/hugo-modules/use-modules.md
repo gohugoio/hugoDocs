@@ -244,7 +244,7 @@ See [configuring module mounts][] for details.
 [`workspace`]: /configuration/module/#workspace
 [configuring file caches]: /configuration/caches/
 [configuring module imports]: /configuration/module/#imports
-[configuring module mounts]: /configuration/module/#mounts
+[configuring module mounts]: /configuration/module/#mounts-1
 [merge configuration settings]: /configuration/introduction/#merge-configuration-settings
 [symbolic links]: /getting-started/directory-structure/#symbolic-links
 [version query]: https://go.dev/ref/mod#version-queries

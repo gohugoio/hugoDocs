@@ -16,7 +16,7 @@ The `collections.Index` function returns an element or value from the given slic
 
 To access a nested value, pass two or more keys, or a slice of keys. Each item that you index must be a slice or a map. If a map key does not exist, or if a slice index is out of range, the function returns `nil`.
 
-Use this function to access a value when the key is stored in a variable, or when the key is not a valid identifier, such as a key that contains a hyphen.
+Use this function to access a value when the key is stored in a variable, or when the key is not a valid [identifier](g), such as a key that contains a hyphen.
 
 ## Examples
 

@@ -10,7 +10,7 @@ weight: 20
 Each top-level key in the project configuration is either a general setting or a configuration category. A general setting is a single value, such as [`baseURL`](#baseurl) or [`title`](#title).
 
 `_merge`
-: (`string`) Controls how Hugo merges module configuration into the project configuration. Set at any level of nesting within a configuration category to control merging for that section, at the root of a category to control merging for the entire category, or at the root of the project configuration to change the default for every category that does not specify its own value. One of `none`, `shallow`, or `deep`. See [merge configuration settings][] and the [security implications][] of changing the default `none` strategy.
+: (`string`) Controls how Hugo merges module configuration into the project configuration. Set at any level of nesting within a configuration category to control merging for that section, at the root of a category to control merging for the entire category, or at the root of the project configuration to change the default for every category that does not specify its own value. At the root of the project configuration, a value of `deep` also merges module values for general settings and slice-typed categories that the project configuration does not define, such as `copyright`, `disableKinds`, and `cascade`. One of `none`, `shallow`, or `deep`. See [merge configuration settings][] and the [security implications][] of changing the default `none` strategy.
 
 `archetypeDir`
 : (`string`) The designated directory for [archetypes](g). Default is `archetypes`.
@@ -214,7 +214,7 @@ Each top-level key in the project configuration is either a general setting or a
 : (`bool`) Whether to remove [non-spacing marks][] from [composite characters][] in URL paths. Default is `false`.
 
 `renderSegments`
-: (`[]string`) A slice of [segments](g) to render. If omitted, Hugo renders every page. You can also set this value with the `--renderSegments` command-line flag, such as `hugo build --renderSegments segment1,segment2`. Each name must match a segment defined in the [`segments`][] configuration.
+: (`[]string`) A slice of [segments](g) to render. If omitted, Hugo renders every page. You can also set this value with the `--renderSegments` command-line flag, such as `hugo build --renderSegments segment1,segment2`. Hugo ignores, without an error or warning, any name that does not match a segment defined in the [`segments`][] configuration. If no name matches, Hugo renders every page.
 
 `resourceDir`
 : (`string`) The designated directory for caching output from [asset pipelines](g). Default is `resources`.
@@ -243,7 +243,7 @@ Each top-level key in the project configuration is either a general setting or a
 : (`string`) The designated directory for themes. Default is `themes`.
 
 `timeout`
-: (`string`) The timeout for generating page content, either as a [duration][] or in seconds. Hugo uses this timeout to prevent infinite recursion during content generation. Increase this value if your pages take a long time to generate, such as when you process many images or rely on remote content. Default is `60s`.
+: (`int` or `string`) The timeout for generating page content, either as a [duration][] such as `2m`, or as a number of seconds such as `120`. Hugo uses this timeout to prevent infinite recursion during content generation. Increase this value if your pages take a long time to generate, such as when you process many images or rely on remote content. Default is `60s`.
 
 `timeZone`
 : (`string`) The [time zone](g) used to parse dates without [time zone offsets](g), including front matter date fields and values passed to the [`time.AsTime`][] and [`time.Format`][] functions. The list of valid values may be system dependent, but should include `UTC`, `Local`, and any location in the [IANA Time Zone Database][]. For example, `America/Los_Angeles` and `Europe/Oslo` are valid time zones. Default is `UTC`.
@@ -252,7 +252,7 @@ Each top-level key in the project configuration is either a general setting or a
 : (`string`) The site title.
 
 `titleCaseStyle`
-: (`string`) The capitalization rules to follow when Hugo automatically generates a section title, or when using the [`strings.Title`][] function. One of `ap`, `chicago`, `firstupper`, `go`, or `none`, as described in [title case style](#title-case-style). Default is `ap`.
+: (`string`) The capitalization rules to follow when Hugo automatically generates a section, taxonomy, or term title, or when using the [`strings.Title`][] function. One of `ap`, `chicago`, `firstupper`, `go`, or `none`, as described in [title case style](#title-case-style). Default is `ap`.
 
 ## Configuration categories
 
@@ -371,7 +371,7 @@ hugo config | grep cachedir
 
 ## Title case style
 
-Hugo's [`titleCaseStyle`](#titlecasestyle) setting governs capitalization for automatically generated section titles and the [`strings.Title`][] function. By default, it follows the capitalization rules published in the Associated Press Stylebook. Change this setting to use other capitalization rules.
+Hugo's [`titleCaseStyle`](#titlecasestyle) setting governs capitalization for automatically generated section, taxonomy, and term titles and the [`strings.Title`][] function. By default, it follows the capitalization rules published in the Associated Press Stylebook. Change this setting to use other capitalization rules.
 
 Set `titleCaseStyle` to one of these values:
 
@@ -388,7 +388,7 @@ Set `titleCaseStyle` to one of these values:
 : Capitalize the first letter of every word.
 
 `none`
-: Disable the transformation of automatic section titles and the transformation performed by the `strings.Title` function. Use this value if you prefer to capitalize section titles yourself.
+: Disable the transformation of automatic section, taxonomy, and term titles and the transformation performed by the `strings.Title` function. Use this value if you prefer to capitalize these titles yourself.
 
 [Associated Press Stylebook]: https://www.apstylebook.com/
 [Chicago Manual of Style]: https://www.chicagomanualofstyle.org/home.html
@@ -396,7 +396,7 @@ Set `titleCaseStyle` to one of these values:
 [IANA Time Zone Database]: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 [RFC 5646]: https://datatracker.ietf.org/doc/html/rfc5646#section-2.1
 [URL paths]: /content-management/organization/#url-paths
-[XDG base directory specification]: https://specifications.freedesktop.org/basedir-spec/latest/
+[XDG base directory specification]: https://specifications.freedesktop.org/basedir/latest/
 [`FuzzyWordCount`]: /methods/page/fuzzywordcount/
 [`GitInfo`]: /methods/page/gitinfo/
 [`Lastmod`]: /methods/page/lastmod/
@@ -461,7 +461,7 @@ Set `titleCaseStyle` to one of these values:
 [languages sort order]: /configuration/languages/#sort-order
 [localized settings]: /configuration/languages/#localized-settings
 [merge configuration settings]: /configuration/introduction/#merge-configuration-settings
-[module mounts]: /configuration/module/#mounts
+[module mounts]: /configuration/module/#mounts-1
 [non-spacing marks]: https://www.compart.com/en/unicode/category/Mn
 [order of precedence]: /configuration/introduction/#order-of-precedence
 [relative-urls]: /content-management/urls/#relative-urls

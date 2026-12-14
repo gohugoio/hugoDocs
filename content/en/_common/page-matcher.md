@@ -8,7 +8,7 @@ A _page matcher_ filters pages by logical path, page kind, environment, or site.
 : (`string`) A [glob pattern](g) matching the build [environment](g). For example: `{staging,production}`.
 
 `kind`
-: (`string`) A [glob pattern](g) matching the [page kind](g). For example: `{taxonomy,term}`.
+: (`string`) A [glob pattern](g) matching the [page kind](g). For example: `{taxonomy,term}`. Valid page kinds are `home`, `page`, `section`, `taxonomy`, and `term`.
 
 `lang`
 : {{< deprecated-in 0.153.0 />}}

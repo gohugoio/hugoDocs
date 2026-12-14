@@ -66,6 +66,6 @@ rotation
 [`images.AutoOrient`]: /functions/images/autoorient/
 [`images.Process`]: /functions/images/process/
 [`muesli/smartcrop`]: https://github.com/muesli/smartcrop
-[hexadecimal color]: https://developer.mozilla.org/en-US/docs/Web/CSS/hex-color
+[hexadecimal color]: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/hex-color
 [imaging configuration]: /configuration/imaging/
 [source documentation]: https://github.com/disintegration/imaging#image-resizing

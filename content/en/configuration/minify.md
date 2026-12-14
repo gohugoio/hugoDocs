@@ -128,7 +128,7 @@ This is the default configuration:
 : (`bool`) Whether to keep comments. Default is `false`.
 
 `keepNamespaces`
-: (`[]string`) The XML namespace prefixes to keep, in addition to the `xlink` prefix, which the minifier always keeps. The minifier removes the declarations of other namespace prefixes, and the attributes that use them.
+: (`[]string`) The XML namespace prefixes to keep, in addition to the `xlink` prefix, which the minifier always keeps. The minifier removes the declarations of other namespace prefixes, and the attributes that use them. The default value keeps attributes such as `x-bind:width` and `:width`, which the Alpine.js framework uses. A value you set replaces the default rather than adding to it, so include `''` and `x-bind` to continue preserving these attributes.
 
 `precision`
 : (`int`) The number of significant digits to keep in numbers. Set to `0` to keep every digit. Default is `0`.
