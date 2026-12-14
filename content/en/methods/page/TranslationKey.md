@@ -12,11 +12,11 @@ params:
 
 The `TranslationKey` method on a `Page` object returns the translation key of the given page. Hugo uses the translation key to relate translations of the same page to each other. Pages in different languages with the same translation key are translations of each other.
 
-The translation key is the value of the [`translationKey`][] field in front matter if set, otherwise the [logical path](g) of the page. Because the logical path does not include the language, pages with the same logical path in different languages are translations of each other. Set the `translationKey` field in front matter to relate translations that have different logical paths, such as pages with translated file names.
+The translation key is the value of the [`translationKey`][] field in front matter if set, otherwise the [logical path](g) of the page. Because the logical path does not include the language, pages with the same logical path in different languages are translations of each other.
 
 ## Examples
 
-With this project configuration:
+These examples use this project configuration:
 
 {{< code-toggle file=hugo >}}
 defaultContentLanguage = 'en'
@@ -34,7 +34,7 @@ locale = 'de-DE'
 weight = 2
 {{< /code-toggle >}}
 
-And this content:
+The project contains this content:
 
 ```tree
 content/
@@ -50,7 +50,7 @@ content/
     └── _index.md
 ```
 
-The English and German versions of Book 1 have different logical paths, `/books/book-1` and `/books/buch-1`, so the front matter of each sets the same translation key:
+The English and German versions of Book 1 have different logical paths, `/books/book-1` and `/books/buch-1`. In this project, the front matter of each sets the same translation key:
 
 {{< code-toggle file=content/en/books/book-1.md fm=true >}}
 title = 'Book 1'

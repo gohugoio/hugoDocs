@@ -160,7 +160,7 @@ The [footnote][] extension renders footnotes. This is the default configuration:
 
 `enableAutoIDPrefix`
 : {{< new-in 0.151.0 />}}
-: (`bool`) Whether to prepend a unique prefix to footnote IDs, preventing clashes when multiple documents are rendered together. This prefix is unique to each [logical path](g), which means that the prefix is not unique across content dimensions such as language. Default is `false`.
+: (`bool`) Whether to prepend a unique prefix to footnote IDs, preventing clashes when multiple documents are rendered together. This prefix is unique to each [logical path](g), which means that the prefix is not unique across [dimensions](g) such as language. Default is `false`.
 
 #### Passthrough
 
@@ -223,7 +223,7 @@ Each setting other than `disable` is the replacement for the punctuation shown b
 These settings configure the Goldmark parser, renderer, and render hooks:
 
 `duplicateResourceFiles`
-: (`bool`) Whether to duplicate shared page resources for each language on multilingual [single-host](g) projects. See [multilingual page resources][] for details. Default is `false`.
+: (`bool`) Whether to publish each shared page resource once per language and version on [single-host](g) projects. When `false`, Hugo publishes each [shared page resource][shared page resources] once per role, and uses the embedded link and image render hooks to resolve Markdown destinations to the copy in the same role. This setting applies only to Markdown content. Default is `false`.
 
 `parser.attribute.block`
 : (`bool`) Whether to enable [Markdown attributes][] for block elements. Default is `false`.
@@ -509,10 +509,10 @@ Use the `tableOfContents` key to configure the table of contents, applicable to 
 [localized settings]: /configuration/languages/#localized-settings
 [mark text]: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/mark
 [mathematics in Markdown]: /content-management/mathematics/
-[multilingual page resources]: /content-management/page-resources/#multilingual
 [passthrough render hook]: /render-hooks/passthrough/
 [reStructuredText]: https://docutils.sourceforge.io/rst.html
 [security policy]: /configuration/security/
+[shared page resources]: /content-management/page-resources/#shared-page-resources
 [strikethrough]: https://github.github.com/gfm/#strikethrough-extension-
 [subscript]: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/sub
 [superscript]: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/sup

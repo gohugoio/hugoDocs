@@ -39,7 +39,7 @@ Each role accepts these settings:
 
 ## Sort order
 
-Hugo sorts roles by weight in ascending order, then lexicographically in ascending order. This affects build order and complement selection.
+Hugo sorts roles by weight in ascending order, then lexicographically in ascending order. This affects build order, complement selection, and comparisons in a [dimension matcher](g).
 
 ## Examples
 

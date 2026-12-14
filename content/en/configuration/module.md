@@ -97,7 +97,7 @@ Each import accepts these settings:
 : (`bool`) Whether to disable the module but keep version information in the `go.*` files. Default is `false`.
 
 `ignoreConfig`
-: (`bool`) Whether to ignore module configuration files, for example, `hugo.toml`. This will also prevent loading of any transitive module dependencies. Default is `false`.
+: (`bool`) Whether to ignore module configuration files, for example, `hugo.toml`. This also prevents loading of any transitive module dependencies. Default is `false`.
 
 `ignoreImports`
 : (`bool`) Whether to ignore module imports. Default is `false`.
@@ -162,7 +162,7 @@ Each mount accepts these settings:
 
 `sites`
 : {{< new-in 0.153.0 />}}
-: (`map`) A map to define [sites matrix](g) and [sites complements](g) for the mount. Relevant for `content` and `layouts` mounts, and `static` mounts in a [multihost](g) project. For `static` and `layouts`, only the `matrix` keyword is supported.
+: (`map`) A map containing a [sites matrix](g), a [sites complements](g), or both, to [assign the files in the mount to sites][assign content to sites]. Relevant for `content` and `layouts` mounts, and `static` mounts in a [multihost](g) project. For `static` and `layouts`, only the `matrix` key is supported. When two or more `content` mounts provide the same page to the same site, Hugo uses the page from the first mount.
 
 `source`
 : (`string`) The source directory of the mount. For the main project, this can be either project-relative or absolute, and it can be a [symbolic link][]. For other modules, it must be relative to the module root and must not resolve to a path outside of the module.
@@ -180,7 +180,7 @@ Each mount accepts these settings:
   For modules other than the main project, Hugo ignores the mount if the source is a symbolic link or is below a directory that is a symbolic link. For a path that begins with `node_modules/` and that Hugo finds relative to the project root, Hugo allows symbolic links that resolve to a path within the project, such as those that pnpm creates, and ignores those that resolve to a path outside the project.
 
 `target`
-: (`string`) Where the mount will reside within Hugo's [unified file system](g). It must begin with one of Hugo's [component](g) directories: `archetypes`, `assets`, `content`, `data`, `i18n`, `layouts`, or `static`. For example, `content/blog`.
+: (`string`) Where the mount resides within Hugo's [unified file system](g). It must begin with one of Hugo's [component](g) directories: `archetypes`, `assets`, `content`, `data`, `i18n`, `layouts`, or `static`. For example, `content/blog`.
 
 ## Environment variables
 
@@ -221,6 +221,7 @@ target = 'assets'
 [`layoutDir`]: /configuration/all/#layoutdir
 [`staticDir`]: /configuration/all/#staticdir
 [`themesDir`]: /configuration/all/#themesdir
+[assign content to sites]: /content-management/content-dimensions/#assign-content-to-sites
 [pinning module versions]: /hugo-modules/use-modules/#pin
 [symbolic link]: /getting-started/directory-structure/#symbolic-links
 [version query]: https://go.dev/ref/mod#version-queries
