@@ -21,7 +21,7 @@ Complete the following tasks before continuing:
 
 ## BaseURL
 
-The [`baseURL`][] in your project configuration must reflect the full URL of your GitLab Pages repository if you are using the default GitLab Pages URL (e.g., `https://<YourUsername>.gitlab.io/<your-hugo-site>/`) and not a custom domain.
+If you use the default GitLab Pages URL instead of a custom domain, the [`baseURL`][] in your project configuration must be the full URL of your GitLab Pages repository, such as `https://<YourUsername>.gitlab.io/<your-hugo-site>/`.
 
 ## Procedure
 

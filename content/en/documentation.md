@@ -11,7 +11,7 @@ If we want content on this page at some point, considering taking it from:
 - https://gohugo.io/about/introduction/
 - https://gohugo.io/about/features/
 
-Try to use the same language (e.g., tagline) everywhere:
+Try to use the same language, such as the tagline, everywhere:
 
 - Home: https://gohugo.io/
 - Docs: https://gohugo.io/documentation/

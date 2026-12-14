@@ -140,7 +140,7 @@ Hugo emits the following metadata:
 : The page description, falling back to the page summary, then the site configuration's `params.description` value.
 
 `og:locale`
-: The `locale` front matter value, falling back to the site language's `locale`; hyphens are replaced with underscores (e.g. `en-US` → `en_US`).
+: The `locale` front matter value, falling back to the site language's `locale`. Hugo replaces hyphens with underscores. For example, `en-US` becomes `en_US`.
 
 `og:type`
 : The value is `article` for pages and `website` for list and home pages.
