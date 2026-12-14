@@ -5,7 +5,7 @@ keywords: []
 weight: 40
 ---
 
-Modules that need Node packages (e.g. for Tailwind CSS) can declare those dependencies in a standard `package.json` at the module root. Hugo consolidates dependencies from all modules into an [npm workspace][], so you only need a single `npm install` at the project level.
+Modules that need Node packages, such as modules that use Tailwind CSS, can declare those dependencies in a standard `package.json` at the module root. Hugo consolidates dependencies from all modules into an [npm workspace][], so you only need a single `npm install` at the project level.
 
 ## Declaring dependencies
 
