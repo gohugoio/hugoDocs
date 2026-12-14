@@ -7,6 +7,11 @@ immediate descendants.
 @param {string} section The top-level section to render.
 
 @example {{% quick-reference section="/functions" %}}
+
+Each heading's id attribute is derived from the child section's title, such as
+"page-methods" or "cast-functions", so that it does not collide with the id
+attribute of a description term derived from a function or method name, such
+as "page".
 */}}
 
 {{ $section := "" }}
@@ -18,7 +23,7 @@ immediate descendants.
 
 {{ with site.GetPage $section }}
 	{{ range .Sections }}
-## {{ .LinkTitle }}{{/* Do not indent. */}}
+## {{ .LinkTitle }} {#{{ .Title | anchorize }}}{{/* Do not indent. */}}
 {{ .Description }}{{/* Do not indent. */}}
 		{{ .Content }}
 		{{ with .Pages }}
