@@ -44,7 +44,7 @@ PAGE.Markup [SCOPE]                  Markup object
 
 ### Markup methods
 
-Use these methods on the `Markup` object.
+Use these methods on the `Markup` object:
 
 `Fragments`
 : (`tableofcontents.Fragments`) Returns a data structure of the fragments in the page content. See [`Fragments`][].
@@ -79,7 +79,7 @@ Use these methods on the `Markup` object.
 
 ### Content methods
 
-Use these methods on the `Content` object returned by the `Render` method.
+Use these methods on the `Content` object returned by the `Render` method:
 
 `Content`
 : (`template.HTML`) Returns the rendered content. See [`Content`][].
