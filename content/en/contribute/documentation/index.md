@@ -62,6 +62,13 @@ Adhere to these writing style conventions.
   No → Resize the image to 300px wide and add a 2 px border.\
   Yes → Resize the image to 300 pixels wide and add a 2-pixel border.
 
+- Express a range of numbers as an [interval](g) in code format. For a closed interval, write "in the range" followed by the interval, or "typically in the range" for a suggested range that is not a limit. Do not link to the glossary term. For an open or half-open interval, name the interval type and link to the glossary term. In front matter descriptions, omit the code format.
+
+  No → The value must be between 0 and 100.\
+  Yes → The value must be in the range `[0, 100]`.\
+  Yes → The gamma value, typically in the range `[0.5, 2]`.\
+  Yes → ``Returns a number in the half-open [interval](g) `[0.0, 1.0)`.``
+
 ### Markdown
 
 Adhere to these Markdown conventions:
