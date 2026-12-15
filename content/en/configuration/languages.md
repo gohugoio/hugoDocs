@@ -154,7 +154,7 @@ weight = 2
 {{% glossary-term multihost %}}
 
 > [!NOTE]
-> If you define a `baseURL` for one language, you must define a unique `baseURL` for all languages. Hugo does not report an error if you omit one or reuse one, but the published sites have incorrect URLs.
+> Each enabled language must have a unique `baseURL`. If the root of your project configuration does not define a `baseURL`, Hugo uses `https://example.org/`. Hugo does not report an error if two languages have the same `baseURL`, but the published sites have incorrect URLs.
 
 For example, this configuration defines a different `baseURL` for each of two languages:
 
@@ -179,6 +179,20 @@ public
 ├── en
 └── fr
 ```
+
+In this configuration, only the English language defines a `baseURL`. The French language uses the `baseURL` from the root of the project configuration:
+
+{{< code-toggle file=hugo >}}
+baseURL = 'https://example.org/'
+defaultContentLanguage = 'fr'
+[languages.en]
+baseURL = 'https://en.example.org/'
+weight = 2
+[languages.fr]
+weight = 1
+{{</ code-toggle >}}
+
+With the above, Hugo publishes the same directory structure, and serves the French site from `https://example.org/`.
 
 ## Examples
 
