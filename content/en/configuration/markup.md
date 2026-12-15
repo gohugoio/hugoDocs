@@ -233,7 +233,7 @@ These settings configure the Goldmark parser, renderer, and render hooks:
 
 `parser.autoDefinitionTermID`
 : {{< new-in 0.144.0 />}}
-: (`bool`) Whether to automatically add `id` attributes to description list terms, which are `dt` elements. When `true`, the `id` attribute of each `dt` element is accessible through the [`Fragments.Identifiers`][] method on a `Page` object. Default is `false`.
+: (`bool`) Whether to automatically add `id` attributes to description list terms. When `true`, the `id` attribute of each `dt` element is accessible through the [`Fragments.Identifiers`][] method on a `Page` object. Default is `false`.
 
 `parser.autoHeadingID`
 : (`bool`) Whether to automatically add `id` attributes to headings, which are `h1` through `h6` elements. Default is `true`.
