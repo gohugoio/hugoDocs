@@ -77,7 +77,7 @@ Step 2
   ```
 
 Step 3
-: Create a JavaScript file to load the search client, run a search when the visitor pauses typing, and render the results. The file clears the results when the query is shorter than the `MIN_QUERY_LENGTH` constant, and ignores results from a search that finishes after a newer search starts:
+: Create a JavaScript file to load the search client, run a search when the visitor pauses typing, and render the results. The file ignores results from a search that finishes after a newer search starts, and clears the results when the query has fewer characters than the `MIN_QUERY_LENGTH` constant:
 
   ```js {file="assets/js/main.js" copy=true}
   const input = document.querySelector('[data-search-client]');
@@ -122,7 +122,7 @@ Step 3
     const run = async () => {
       const query = input.value.trim();
       const current = ++seq;
-      if (query.length < MIN_QUERY_LENGTH) {
+      if ([...query].length < MIN_QUERY_LENGTH) {
         render('', 0, []);
         return;
       }
@@ -141,6 +141,11 @@ Step 3
     });
   }
   ```
+
+  Adjust the `MIN_QUERY_LENGTH` value to suit the language and content of your site. For example, many common words in Chinese, Japanese, and Korean have only one or two characters, and a technical site may need to match short terms such as `Go` or `JS`. To count characters, the file uses `[...query].length` instead of `query.length`:
+
+  - The `query.length` expression returns the number of UTF-16 code units in the string. Most characters use one code unit, but some, such as most emoji, use two. For example, `'😀'.length` returns `2`.
+  - The `[...query].length` expression splits the string into an array of Unicode code points, then returns the number of elements in the array. Each code point counts as one, regardless of how many code units it uses. For example, `[...'😀'].length` returns `1`.
 
 Step 4
 : Create a _partial_ template to bundle the JavaScript file with the [`js.Build`][] function. The file uses a top-level `await` expression, so set the `format` option to `esm`, and load the bundle with a `module` script:
