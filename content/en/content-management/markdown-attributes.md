@@ -67,7 +67,7 @@ You can also add attributes with other keys, such as `foo`. Render hooks receive
 > [!NOTE]
 > Within fenced code blocks, Hugo interprets the `style` attribute as a syntax highlighting [option][option] rather than a global HTML attribute.
 
-The attribute list consists of one or more key-value pairs, separated by spaces or commas, wrapped by braces. You must quote string values that contain spaces. Unlike HTML, boolean attributes must have both key and value.
+The attribute list consists of one or more key-value pairs, separated by spaces, wrapped by braces. You must quote string values that contain spaces. Unlike HTML, boolean attributes must have both key and value.
 
 For example:
 
