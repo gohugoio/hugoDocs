@@ -77,7 +77,7 @@ Step 2
   ```
 
 Step 3
-: Create a JavaScript file to load the search client, run a search when the visitor pauses typing, and render the results. The file ignores results from a search that finishes after a newer search starts:
+: Create a JavaScript file to load the search client, run a search when the visitor pauses typing, and render the results. The file clears the results when the query is shorter than the `MIN_QUERY_LENGTH` constant, and ignores results from a search that finishes after a newer search starts:
 
   ```js {file="assets/js/main.js" copy=true}
   const input = document.querySelector('[data-search-client]');
@@ -86,6 +86,7 @@ Step 3
   if (input && output) {
     const { createSearch } = await import(input.dataset.searchClient);
     const client = createSearch();
+    const MIN_QUERY_LENGTH = 3;
 
     let timer;
     let seq = 0;
@@ -99,6 +100,7 @@ Step 3
         ? `${total} result${total === 1 ? '' : 's'} for "${query}"`
         : `No results for "${query}"`;
       output.append(summary);
+      if (!results.length) return;
 
       const list = document.createElement('ul');
       for (const r of results) {
@@ -120,7 +122,7 @@ Step 3
     const run = async () => {
       const query = input.value.trim();
       const current = ++seq;
-      if (!query) {
+      if (query.length < MIN_QUERY_LENGTH) {
         render('', 0, []);
         return;
       }
