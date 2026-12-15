@@ -29,7 +29,7 @@ A fenced code block consists of:
 In the example above, the info string contains:
 
 - The language of the code sample, which is the first word
-- An optional space-delimited or comma-delimited list of attributes, within braces
+- An optional space-delimited list of attributes, within braces
 
 The attributes in the info string can be generic attributes or highlighting options.
 
