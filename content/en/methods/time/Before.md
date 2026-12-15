@@ -8,8 +8,27 @@ params:
     signatures: [TIME1.Before TIME2]
 ---
 
+## Usage
+
+The `Before` method on a [`time.Time`][] value reports whether `TIME1` is before `TIME2`. The method compares the moments that the values represent, regardless of their time zones. You can also compare two `time.Time` values with the [`compare.Lt`][] function.
+
+## Examples
+
 ```go-html-template
-{{ $t1 := time.AsTime "2023-01-01T17:00:00-08:00" }}
-{{ $t2 := time.AsTime "2030-01-01T17:00:00-08:00" }}
+{{ $t1 := time "2023-01-01T17:00:00-08:00" }}
+{{ $t2 := time "2030-01-01T17:00:00-08:00" }}
 
 {{ $t1.Before $t2 }} → true
+```
+
+Comparing the same moment in different time zones:
+
+```go-html-template
+{{ $t1 := time "2023-01-01T17:00:00-08:00" }}
+{{ $t2 := time "2023-01-01T20:00:00-05:00" }}
+
+{{ $t1.Before $t2 }} → false
+```
+
+[`compare.Lt`]: /functions/compare/lt/
+[`time.Time`]: /quick-reference/data-types/#dates-and-times
