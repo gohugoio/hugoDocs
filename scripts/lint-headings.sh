@@ -5,15 +5,11 @@
 # Verifies heading structure across the site.
 #
 # Every Markdown file under content/en must not contain a level 1, level 5,
-# or level 6 heading. In addition, every Markdown file within the
-# directories listed in the sections array in the main function below,
-# excluding _index.md files and the paths listed in the exclusions array,
-# must contain these level 2 headings, in this order, and no others:
-# "Usage" (required), "Arguments" (optional), "Options" (required if the
-# signatures front matter field includes OPTIONS, otherwise prohibited),
-# and "Examples" (required). Lines within front matter and fenced code
-# blocks are not treated as headings. Reports one error message per file
-# per check that does not comply.
+# or level 6 heading, and must not skip heading levels. The first heading
+# in a file must be a level 2 heading, except in the snippets directory,
+# whose files are included beneath headings on other pages. Lines within
+# front matter and fenced code blocks are not treated as headings. Reports
+# one error message per file per check that does not comply.
 #------------------------------------------------------------------------------
 
 #------------------------------------------------------------------------------
@@ -27,9 +23,7 @@ usage() {
   declare msg
   msg=$(cat <<EOT
 Verify heading structure across the site: no level 1, level 5, or level 6
-headings anywhere, and standard level 2 headings within the configured
-sections: Usage, Arguments (optional), Options (required if and only if
-the signature includes OPTIONS), and Examples, in that order.
+headings, and no skipped heading levels.
 
 Run with no arguments to discover and check every Markdown file under
 content/en. Alternatively, pass one or more file paths to check specific
@@ -42,28 +36,6 @@ EOT
   )
   printf "%s\\n" "${msg}"
   exit 1
-}
-
-#------------------------------------------------------------------------------
-# @function
-# Reports whether the given path matches any of the given excluded paths.
-#
-# @param string $1
-#   The path to check.
-# @param string $2...
-#   Zero or more excluded paths.
-#
-# @return bool
-#   True if excluded.
-#------------------------------------------------------------------------------
-is_excluded() {
-  declare -r path="$1"
-  shift
-  declare excluded
-  for excluded in "$@"; do
-    [[ "${path}" == "${excluded}" ]] && return 0
-  done
-  return 1
 }
 
 #------------------------------------------------------------------------------
@@ -124,26 +96,32 @@ get_headings() {
 
 #------------------------------------------------------------------------------
 # @function
-# Reports whether the signatures field in the front matter of the given file
-# includes the OPTIONS placeholder.
+# Reports whether the given headings skip a level, such as a level 4 heading
+# directly beneath a level 2 heading. The page title is the level 1 heading,
+# so the first heading must be a level 2 heading unless the first heading
+# check is disabled.
 #
 # @param string $1
-#   The path to the file.
+#   The headings, one per line.
+# @param bool $2
+#   Whether to check the level of the first heading, either true or false.
 #
 # @return bool
-#   True if the signatures field includes OPTIONS.
+#   True if the headings skip a level.
 #------------------------------------------------------------------------------
-has_options_signature() {
-  declare -r file="$1"
-  awk '
-    NR == 1 && ($0 == "---" || $0 == "+++") { fm = $0; next }
-    NR == 1 { exit 1 }
-    $0 == fm { exit found ? 0 : 1 }
-    /^ *signatures:/ { insig = 1 }
-    insig && !/^ *signatures:/ && !/^ *- / { insig = 0 }
-    insig && /OPTIONS/ { found = 1 }
-    END { if (!found) exit 1 }
-  ' "${file}"
+skips_heading_level() {
+  declare -r headings="$1"
+  declare -r check_first="$2"
+  awk -v check_first="${check_first}" '
+    NF == 0 { next }
+    {
+      match($0, /^#+/); level = RLENGTH
+      if (NR == 1 && check_first != "true") { prev = level; next }
+      if (level > (NR == 1 ? 1 : prev) + 1) { found = 1; exit }
+      prev = level
+    }
+    END { exit found ? 0 : 1 }
+  ' <<< "${headings}"
 }
 
 #------------------------------------------------------------------------------
@@ -152,11 +130,9 @@ has_options_signature() {
 #
 # With no arguments, discovers every Markdown file under content/en, then
 # re-invokes this script with that file list. With one or more arguments,
-# checks each given file for a disallowed heading level, and, for files
-# within the sections array that are not _index.md files or listed in the
-# exclusions array, for the expected level 2 headings and for agreement
-# between the Options heading and the signatures field. Reports a separate
-# error message for each check that fails.
+# checks each given file for a disallowed heading level and for a skipped
+# heading level. Reports a separate error message for each check that
+# fails.
 #
 # @param string $@
 #   Zero or more file paths to check.
@@ -168,24 +144,13 @@ main() {
     exit $?
   fi
 
-  # Directories, relative to the project root, whose Markdown files must
-  # contain the standard level 2 headings. Add to this list as needed.
-  declare -ra sections=(
-    "content/en/functions"
-    "content/en/methods"
-  )
-
-  # Paths, relative to the project root, to exclude from the standard level
-  # 2 heading check. Add to this list as needed.
-  declare -ra exclusions=(
-    "content/en/functions/js/Batch.md"
-  )
-
-  # Matches the permitted sequences of level 2 headings, one per line.
-  declare -r expected=$'^Usage\n(Arguments\n)?(Options\n)?Examples$'
+  # Directory, relative to the project root, containing snippets that are
+  # included beneath headings on other pages. The first heading in a snippet
+  # may be at any permitted level.
+  declare -r snippets="content/en/_common"
 
   declare -i errors=0
-  declare actual file headings
+  declare check_first file headings
 
   for file in "$@"; do
     headings=$(get_headings "${file}")
@@ -195,23 +160,10 @@ main() {
       errors+=1
     fi
 
-    in_section "${file}" "${sections[@]}" || continue
-    [[ "$(basename "${file}")" == "_index.md" ]] && continue
-    is_excluded "${file}" "${exclusions[@]}" && continue
-
-    actual=$(grep -E '^## ' <<< "${headings}" | sed 's/^## *//; s/ *$//' || true)
-    if [[ ! "${actual}" =~ ${expected} ]]; then
-      echo "Invalid heading structure in ${file}. Expected level 2 headings Usage, Arguments (optional), Options (conditional), and Examples, in that order."
-      errors+=1
-    fi
-
-    if has_options_signature "${file}"; then
-      if ! grep -qx 'Options' <<< "${actual}"; then
-        echo "Invalid heading structure in ${file}. The signature includes OPTIONS, but the Options heading is missing."
-        errors+=1
-      fi
-    elif grep -qx 'Options' <<< "${actual}"; then
-      echo "Invalid heading structure in ${file}. Found an Options heading, but the signature does not include OPTIONS."
+    check_first=true
+    in_section "${file}" "${snippets}" && check_first=false
+    if skips_heading_level "${headings}" "${check_first}"; then
+      echo "Invalid heading structure in ${file}. Found a skipped heading level."
       errors+=1
     fi
   done

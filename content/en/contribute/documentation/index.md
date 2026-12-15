@@ -66,7 +66,7 @@ Adhere to these writing style conventions.
 
 Adhere to these Markdown conventions:
 
-- Use [ATX][] headings (levels 2-4), not [setext][] headings.
+- Use [ATX][] headings, not [setext][] headings. See [section headings](#section-headings) for the heading levels to use.
 - Use [collapsed link references][] instead of full or shortcut references. For example:
 
   ```md {file="content/example.md"}
@@ -147,8 +147,10 @@ Reference
 
 ### Section headings
 
-Do not use formatting, such as backticks, bold, or italic, in section headings, levels `h1` through `h6`.
+Do not use formatting, such as backticks, bold, or italic, in section headings.
 
+- Use only heading levels 2 through 4. Do not use a level 1 heading, because Hugo renders the page title as the level 1 heading. Do not use a level 5 or level 6 heading. If the content needs more levels, divide it into separate sections or pages.
+- Do not skip heading levels. For example, do not place a level 4 heading directly under a level 2 heading.
 - Use sentence-style capitalization.
 - Keep them concise.
 - Do not create a single subsection under a section. Either add more subsections or remove the heading. This also applies to a single level 2 heading on an otherwise unheaded page: either add a second level 2 heading, or remove it and let the content flow as body text.
