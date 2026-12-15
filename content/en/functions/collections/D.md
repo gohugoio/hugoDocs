@@ -23,7 +23,7 @@ To select random pages from a page collection, use the returned integers as inde
 ## Arguments
 
 `SEED`
-: (`int`) The seed value, in the closed interval `[0, 2^64 - 1]`. Choose a seed value based on your objective:
+: (`int`) The seed value, in the range `[0, 2^64 - 1]`. Choose a seed value based on your objective:
 
   Objective|Seed example
   :--|:--
@@ -34,10 +34,10 @@ To select random pages from a page collection, use the returned integers as inde
   Different result per page per day|`hash.FNV32a (print .Path time.Now.YearDay)`
 
 `N`
-: (`int`) The number of integers to return, in the closed interval `[0, 1000000]`. If `N` is greater than `HIGH`, the function returns the full, sorted range `[0, HIGH)`. If `N` is zero, the function returns an empty slice.
+: (`int`) The number of integers to return, in the range `[0, 1000000]`. If `N` is greater than `HIGH`, the function returns the full, sorted half-open interval `[0, HIGH)`. If `N` is zero, the function returns an empty slice.
 
 `HIGH`
-: (`int`) The exclusive upper bound of the range, in the closed interval `[0, 1000000]`. If `HIGH` is zero, the function returns an empty slice.
+: (`int`) The exclusive upper bound of the returned integers, in the range `[0, 1000000]`. If `HIGH` is zero, the function returns an empty slice.
 
 The function returns an error if any argument is negative, or if `N` or `HIGH` is greater than `1000000`.
 

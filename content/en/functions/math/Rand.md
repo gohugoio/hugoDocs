@@ -20,25 +20,25 @@ The `math.Rand` function returns a pseudo-random number in the half-open [interv
 {{ math.Rand }} → 0.6312770459590062
 ```
 
-A random integer in the closed interval `[0, 5]`:
+A random integer in the range `[0, 5]`:
 
 ```go-html-template
 {{ math.Rand | mul 6 | math.Floor }}
 ```
 
-A random integer in the closed interval `[1, 6]`:
+A random integer in the range `[1, 6]`:
 
 ```go-html-template
 {{ math.Rand | mul 6 | math.Ceil }}
 ```
 
-A random float, with one digit after the decimal point, in the closed interval `[0, 4.9]`:
+A random float, with one digit after the decimal point, in the range `[0, 4.9]`:
 
 ```go-html-template
 {{ div (math.Rand | mul 50 | math.Floor) 10 }}
 ```
 
-A random float, with one digit after the decimal point, in the closed interval `[0.1, 5.0]`:
+A random float, with one digit after the decimal point, in the range `[0.1, 5.0]`:
 
 ```go-html-template
 {{ div (math.Rand | mul 50 | math.Ceil) 10 }}

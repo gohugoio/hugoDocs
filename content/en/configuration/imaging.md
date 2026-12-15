@@ -75,7 +75,7 @@ This is the default configuration:
 : (`string`) The encoding strategy. One of `lossy` or `lossless`. Default is `lossy`.
 
 `encoderSpeed`
-: (`int`) The encoder speed. Expressed as a whole number from `1` to `10`, inclusive, equivalent to the `-s` flag for the [`avifenc`][] CLI. Lower numbers reduce file size at the cost of build time. At typical web image sizes, quality is indistinguishable across settings. Values below `5` may cause significantly longer build times. Default is `10`.
+: (`int`) The encoder speed. Expressed as a whole number in the range `[1, 10]`, equivalent to the `-s` flag for the [`avifenc`][] CLI. Lower numbers reduce file size at the cost of build time. At typical web image sizes, quality is indistinguishable across settings. Values below `5` may cause significantly longer build times. Default is `10`.
 
 `hint`
 : {{< new-in 0.163.0 />}}
@@ -91,7 +91,7 @@ This is the default configuration:
 
 `quality`
 : {{< new-in 0.163.0 />}}
-: (`int`) The visual fidelity when using `lossy` compression. Expressed as a whole number from `1` to `100`, inclusive. Lower numbers prioritize smaller file size, while higher numbers prioritize visual clarity. Quality values are encoder-specific and not directly comparable across formats. For example, a value of `60` for AVIF is perceptually similar to a value of `75` for JPEG. Default is `60`.
+: (`int`) The visual fidelity when using `lossy` compression. Expressed as a whole number in the range `[1, 100]`. Lower numbers prioritize smaller file size, while higher numbers prioritize visual clarity. Quality values are encoder-specific and not directly comparable across formats. For example, a value of `60` for AVIF is perceptually similar to a value of `75` for JPEG. Default is `60`.
 
 > [!TIP]
 > When exporting HDR AVIF images from Lightroom, in the Export dialog under File Settings, uncheck Maximize Compatibility to improve Hugo's AVIF decoding speed.
@@ -107,7 +107,7 @@ This is the default configuration:
 {{< code-toggle config=imaging.jpeg />}}
 
 `quality`
-: (`int`) The visual fidelity. Expressed as a whole number from `1` to `100`, inclusive. Lower numbers prioritize smaller file size, while higher numbers prioritize visual clarity. Default is `75`.
+: (`int`) The visual fidelity. Expressed as a whole number in the range `[1, 100]`. Lower numbers prioritize smaller file size, while higher numbers prioritize visual clarity. Default is `75`.
 
 ### WebP
 
@@ -135,11 +135,11 @@ This is the default configuration:
   `text`|Image that is primarily text
 
 `method`
-: (`int`) The effort level of the compression algorithm. Expressed as a whole number from `0` to `6`, inclusive, equivalent to the `-m` flag for the [`cwebp`][] CLI. Lower numbers prioritize processing speed, while higher numbers prioritize compression efficiency and image quality. Default is `2`.
+: (`int`) The effort level of the compression algorithm. Expressed as a whole number in the range `[0, 6]`, equivalent to the `-m` flag for the [`cwebp`][] CLI. Lower numbers prioritize processing speed, while higher numbers prioritize compression efficiency and image quality. Default is `2`.
 
 `quality`
 : {{< new-in 0.163.0 />}}
-: (`int`) The visual fidelity when using `lossy` compression. Expressed as a whole number from `1` to `100`, inclusive. Lower numbers prioritize smaller file size, while higher numbers prioritize visual clarity. Default is `75`.
+: (`int`) The visual fidelity when using `lossy` compression. Expressed as a whole number in the range `[1, 100]`. Lower numbers prioritize smaller file size, while higher numbers prioritize visual clarity. Default is `75`.
 
 `useSharpYuv`
 : (`bool`) Whether to use sharp RGB-to-YUV conversion, equivalent to the `-sharp_yuv` flag for the [`cwebp`][] CLI. Enabling this prioritizes image sharpness at the expense of processing speed. Default is `false`.

@@ -41,7 +41,7 @@ hint
   `text`|Image that is primarily text
 
 quality
-: The visual fidelity, applicable to JPEG images and to AVIF and WebP images when using `lossy` compression. The format is `qQUALITY` where `QUALITY` is a whole number between `1` and `100`, inclusive. Lower numbers prioritize smaller file size, while higher numbers prioritize visual clarity. This defaults to the format-specific `quality` setting in your [imaging configuration][].
+: The visual fidelity, applicable to JPEG images and to AVIF and WebP images when using `lossy` compression. The format is `qQUALITY` where `QUALITY` is a whole number in the range `[1, 100]`. Lower numbers prioritize smaller file size, while higher numbers prioritize visual clarity. This defaults to the format-specific `quality` setting in your [imaging configuration][].
 
 resampling filter
 : The algorithm used to calculate new pixels when resizing, fitting, or filling an image. Common values include `box`, `lanczos`, `catmullRom`, `mitchellNetravali`, `linear`, and `nearestNeighbor`. This defaults to the `resampleFilter` setting in your [imaging configuration][].

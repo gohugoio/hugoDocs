@@ -46,10 +46,10 @@ The `images.Meta` function accepts an options map. The option names are case-ins
 : (`string`) A description of the image.
 
 `lat`
-: (`float64`) The GPS latitude, in decimal degrees, between -90 and 90.
+: (`float64`) The GPS latitude, in decimal degrees, in the range `[-90, 90]`.
 
 `long`
-: (`float64`) The GPS longitude, in decimal degrees, between -180 and 180.
+: (`float64`) The GPS longitude, in decimal degrees, in the range `[-180, 180]`.
 
 `title`
 : (`string`) The title of the image. Hugo writes the title to XMP metadata only, because Exif metadata does not have a common title field.

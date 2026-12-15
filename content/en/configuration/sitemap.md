@@ -27,7 +27,7 @@ This is the default configuration:
 : (`string`) The name of the generated file. Default is `sitemap.xml`.
 
 `priority`
-: (`float64`) The priority of a page relative to any other page on the site. Valid values range from 0.0 to 1.0. If `-1`, Hugo omits this field from the sitemap. The value corresponds to the [`priority`][] element of the sitemap protocol. Default is `-1`.
+: (`float64`) The priority of a page relative to any other page on the site. Valid values are in the range `[0, 1]`. If `-1`, Hugo omits this field from the sitemap. The value corresponds to the [`priority`][] element of the sitemap protocol. Default is `-1`.
 
 [`changefreq`]: https://www.sitemaps.org/protocol.html#changefreqdef
 [`priority`]: https://www.sitemaps.org/protocol.html#prioritydef
