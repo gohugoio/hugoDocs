@@ -1,6 +1,6 @@
 ---
 title: Add
-description: Returns the given time plus the given duration.
+description: Returns the given time.Time value plus the given duration.
 keywords: []
 params:
   functions_and_methods:
@@ -8,12 +8,30 @@ params:
     signatures: [TIME.Add DURATION]
 ---
 
+## Usage
+
+The `Add` method on a [`time.Time`][] value returns the given time plus the given [duration](g). To subtract a duration, pass a negative duration.
+
+Create the `DURATION` with the [`time.ParseDuration`][] or [`time.Duration`][] function. If the `DURATION` is an integer, the method treats it as a number of nanoseconds. To add a number of years, months, or days, use the [`AddDate`][] method.
+
+## Examples
+
 ```go-html-template
-{{ $t := time.AsTime "2023-01-27T23:44:58-08:00" }}
+{{ $t := time "2023-01-27T23:44:58" "America/Los_Angeles" }}
 
-{{ $d1 := time.ParseDuration "3h20m10s" }}
-{{ $d2 := time.ParseDuration "-3h20m10s" }}
-
-{{ $t.Add $d1 }} → 2023-01-28 03:05:08 -0800 PST
-{{ $t.Add $d2 }} → 2023-01-27 20:24:48 -0800 PST
+{{ $t.Add (time.ParseDuration "3h20m10s") }} → 2023-01-28 03:05:08 -0800 PST
+{{ $t.Add (time.ParseDuration "-3h20m10s") }} → 2023-01-27 20:24:48 -0800 PST
 ```
+
+Adding a duration created with the `time.Duration` function:
+
+```go-html-template
+{{ $t := time "2023-01-27T23:44:58" "America/Los_Angeles" }}
+
+{{ $t.Add (time.Duration "hour" 2) }} → 2023-01-28 01:44:58 -0800 PST
+```
+
+[`AddDate`]: /methods/time/adddate/
+[`time.Duration`]: /functions/time/duration/
+[`time.ParseDuration`]: /functions/time/parseduration/
+[`time.Time`]: /quick-reference/data-types/#dates-and-times
