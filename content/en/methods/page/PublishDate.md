@@ -23,9 +23,9 @@ The publish date is a [`time.Time`][] value. Format and localize the value with 
 {{ .PublishDate | time.Format ":date_medium" }} → Oct 19, 2023
 ```
 
-In the example above we explicitly set the publish date in front matter. With Hugo's default configuration, the `PublishDate` method returns the front matter value. This behavior is configurable, allowing you to set fallback values if the publish date is not defined in front matter. See [details][].
+In the example above we explicitly set the publish date in front matter. With Hugo's default configuration, the `PublishDate` method returns the front matter value. Change the [date configuration][] to set fallback values if the publish date is not defined in front matter.
 
 [`time.Format`]: /functions/time/format/
 [`time.Time`]: /quick-reference/data-types/#dates-and-times
-[details]: /configuration/front-matter/#dates
+[date configuration]: /configuration/front-matter/#dates
 [time methods]: /methods/time/
