@@ -239,6 +239,19 @@ color = 'red'
 path = '{/articles,/articles/**}'
 {{< /code-toggle >}}
 
+Hugo matches a `path` that begins with `/` or `*` directly against the logical path. Hugo joins any other `path` to the logical path of the page that defines the cascade. For example, to cascade the `color` page parameter from the `books` section page to the pages in the `books/fiction` section:
+
+{{< code-toggle file=content/books/_index.md fm=true >}}
+title = 'Books'
+[cascade.params]
+color = 'red'
+[cascade.target]
+kind = 'page'
+path = 'fiction/**'
+{{< /code-toggle >}}
+
+Hugo joins `fiction/**` to `/books`, giving `/books/fiction/**`. If you move the `books` section, the cascade still targets its `fiction` subsection.
+
 ### Array
 
 Define an array of cascade maps to apply different values to different targets. For example:
