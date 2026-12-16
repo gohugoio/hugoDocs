@@ -62,6 +62,32 @@ content/
 
 Hugo assigns a language to each page based on the content directory that contains it. The logical path of a page is relative to its content directory, so both pages have the same logical path, `/about`, and they are translations of each other.
 
+You can also assign a language to each content directory with a [mount](g). Mount each directory to the `content` directory, and set a [sites matrix](g) on the mount to select the language:
+
+{{< code-toggle file=hugo >}}
+[languages.en]
+label = 'English'
+weight = 10
+
+[languages.fr]
+label = 'Français'
+weight = 20
+
+[[module.mounts]]
+source = 'content/english'
+target = 'content'
+[module.mounts.sites.matrix]
+languages = 'en'
+
+[[module.mounts]]
+source = 'content/french'
+target = 'content'
+[module.mounts.sites.matrix]
+languages = 'fr'
+{{< /code-toggle >}}
+
+With the content structure above, this configuration produces the same result as setting the `contentDir` of each language. Do not set `contentDir` when you define content mounts. With mounts, you can also [fill in missing content][] with the pages from another language.
+
 ### Localizing permalinks
 
 By default, translations with the same logical path have the same URL, apart from the language prefix.
