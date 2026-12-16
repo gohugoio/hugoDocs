@@ -10,7 +10,7 @@ params:
 
 ## Usage
 
-The `Before` method on a [`time.Time`][] value reports whether `TIME1` is before `TIME2`. The method compares the moments that the values represent, regardless of their time zones. You can also compare two `time.Time` values with the [`compare.Lt`][] function.
+The `Before` method on a [`time.Time`][] value reports whether `TIME1` is before `TIME2`. The method compares the moments that the values represent, regardless of their time zones. You can also compare two `time.Time` values with the [`compare.Lt`][] function. If `TIME2` is a string, convert it to a `time.Time` value with the [`time.AsTime`][] function first. Otherwise, the build fails.
 
 ## Examples
 
@@ -31,4 +31,5 @@ Comparing the same moment in different time zones:
 ```
 
 [`compare.Lt`]: /functions/compare/lt/
+[`time.AsTime`]: /functions/time/astime/
 [`time.Time`]: /quick-reference/data-types/#dates-and-times
