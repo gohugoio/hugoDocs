@@ -227,7 +227,7 @@ color = 'red'
 
 ### Target
 
-The `target` key accepts a [page matcher](g) to limit cascaded values to a subset of pages. If a target is not specified, values cascade to all descendant pages.
+The `target` key accepts a [page matcher](g) to limit cascaded values to a subset of pages. If a target is not specified, values cascade to all descendant pages. A front matter cascade applies only to the page that defines it and that page's descendants; the `target` narrows that set.
 
 {{% include "/_common/page-matcher.md" %}}
 

@@ -37,6 +37,18 @@ The matching logic follows these rules:
 
 The delimiter is a slash (`/`), except when matching version names, where the delimiter is a dot (`.`).
 
+## Logical paths
+
+Some settings, such as the `path` of a [page matcher](g), match a glob pattern against a page's [logical path](g). For example, these patterns match the top-level `books` section page, its descendants, or both:
+
+| Glob pattern | Matches |
+| :--- | :--- |
+| `/books` | The `books` section page |
+| `/books/**` | The descendants of the `books` section page |
+| `{/books,/books/**}` | The `books` section page and its descendants |
+
+The `/books/**` pattern does not match the `books` section page, because the super wildcard (`**`) requires at least one character after `/books/`. To match both, combine the two patterns with pattern alternates.
+
 ## Glob slices
 
 {{% glossary-term "glob slice" %}}
