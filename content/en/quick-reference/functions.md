@@ -6,4 +6,4 @@ keywords: []
 
 {{% glossary-term function %}}
 
-{{% quick-reference section="functions" %}}
+{{% section-index section="functions" %}}
