@@ -38,7 +38,7 @@ disableAliases = true
   [cascade.params]
     isFunctionOrMethod = true
   [cascade.target]
-    path = '{/functions/**,/methods/**}'
+    path = '{/functions/*/**,/methods/*/**}'
     kind = 'page'
 
 [frontmatter]
