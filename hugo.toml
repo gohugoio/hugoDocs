@@ -133,7 +133,13 @@ disableAliases = true
   [[search.includes]]
     path = '/quick-reference/glossary'
   [[search.excludes]]
-    path = '{/quick-reference/emojis,/documentation}'
+    path = '/documentation'
+  [[search.excludes]]
+    path = '/functions/all'
+  [[search.excludes]]
+    path = '/methods/all'
+  [[search.excludes]]
+    path = '/quick-reference/emojis'
 
 [security]
   [security.exec]
