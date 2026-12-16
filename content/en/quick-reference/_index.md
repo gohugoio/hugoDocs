@@ -1,6 +1,6 @@
 ---
 title: Quick reference
-description: Look up data types, functions, methods, glossary terms, and other key information.
+description: Look up key information while you work.
 keywords: []
 weight: 10
 ---
