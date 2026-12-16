@@ -6,4 +6,4 @@ keywords: []
 
 {{% glossary-term method %}}
 
-{{% quick-reference section="methods" %}}
+{{% section-index section="methods" %}}
