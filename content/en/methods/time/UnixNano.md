@@ -12,6 +12,8 @@ params:
 
 The `UnixNano` method on a [`time.Time`][] value returns the given time expressed as the number of nanoseconds elapsed since the [Unix epoch][], January 1, 1970 UTC. The result is the same regardless of the time zone of the `time.Time` value.
 
+If the time is before September 21, 1677, or after April 11, 2262, the result is not valid, because the number of nanoseconds does not fit in an `int64` value. This includes the [zero time](g).
+
 ## Examples
 
 ```go-html-template

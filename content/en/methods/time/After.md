@@ -10,7 +10,7 @@ params:
 
 ## Usage
 
-The `After` method on a [`time.Time`][] value reports whether `TIME1` is after `TIME2`. The method compares the moments that the values represent, regardless of their time zones. You can also compare two `time.Time` values with the [`compare.Gt`][] function.
+The `After` method on a [`time.Time`][] value reports whether `TIME1` is after `TIME2`. The method compares the moments that the values represent, regardless of their time zones. You can also compare two `time.Time` values with the [`compare.Gt`][] function. If `TIME2` is a string, convert it to a `time.Time` value with the [`time.AsTime`][] function first. Otherwise, the build fails.
 
 ## Examples
 
@@ -31,4 +31,5 @@ Comparing the same moment in different time zones:
 ```
 
 [`compare.Gt`]: /functions/compare/gt/
+[`time.AsTime`]: /functions/time/astime/
 [`time.Time`]: /quick-reference/data-types/#dates-and-times

@@ -10,7 +10,7 @@ params:
 
 ## Usage
 
-The `Equal` method on a [`time.Time`][] value reports whether `TIME1` is equal to `TIME2`. The method compares the moments that the values represent, regardless of their time zones. You can also compare two `time.Time` values with the [`compare.Eq`][] function.
+The `Equal` method on a [`time.Time`][] value reports whether `TIME1` is equal to `TIME2`. The method compares the moments that the values represent, regardless of their time zones. You can also compare two `time.Time` values with the [`compare.Eq`][] function. If `TIME2` is a string, convert it to a `time.Time` value with the [`time.AsTime`][] function first. Otherwise, the build fails.
 
 ## Examples
 
@@ -22,4 +22,5 @@ The `Equal` method on a [`time.Time`][] value reports whether `TIME1` is equal t
 ```
 
 [`compare.Eq`]: /functions/compare/eq/
+[`time.AsTime`]: /functions/time/astime/
 [`time.Time`]: /quick-reference/data-types/#dates-and-times

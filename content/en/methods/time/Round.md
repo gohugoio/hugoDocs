@@ -10,9 +10,14 @@ params:
 
 ## Usage
 
-The `Round` method on a [`time.Time`][] value returns the result of rounding `TIME` to the nearest multiple of `DURATION`, rounding halfway values up. Create the `DURATION` with the [`time.ParseDuration`][] or [`time.Duration`][] function. To always round down, use the [`Truncate`][] method.
+The `Round` method on a [`time.Time`][] value returns the result of rounding `TIME` to the nearest multiple of `DURATION`, rounding halfway values up. To always round down, use the [`Truncate`][] method.
 
 The method operates on `TIME` as an absolute [duration](g) since the [zero time](g), not on the presentation form of the time. If `DURATION` is a multiple of one hour, the method may return a time with a non-zero minute, depending on the [time zone offset](g).
+
+## Arguments
+
+`DURATION`
+: (`time.Duration` or `int`) The duration to round to a multiple of. Create the duration with the [`time.ParseDuration`][] or [`time.Duration`][] function. If you pass an integer, the method treats it as a number of nanoseconds. Passing a string, such as `"1h"`, or a number with a fractional part causes the build to fail. If the value is zero or negative, the method returns `TIME` unchanged.
 
 ## Examples
 

@@ -12,7 +12,7 @@ params:
 
 The `Format` method on a [`time.Time`][] value returns a textual representation of the given time, formatted according to the `LAYOUT` string. Use this method with any `time.Time` value, such as one of the four predefined [front matter dates][] or a value returned by the [`time.AsTime`][] function.
 
-The method does not [localize](g) the result. To localize the result, or to format a date/time value that is not a `time.Time` value, such as a string, use the [`time.Format`][] function instead.
+The method does not [localize](g) the result, and does not support localization tokens such as `:date_long`, which it prints as literal text. To localize the result, or to format a date/time value that is not a `time.Time` value, such as a string, use the [`time.Format`][] function instead.
 
 {{% include "/_common/time-layout-string.md" %}}
 
