@@ -52,11 +52,3 @@ The `/books/**` pattern does not match the `books` section page, because the sup
 ## Glob slices
 
 {{% glossary-term "glob slice" %}}
-
-## Dimension matchers
-
-{{% glossary-term "dimension matcher" %}}
-
-A dimension matcher also accepts [comparisons][] such as `>= v2.0.0`.
-
-[comparisons]: /content-management/content-dimensions/#comparisons
