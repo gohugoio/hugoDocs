@@ -162,7 +162,7 @@ Each mount accepts these settings:
 
 `sites`
 : {{< new-in 0.153.0 />}}
-: (`map`) A map containing a [sites matrix](g), a [sites complements](g), or both, to [assign the files in the mount to sites][assign content to sites]. Relevant for `content` and `layouts` mounts, and `static` mounts in a [multihost](g) project. For `static` and `layouts`, only the `matrix` key is supported. When two or more `content` mounts provide the same page to the same site, Hugo uses the page from the first mount.
+: (`map`) A map containing a [sites matrix](g), a [sites complements](g), or both, to [assign the files in the mount to sites][assign content to sites]. The `matrix` key selects the sites that use the files, and the `complements` key selects other sites whose page collections include the pages. Each key accepts the `languages`, `versions`, and `roles` keys, and the value of each is a [dimension matcher](g). Relevant for `content` and `layouts` mounts, and `static` mounts in a [multihost](g) project. For `static` and `layouts`, only the `matrix` key is supported. When two or more `content` mounts provide the same page to the same site, Hugo uses the page from the first mount.
 
 `source`
 : (`string`) The source directory of the mount. For the main project, this can be either project-relative or absolute, and it can be a [symbolic link][]. For other modules, it must be relative to the module root and must not resolve to a path outside of the module.
@@ -208,6 +208,27 @@ target = 'assets'
 [[module.mounts]]
 source = 'assets'
 target = 'assets'
+{{< /code-toggle >}}
+
+Mounting a separate content directory for each language:
+
+{{< code-toggle file=hugo >}}
+[languages.en]
+weight = 1
+[languages.de]
+weight = 2
+
+[module]
+[[module.mounts]]
+source = 'content/en'
+target = 'content'
+[module.mounts.sites.matrix]
+languages = 'en'
+[[module.mounts]]
+source = 'content/de'
+target = 'content'
+[module.mounts.sites.matrix]
+languages = 'de'
 {{< /code-toggle >}}
 
 [Git]: https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
