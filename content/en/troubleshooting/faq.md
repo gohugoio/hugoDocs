@@ -1,7 +1,7 @@
 ---
 title: Frequently asked questions
 description: Find answers to the questions that new users ask most often.
-keywords: []
+keywords: [faq]
 ---
 
 Hugo's [forum][] is an active community of users and developers who answer questions, share knowledge, and provide examples. A quick search of over 20,000 topics often answers your question. Read about [requesting help][] before asking your first question.
