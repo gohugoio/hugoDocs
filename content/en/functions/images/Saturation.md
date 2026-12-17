@@ -2,7 +2,6 @@
 title: images.Saturation
 linkTitle: Saturation
 description: Returns an image filter that changes the saturation of an image.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

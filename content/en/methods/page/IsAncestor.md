@@ -1,7 +1,6 @@
 ---
 title: IsAncestor
 description: Reports whether PAGE1 is an ancestor of PAGE2.
-keywords: []
 params:
   functions_and_methods:
     returnType: bool

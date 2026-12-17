@@ -2,7 +2,6 @@
 title: collections.In
 linkTitle: In
 description: Reports whether a value exists within the given slice or string.
-keywords: []
 params:
   functions_and_methods:
     aliases: [in]

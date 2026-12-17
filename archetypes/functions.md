@@ -2,7 +2,6 @@
 title: {{ replace .File.ContentBaseName "-" " " | title }}
 linkTitle:
 description:
-keywords: []
 params:
   functions_and_methods:
     aliases: []

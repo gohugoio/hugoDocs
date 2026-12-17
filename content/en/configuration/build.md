@@ -2,7 +2,6 @@
 title: Configure build
 linkTitle: Build
 description: Configure build stats, cache busters, cleanup of the public directory, and other build options.
-keywords: []
 ---
 
 ## Usage

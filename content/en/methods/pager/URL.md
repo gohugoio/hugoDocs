@@ -1,7 +1,6 @@
 ---
 title: URL
 description: Returns the URL of the given pager relative to the site root.
-keywords: []
 params:
   functions_and_methods:
     returnType: string

@@ -2,7 +2,6 @@
 title: Configure server
 linkTitle: Server
 description: Configure the headers and redirects of the development server.
-keywords: []
 ---
 
 ## Usage

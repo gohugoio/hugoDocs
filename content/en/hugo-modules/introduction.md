@@ -1,7 +1,6 @@
 ---
 title: Introduction
 description: A brief introduction to Hugo modules.
-keywords: []
 weight: 10
 ---
 

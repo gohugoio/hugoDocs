@@ -1,7 +1,6 @@
 ---
 title: Introduction
 description: Configure your project using files, directories, and environment variables.
-keywords: []
 weight: 10
 ---
 

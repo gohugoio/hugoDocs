@@ -1,7 +1,6 @@
 ---
 title: GroupByDate
 description: Returns the given page collection grouped by date in descending order.
-keywords: []
 params:
   functions_and_methods:
     returnType: page.PagesGroup

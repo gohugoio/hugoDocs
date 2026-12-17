@@ -1,7 +1,6 @@
 ---
 title: Rotate
 description: Returns a collection of pages that vary along the specified dimension while sharing the given page's values for the other dimensions, including the given page, sorted by the dimension's default sort order.
-keywords: []
 params:
   functions_and_methods:
     returnType: page.Pages

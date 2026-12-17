@@ -2,7 +2,6 @@
 title: fmt.Errorf
 linkTitle: Errorf
 description: Logs an ERROR from a template.
-keywords: []
 params:
   functions_and_methods:
     aliases: [errorf]

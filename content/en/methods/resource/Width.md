@@ -1,7 +1,6 @@
 ---
 title: Width
 description: Returns the width of the given image resource.
-keywords: []
 params:
   functions_and_methods:
     returnType: int

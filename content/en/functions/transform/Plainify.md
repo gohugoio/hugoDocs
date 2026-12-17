@@ -2,7 +2,6 @@
 title: transform.Plainify
 linkTitle: Plainify
 description: Returns the given input with all HTML tags removed.
-keywords: []
 params:
   functions_and_methods:
     aliases: [plainify]

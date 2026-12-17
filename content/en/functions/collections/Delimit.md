@@ -2,7 +2,6 @@
 title: collections.Delimit
 linkTitle: Delimit
 description: Returns a string by joining the values of the given slice or map with a delimiter.
-keywords: []
 params:
   functions_and_methods:
     aliases: [delimit]

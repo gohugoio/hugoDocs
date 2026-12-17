@@ -1,7 +1,6 @@
 ---
 title: Related
 description: Returns a collection of pages related to the given page.
-keywords: []
 params:
   functions_and_methods:
     returnType: page.Pages

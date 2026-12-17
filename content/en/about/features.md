@@ -1,7 +1,6 @@
 ---
 title: Features
 description: Explore the framework and tools that Hugo provides to create static sites that build in seconds, often less.
-keywords: []
 weight: 20
 ---
 

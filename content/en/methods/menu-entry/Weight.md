@@ -1,7 +1,6 @@
 ---
 title: Weight
 description: Returns the weight property of the given menu entry.
-keywords: []
 params:
   functions_and_methods:
     returnType: int

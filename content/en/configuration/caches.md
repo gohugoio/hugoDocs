@@ -2,7 +2,6 @@
 title: Configure file caches
 linkTitle: Caches
 description: Configure the file caches that Hugo uses to store data between builds.
-keywords: []
 ---
 
 ## Usage

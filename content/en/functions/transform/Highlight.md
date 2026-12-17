@@ -2,7 +2,6 @@
 title: transform.Highlight
 linkTitle: Highlight
 description: Returns the given code rendered with a syntax highlighter.
-keywords: []
 params:
   functions_and_methods:
     aliases: [highlight]

@@ -2,7 +2,6 @@
 title: templates.Current
 linkTitle: Current
 description: Returns information about the currently executing template.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

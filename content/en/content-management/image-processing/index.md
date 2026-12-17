@@ -1,7 +1,6 @@
 ---
 title: Image processing
 description: Transform images to change their size, shape, and appearance.
-keywords: []
 ---
 
 Hugo provides methods to transform images during the build process. While Hugo can manage any image format as a resource, only [processable images](g) can be transformed using the methods below. The results are cached to ensure subsequent builds remain fast.

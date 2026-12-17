@@ -1,7 +1,6 @@
 ---
 title: Content
 description: Returns the rendered content of the given page.
-keywords: []
 params:
   functions_and_methods:
     returnType: template.HTML

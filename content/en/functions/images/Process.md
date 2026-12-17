@@ -2,7 +2,6 @@
 title: images.Process
 linkTitle: Process
 description: Returns an image filter that processes an image according to the given processing specification.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

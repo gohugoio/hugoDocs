@@ -2,7 +2,6 @@
 title: transform.HTMLUnescape
 linkTitle: HTMLUnescape
 description: Returns the given string, replacing each HTML entity with its corresponding character.
-keywords: []
 params:
   functions_and_methods:
     aliases: [htmlUnescape]

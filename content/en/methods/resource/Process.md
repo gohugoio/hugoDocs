@@ -1,7 +1,6 @@
 ---
 title: Process
 description: Returns a new image resource processed according to the given processing specification.
-keywords: []
 params:
   alt_title: RESOURCE.Process
   functions_and_methods:

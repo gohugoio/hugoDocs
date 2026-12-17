@@ -2,7 +2,6 @@
 title: images.Hue
 linkTitle: Hue
 description: Returns an image filter that rotates the hue of an image.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

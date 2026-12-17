@@ -2,7 +2,6 @@
 title: hugo.IsMultilingual
 linkTitle: IsMultilingual
 description: Reports whether there are two or more configured languages.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

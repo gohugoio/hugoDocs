@@ -2,7 +2,6 @@
 title: Configure content types
 linkTitle: Content types
 description: Configure which content formats Hugo treats as pages when used as page resources.
-keywords: []
 ---
 
 {{< new-in 0.144.0 />}}

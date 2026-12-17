@@ -2,7 +2,6 @@
 title: resources.Publish
 linkTitle: Publish
 description: Returns the given resource after publishing it.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

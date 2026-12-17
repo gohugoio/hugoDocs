@@ -2,7 +2,6 @@
 title: Configure markup
 linkTitle: Markup
 description: Configure the renderers that convert Markdown and other markup to HTML, along with syntax highlighting and the table of contents.
-keywords: []
 ---
 
 ## Usage

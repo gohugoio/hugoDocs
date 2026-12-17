@@ -2,7 +2,6 @@
 title: debug.Dump
 linkTitle: Dump
 description: Returns an object dump as a string.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

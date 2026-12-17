@@ -1,7 +1,6 @@
 ---
 title: Prev
 description: Returns the previous pager in the pager collection, relative to the given pager.
-keywords: []
 params:
   functions_and_methods:
     returnType: page.Pager

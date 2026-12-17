@@ -1,7 +1,6 @@
 ---
 title: Content formats
 description: Create content using Markdown, HTML, Emacs Org Mode, AsciiDoc, Pandoc, or reStructuredText.
-keywords: []
 ---
 
 ## Introduction

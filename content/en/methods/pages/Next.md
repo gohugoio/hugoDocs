@@ -1,7 +1,6 @@
 ---
 title: Next
 description: Returns the next page in the given page collection, relative to the given page.
-keywords: []
 params:
   functions_and_methods:
     returnType: page.Page

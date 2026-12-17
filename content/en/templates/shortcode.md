@@ -1,7 +1,6 @@
 ---
 title: Shortcode templates
 description: Create custom shortcodes to simplify and standardize content creation.
-keywords: []
 params:
   topics: [shortcode]
 weight: 120

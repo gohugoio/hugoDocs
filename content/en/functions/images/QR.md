@@ -2,7 +2,6 @@
 title: images.QR
 linkTitle: QR
 description: Returns an image resource containing a QR code encoded from the given text using the specified options.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

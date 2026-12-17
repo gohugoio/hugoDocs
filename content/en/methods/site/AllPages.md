@@ -1,7 +1,6 @@
 ---
 title: AllPages
 description: Returns a collection of all pages in all languages.
-keywords: []
 params:
   functions_and_methods:
     returnType: page.Pages

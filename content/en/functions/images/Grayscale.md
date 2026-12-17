@@ -2,7 +2,6 @@
 title: images.Grayscale
 linkTitle: Grayscale
 description: Returns an image filter that produces a grayscale version of an image.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

@@ -1,7 +1,6 @@
 ---
 title: SearchClient
 description: Returns the embedded JavaScript search client resource for the given site, or nil if search is disabled.
-keywords: []
 params:
   functions_and_methods:
     returnType: resource.Resource

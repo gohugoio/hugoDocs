@@ -1,7 +1,6 @@
 ---
 title: Syntax highlighting styles
 description: Look up the syntax highlighting styles you can apply to code examples.
-keywords: []
 params:
   topics: [highlight]
 ---

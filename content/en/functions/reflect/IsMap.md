@@ -2,7 +2,6 @@
 title: reflect.IsMap
 linkTitle: IsMap
 description: Reports whether the given value is a map.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

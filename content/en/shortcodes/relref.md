@@ -2,7 +2,6 @@
 title: Relref shortcode
 linkTitle: Relref
 description: Insert the relative URL of the page with the given logical path using the relref shortcode.
-keywords: []
 ---
 
 ## Usage

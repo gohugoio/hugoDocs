@@ -2,7 +2,6 @@
 title: Configure services
 linkTitle: Services
 description: Configure the external services used by Hugo's embedded templates, such as Disqus and Google Analytics.
-keywords: []
 ---
 
 ## Usage

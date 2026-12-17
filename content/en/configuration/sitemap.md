@@ -2,7 +2,6 @@
 title: Configure sitemap
 linkTitle: Sitemap
 description: Configure the default change frequency, priority, and file name of the sitemap.
-keywords: []
 ---
 
 ## Usage

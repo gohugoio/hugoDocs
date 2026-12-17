@@ -1,7 +1,6 @@
 ---
 title: GetPage
 description: Returns a Page object from the given path.
-keywords: []
 params:
   functions_and_methods:
     returnType: page.Page

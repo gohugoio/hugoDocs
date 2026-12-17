@@ -2,7 +2,6 @@
 title: inflect.Singularize
 linkTitle: Singularize
 description: Returns the singular form of the given word according to a set of common English singularization rules.
-keywords: []
 params:
   functions_and_methods:
     aliases: [singularize]

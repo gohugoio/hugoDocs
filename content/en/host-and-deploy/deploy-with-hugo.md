@@ -1,7 +1,6 @@
 ---
 title: Deploy with Hugo
 description: Deploy your site to a cloud storage bucket with Hugo.
-keywords: []
 ---
 
 Use these instructions to deploy your site to an Amazon S3 bucket, an Azure Blob Storage container, or a Google Cloud Storage bucket with the `hugo deploy` command.

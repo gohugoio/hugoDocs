@@ -2,7 +2,6 @@
 title: math.Atan
 linkTitle: Atan
 description: Returns the arctangent, in radians, of the given number.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

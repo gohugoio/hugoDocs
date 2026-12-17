@@ -2,7 +2,6 @@
 title: math.Rand
 linkTitle: Rand
 description: Returns a pseudo-random number in the half-open interval [0.0, 1.0).
-keywords: []
 params:
   functions_and_methods:
     aliases: []

@@ -2,7 +2,6 @@
 title: resources.ByType
 linkTitle: ByType
 description: Returns a collection of global resources of the given resource type, or nil if none found.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

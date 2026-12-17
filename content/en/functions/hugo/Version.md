@@ -2,7 +2,6 @@
 title: hugo.Version
 linkTitle: Version
 description: Returns the current version of the Hugo binary.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

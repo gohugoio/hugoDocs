@@ -2,7 +2,6 @@
 title: collections.Seq
 linkTitle: Seq
 description: Returns a slice of integers starting from 1 or a given value, incrementing by 1 or a given value, and ending at a given value.
-keywords: []
 params:
   functions_and_methods:
     aliases: [seq]

@@ -1,7 +1,6 @@
 ---
 title: Deploy to Codeberg Pages
 description: Deploy your project to Codeberg Pages.
-keywords: []
 ---
 
 Use these instructions to enable continuous deployment from a Codeberg repository to Codeberg Pages.

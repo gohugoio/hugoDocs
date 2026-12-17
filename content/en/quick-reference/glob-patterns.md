@@ -1,7 +1,6 @@
 ---
 title: Glob patterns
 description: Look up glob pattern syntax and matching rules for wildcards, character sets, and delimiters, with examples.
-keywords: []
 ---
 
 {{% glossary-term "glob pattern" %}}

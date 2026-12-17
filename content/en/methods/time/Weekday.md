@@ -1,7 +1,6 @@
 ---
 title: Weekday
 description: Returns the day of the week of the given time.Time value.
-keywords: []
 params:
   functions_and_methods:
     returnType: time.Weekday

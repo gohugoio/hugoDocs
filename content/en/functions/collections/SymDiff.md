@@ -2,7 +2,6 @@
 title: collections.SymDiff
 linkTitle: SymDiff
 description: Returns a slice containing the symmetric difference of two given slices.
-keywords: []
 params:
   functions_and_methods:
     aliases: [symdiff]

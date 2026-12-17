@@ -2,7 +2,6 @@
 title: transform.Unmarshal
 linkTitle: Unmarshal
 description: Returns a map or a slice parsed from serialized data in CSV, JSON, TOML, YAML, or XML format.
-keywords: []
 params:
   functions_and_methods:
     aliases: [unmarshal]

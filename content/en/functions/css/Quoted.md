@@ -2,7 +2,6 @@
 title: css.Quoted
 linkTitle: Quoted
 description: Returns the given string, setting its data type to indicate that it must be quoted when used in CSS.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

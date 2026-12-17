@@ -1,7 +1,6 @@
 ---
 title: Dimension
 description: Returns the object for the given dimension of the given site.
-keywords: []
 params:
   functions_and_methods:
     returnType: page.SiteDimension

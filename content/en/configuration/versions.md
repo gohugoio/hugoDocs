@@ -2,7 +2,6 @@
 title: Configure versions
 linkTitle: Versions
 description: Configure the versions in your project, including the default version and the order in which Hugo builds each version.
-keywords: []
 ---
 
 {{< new-in 0.153.0 />}}

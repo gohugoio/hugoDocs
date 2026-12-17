@@ -1,7 +1,6 @@
 ---
 title: AddDate
 description: Returns the given time.Time value plus the given number of years, months, and days.
-keywords: []
 params:
   functions_and_methods:
     returnType: time.Time

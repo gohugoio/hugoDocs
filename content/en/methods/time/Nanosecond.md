@@ -1,7 +1,6 @@
 ---
 title: Nanosecond
 description: Returns the nanosecond offset within the second of the given time.Time value, in the range [0, 999999999].
-keywords: []
 params:
   functions_and_methods:
     returnType: int

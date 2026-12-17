@@ -2,7 +2,6 @@
 title: fmt.Print
 linkTitle: Print
 description: Returns the default string representation of the given arguments.
-keywords: []
 params:
   functions_and_methods:
     aliases: [print]

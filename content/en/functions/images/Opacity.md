@@ -2,7 +2,6 @@
 title: images.Opacity
 linkTitle: Opacity
 description: Returns an image filter that changes the opacity of an image.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

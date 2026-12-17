@@ -1,7 +1,6 @@
 ---
 title: Deploy with FTP
 description: Deploy your site to a web server with an FTP client.
-keywords: []
 ---
 
 Use these instructions to deploy your site to a web server with an FTP client.

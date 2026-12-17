@@ -2,7 +2,6 @@
 title: Configure HTTP cache
 linkTitle: HTTP cache
 description: Configure caching and polling of remote resources fetched with the resources.GetRemote function.
-keywords: []
 ---
 
 ## Usage

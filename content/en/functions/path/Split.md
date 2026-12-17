@@ -2,7 +2,6 @@
 title: path.Split
 linkTitle: Split
 description: Returns the directory and file name components of the given path, split immediately after the final slash.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

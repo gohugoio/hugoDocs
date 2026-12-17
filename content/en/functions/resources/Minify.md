@@ -2,7 +2,6 @@
 title: resources.Minify
 linkTitle: Minify
 description: Returns a minified version of the given resource.
-keywords: []
 params:
   functions_and_methods:
     aliases: [minify]

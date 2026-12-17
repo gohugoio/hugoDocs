@@ -2,7 +2,6 @@
 title: images.Padding
 linkTitle: Padding
 description: Returns an image filter that resizes the image canvas without resizing the image.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

@@ -2,7 +2,6 @@
 title: math.Sum
 linkTitle: Sum
 description: Returns the sum of all numbers. Accepts scalars, slices, or both.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

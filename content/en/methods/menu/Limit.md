@@ -1,7 +1,6 @@
 ---
 title: Limit
 description: Returns the given menu, limited to the specified number of entries.
-keywords: []
 params:
   functions_and_methods:
     returnType: navigation.Menu

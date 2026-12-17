@@ -1,7 +1,6 @@
 ---
 title: Prev
 description: Returns the previous regular page in the same site, relative to the given page.
-keywords: []
 params:
   functions_and_methods:
     returnType: page.Page

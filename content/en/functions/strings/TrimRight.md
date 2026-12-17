@@ -2,7 +2,6 @@
 title: strings.TrimRight
 linkTitle: TrimRight
 description: Returns the given string, removing trailing characters specified in the cutset.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

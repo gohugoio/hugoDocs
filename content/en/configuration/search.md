@@ -2,7 +2,6 @@
 title: Configure search
 linkTitle: Search
 description: Configure the client-side search index that Hugo generates for each site in your project.
-keywords: []
 ---
 
 {{< new-in 0.172.0 />}}

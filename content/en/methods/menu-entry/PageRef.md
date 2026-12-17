@@ -1,7 +1,6 @@
 ---
 title: PageRef
 description: Returns the pageRef property of the given menu entry.
-keywords: []
 params:
   functions_and_methods:
     returnType: string

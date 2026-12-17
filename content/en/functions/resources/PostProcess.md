@@ -2,7 +2,6 @@
 title: resources.PostProcess
 linkTitle: PostProcess
 description: Returns a resource that is processed after the build.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

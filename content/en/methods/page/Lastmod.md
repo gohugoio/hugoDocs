@@ -1,7 +1,6 @@
 ---
 title: Lastmod
 description: Returns the last modification date of the given page.
-keywords: []
 params:
   functions_and_methods:
     returnType: time.Time

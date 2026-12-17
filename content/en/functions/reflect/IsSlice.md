@@ -2,7 +2,6 @@
 title: reflect.IsSlice
 linkTitle: IsSlice
 description: Reports whether the given value is a slice.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

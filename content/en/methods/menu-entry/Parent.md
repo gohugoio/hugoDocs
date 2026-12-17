@@ -1,7 +1,6 @@
 ---
 title: Parent
 description: Returns the parent property of the given menu entry.
-keywords: []
 params:
   functions_and_methods:
     returnType: string

@@ -1,7 +1,6 @@
 ---
 title: Sitemap templates
 description: Hugo provides embedded sitemap templates.
-keywords: []
 weight: 130
 ---
 

@@ -1,7 +1,6 @@
 ---
 title: GroupBy
 description: Returns the given page collection grouped by the given field in ascending order.
-keywords: []
 params:
   functions_and_methods:
     returnType: page.PagesGroup

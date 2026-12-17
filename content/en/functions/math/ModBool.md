@@ -2,7 +2,6 @@
 title: math.ModBool
 linkTitle: ModBool
 description: Reports whether the modulus of two integers equals 0.
-keywords: []
 params:
   functions_and_methods:
     aliases: [modBool]

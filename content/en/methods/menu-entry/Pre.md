@@ -1,7 +1,6 @@
 ---
 title: Pre
 description: Returns the pre property of the given menu entry.
-keywords: []
 params:
   functions_and_methods:
     returnType: template.HTML

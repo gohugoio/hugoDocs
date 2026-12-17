@@ -2,7 +2,6 @@
 title: Configure segments
 linkTitle: Segments
 description: Configure named subsets of pages that Hugo can render separately from the rest of your project.
-keywords: []
 ---
 
 ## Usage

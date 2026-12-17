@@ -2,7 +2,6 @@
 title: compare.Gt
 linkTitle: Gt
 description: Reports whether the first argument is greater than all of the subsequent arguments.
-keywords: []
 params:
   functions_and_methods:
     aliases: [gt]

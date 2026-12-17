@@ -2,7 +2,6 @@
 title: fmt.Println
 linkTitle: Println
 description: Returns the default string representation of the given arguments, followed by a line break.
-keywords: []
 params:
   functions_and_methods:
     aliases: [println]

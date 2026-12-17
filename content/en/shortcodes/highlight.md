@@ -2,7 +2,6 @@
 title: Highlight shortcode
 linkTitle: Highlight
 description: Insert syntax-highlighted code into your content using the highlight shortcode.
-keywords: []
 params:
   topics: [highlight]
 ---

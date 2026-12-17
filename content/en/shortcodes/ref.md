@@ -2,7 +2,6 @@
 title: Ref shortcode
 linkTitle: Ref
 description: Insert the absolute URL of the page with the given logical path using the ref shortcode.
-keywords: []
 ---
 
 ## Usage

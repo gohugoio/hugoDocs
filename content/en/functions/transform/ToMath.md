@@ -2,7 +2,6 @@
 title: transform.ToMath
 linkTitle: ToMath
 description: Returns the given mathematical markup, written in the LaTeX language, rendered to HTML.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

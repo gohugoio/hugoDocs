@@ -2,7 +2,6 @@
 title: safe.HTMLAttr
 linkTitle: HTMLAttr
 description: Returns the given key-value pair declared as a safe HTML attribute.
-keywords: []
 params:
   functions_and_methods:
     aliases: [safeHTMLAttr]

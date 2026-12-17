@@ -2,7 +2,6 @@
 title: Configure modules
 linkTitle: Modules
 description: Configure module imports, mounts, version requirements, and how Hugo downloads and vendors modules.
-keywords: []
 params:
   topics: [module,mount]
 ---

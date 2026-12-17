@@ -2,7 +2,6 @@
 title: collections.KeyVals
 linkTitle: KeyVals
 description: Returns a KeyValues object by pairing the given key and values.
-keywords: []
 params:
   functions_and_methods:
     aliases: [keyVals]

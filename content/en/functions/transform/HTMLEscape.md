@@ -2,7 +2,6 @@
 title: transform.HTMLEscape
 linkTitle: HTMLEscape
 description: Returns the given string, escaping special characters by replacing them with HTML entities.
-keywords: []
 params:
   functions_and_methods:
     aliases: [htmlEscape]

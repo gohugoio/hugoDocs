@@ -1,7 +1,6 @@
 ---
 title: RenderString
 description: Returns the given markup rendered to HTML.
-keywords: []
 params:
   functions_and_methods:
     returnType: template.HTML

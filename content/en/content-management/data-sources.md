@@ -1,7 +1,6 @@
 ---
 title: Data sources
 description: Use local and remote data sources to augment or create content.
-keywords: []
 ---
 
 Hugo can access and [unmarshal](g) local and remote data sources including CSV, JSON, TOML, YAML, and XML. Use this data to augment existing content or to create new content.

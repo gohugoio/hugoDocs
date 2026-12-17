@@ -2,7 +2,6 @@
 title: compare.Ne
 linkTitle: Ne
 description: Reports whether the first argument is not equal to any of the subsequent arguments.
-keywords: []
 params:
   functions_and_methods:
     aliases: [ne]

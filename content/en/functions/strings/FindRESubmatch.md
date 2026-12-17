@@ -2,7 +2,6 @@
 title: strings.FindRESubmatch
 linkTitle: FindRESubmatch
 description: Returns a slice of all successive matches of the regular expression and its subexpressions.
-keywords: []
 params:
   functions_and_methods:
     aliases: [findRESubmatch]

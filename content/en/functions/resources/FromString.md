@@ -2,7 +2,6 @@
 title: resources.FromString
 linkTitle: FromString
 description: Returns a resource created from a string.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

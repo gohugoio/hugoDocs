@@ -2,7 +2,6 @@
 title: strings.Truncate
 linkTitle: Truncate
 description: Returns the given string, truncating it to a maximum length at a word boundary without leaving unclosed HTML tags.
-keywords: []
 params:
   functions_and_methods:
     aliases: [truncate]

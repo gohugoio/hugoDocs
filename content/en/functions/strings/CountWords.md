@@ -2,7 +2,6 @@
 title: strings.CountWords
 linkTitle: CountWords
 description: Returns the number of words in the given string, excluding HTML tags.
-keywords: []
 params:
   functions_and_methods:
     aliases: [countwords]

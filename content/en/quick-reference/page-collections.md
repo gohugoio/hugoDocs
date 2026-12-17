@@ -1,7 +1,6 @@
 ---
 title: Page collections
 description: Look up the methods and functions that return, filter, sort, and group page collections.
-keywords: []
 ---
 
 {{% glossary-term "page collection" %}}

@@ -2,7 +2,6 @@
 title: math.Sin
 linkTitle: Sin
 description: Returns the sine of the given radian number.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

@@ -2,7 +2,6 @@
 title: Configure security
 linkTitle: Security
 description: Configure the security policy that restricts external executables, environment variables, remote resources, and Node tools.
-keywords: []
 ---
 
 ## Usage

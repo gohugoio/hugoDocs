@@ -1,7 +1,6 @@
 ---
 title: GroupByLastmod
 description: Returns the given page collection grouped by last modification date in descending order.
-keywords: []
 params:
   functions_and_methods:
     returnType: page.PagesGroup

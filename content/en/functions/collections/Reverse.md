@@ -2,7 +2,6 @@
 title: collections.Reverse
 linkTitle: Reverse
 description: Returns a slice by reversing the order of elements in the given slice.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

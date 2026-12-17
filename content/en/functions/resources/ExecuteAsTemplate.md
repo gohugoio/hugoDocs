@@ -2,7 +2,6 @@
 title: resources.ExecuteAsTemplate
 linkTitle: ExecuteAsTemplate
 description: Returns a resource created from a template, parsed and executed with the given context.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

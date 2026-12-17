@@ -1,7 +1,6 @@
 ---
 title: Deploy to GitHub Pages
 description: Deploy your project to GitHub Pages.
-keywords: []
 ---
 
 Use these instructions to enable continuous deployment from a GitHub repository to GitHub Pages.

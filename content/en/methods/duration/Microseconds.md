@@ -1,7 +1,6 @@
 ---
 title: Microseconds
 description: Returns the given time.Duration value as an integer number of microseconds.
-keywords: []
 params:
   functions_and_methods:
     returnType: int64

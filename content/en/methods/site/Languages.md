@@ -1,7 +1,6 @@
 ---
 title: Languages
 description: Returns a collection of language objects for all sites, ordered by language weight.
-keywords: []
 params:
   functions_and_methods:
     returnType: langs.Languages

@@ -2,7 +2,6 @@
 title: strings.Split
 linkTitle: Split
 description: Returns a slice of strings by splitting the given string by a delimiter.
-keywords: []
 params:
   functions_and_methods:
     aliases: [split]

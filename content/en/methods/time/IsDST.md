@@ -1,7 +1,6 @@
 ---
 title: IsDST
 description: Reports whether the given time.Time value is in daylight saving time.
-keywords: []
 params:
   functions_and_methods:
     returnType: bool

@@ -1,7 +1,6 @@
 ---
 title: RenderShortcodes
 description: Returns the content of the given page with all shortcodes rendered, preserving the surrounding markup.
-keywords: []
 params:
   functions_and_methods:
     returnType: template.HTML

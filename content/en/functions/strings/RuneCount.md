@@ -2,7 +2,6 @@
 title: strings.RuneCount
 linkTitle: RuneCount
 description: Returns the number of runes in the given string, including whitespace and HTML tags.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

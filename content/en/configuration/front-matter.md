@@ -2,7 +2,6 @@
 title: Configure front matter
 linkTitle: Front matter
 description: Configure how Hugo determines page dates from front matter fields, file names, and Git information.
-keywords: []
 ---
 
 ## Usage

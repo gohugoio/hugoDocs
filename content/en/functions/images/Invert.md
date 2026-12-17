@@ -2,7 +2,6 @@
 title: images.Invert
 linkTitle: Invert
 description: Returns an image filter that negates the colors of an image.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

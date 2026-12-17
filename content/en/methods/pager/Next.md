@@ -1,7 +1,6 @@
 ---
 title: Next
 description: Returns the next pager in the pager collection, relative to the given pager.
-keywords: []
 params:
   functions_and_methods:
     returnType: page.Pager

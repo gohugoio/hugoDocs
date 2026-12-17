@@ -1,7 +1,6 @@
 ---
 title: PageNumber
 description: Returns the given pager's number within the pager collection.
-keywords: []
 params:
   functions_and_methods:
     returnType: int

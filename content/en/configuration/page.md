@@ -2,7 +2,6 @@
 title: Configure page
 linkTitle: Page
 description: Configure the sort order that Hugo uses to determine the next and previous page.
-keywords: []
 ---
 
 ## Usage

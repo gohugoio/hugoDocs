@@ -1,7 +1,6 @@
 ---
 title: with
 description: Binds context (the dot) to the expression and executes the block if the expression is truthy.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

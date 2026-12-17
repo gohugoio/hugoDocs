@@ -1,7 +1,6 @@
 ---
 title: Emojis
 description: Look up the emoji shortcodes you can use in Markdown and templates.
-keywords: []
 ---
 
 An emoji shortcode is a name enclosed in colons, such as `:wave:`, that Hugo can replace with the corresponding emoji.

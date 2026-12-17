@@ -2,7 +2,6 @@
 title: urls.AbsLangURL
 linkTitle: AbsLangURL
 description: Returns an absolute URL with a language prefix, if any.
-keywords: []
 params:
   functions_and_methods:
     aliases: [absLangURL]

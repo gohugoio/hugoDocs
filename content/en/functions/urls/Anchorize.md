@@ -2,7 +2,6 @@
 title: urls.Anchorize
 linkTitle: Anchorize
 description: Returns the given string, sanitized for usage in an HTML id attribute.
-keywords: []
 params:
   functions_and_methods:
     aliases: [anchorize]

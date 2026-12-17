@@ -2,7 +2,6 @@
 title: strings.ReplacePairs
 linkTitle: ReplacePairs
 description: Returns the given string, with multiple replacements performed in a single pass using a slice of old and new string pairs.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

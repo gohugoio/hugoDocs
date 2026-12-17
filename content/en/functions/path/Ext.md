@@ -2,7 +2,6 @@
 title: path.Ext
 linkTitle: Ext
 description: Returns the file extension of the given path.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

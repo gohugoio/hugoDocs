@@ -2,7 +2,6 @@
 title: hugo.CommitHash
 linkTitle: CommitHash
 description: Returns the Git commit hash of the Hugo binary.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

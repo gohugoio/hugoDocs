@@ -2,7 +2,6 @@
 title: images.Text
 linkTitle: Text
 description: Returns an image filter that adds text to an image.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

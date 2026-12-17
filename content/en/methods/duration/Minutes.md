@@ -1,7 +1,6 @@
 ---
 title: Minutes
 description: Returns the given time.Duration value as a floating-point number of minutes.
-keywords: []
 params:
   functions_and_methods:
     returnType: float64

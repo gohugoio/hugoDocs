@@ -2,7 +2,6 @@
 title: Configure menus
 linkTitle: Menus
 description: Configure menu entries for one or more menus in your project configuration.
-keywords: []
 ---
 
 ## Usage

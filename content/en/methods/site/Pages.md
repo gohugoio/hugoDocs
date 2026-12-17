@@ -1,7 +1,6 @@
 ---
 title: Pages
 description: Returns a collection of all pages in the given site.
-keywords: []
 params:
   functions_and_methods:
     returnType: page.Pages

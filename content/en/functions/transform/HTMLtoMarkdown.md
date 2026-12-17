@@ -2,7 +2,6 @@
 title: transform.HTMLToMarkdown
 linkTitle: HTMLToMarkdown
 description: Returns the given HTML converted to Markdown.
-keywords: []
 params:
   functions_and_methods:
     returnType: string

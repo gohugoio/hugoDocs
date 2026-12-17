@@ -2,7 +2,6 @@
 title: Configure ugly URLs
 linkTitle: Ugly URLs
 description: Configure Hugo to generate ugly URLs for every page or for the pages in specific top-level sections.
-keywords: []
 ---
 
 ## Usage
