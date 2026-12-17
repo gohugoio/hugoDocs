@@ -1,6 +1,6 @@
 ---
 title: Menu entry methods
 linkTitle: Menu entry
-description: Use these methods in your menu templates.
+description: Use these methods with a MenuEntry object.
 keywords: []
 ---
