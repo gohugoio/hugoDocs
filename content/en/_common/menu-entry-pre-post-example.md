@@ -2,7 +2,7 @@
 _comment: Do not remove front matter.
 ---
 
-In this project configuration we enable rendering of [emoji shortcodes][], and add emoji shortcodes before (pre) and after (post) each menu entry:
+This example uses the following project configuration, which enables [emoji shortcodes][] and adds an emoji shortcode before and after each menu entry:
 
 {{< code-toggle file=hugo >}}
 enableEmoji = true
@@ -22,7 +22,7 @@ pre = ':arrow_right:'
 weight = 20
 {{< /code-toggle >}}
 
-To render the menu:
+This template renders each entry, passing the `pre` and `post` properties to the [`transform.Markdownify`][] function to render the emoji shortcodes:
 
 ```go-html-template
 <ul>
@@ -36,8 +36,22 @@ To render the menu:
 </ul>
 ```
 
-> [!NOTE]
-> The `pre` and `post` values of menu entries defined in front matter are HTML escaped unless `text/html` is allowed in the [`allowContent`][] security policy. Menu entries defined in your project configuration are not escaped.
+Hugo renders this to:
 
-[`allowContent`]: /configuration/security/
+```html
+<ul>
+  <li>
+    &#x1f449;
+    <a href="/about/">About</a>
+    &#x1f448;
+  </li>
+  <li>
+    &#x27a1;&#xfe0f;
+    <a href="/contact/">Contact</a>
+    &#x2b05;&#xfe0f;
+  </li>
+</ul>
+```
+
+[`transform.Markdownify`]: /functions/transform/markdownify/
 [emoji shortcodes]: /quick-reference/emojis/

@@ -8,4 +8,17 @@ params:
     signatures: [MENUENTRY.Pre]
 ---
 
+## Usage
+
+The `Pre` method on a `MenuEntry` object returns the `pre` property of the given menu entry, the HTML to prepend when rendering the entry. If the property is not defined, the method returns an empty string.
+
+The method returns a `template.HTML` value, so Hugo does not escape the value when you print it. To render Markdown, such as an emoji shortcode, pass the value to the [`transform.Markdownify`][] function.
+
+If you define the menu entry in front matter, Hugo escapes any HTML in the `pre` and `post` properties and logs a warning, unless the [`allowContent`][] security setting allows the `text/html` media type. Hugo does not escape the `pre` and `post` properties of a menu entry defined in your project configuration.
+
+## Examples
+
 {{% include "/_common/menu-entry-pre-post-example.md" %}}
+
+[`allowContent`]: /configuration/security/#allowcontent
+[`transform.Markdownify`]: /functions/transform/markdownify/
