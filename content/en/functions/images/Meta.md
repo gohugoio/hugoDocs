@@ -2,12 +2,13 @@
 title: images.Meta
 linkTitle: Meta
 description: Returns an image filter that writes the given metadata to an image.
-keywords: [metadata]
+keywords: []
 params:
   functions_and_methods:
     aliases: []
     returnType: images.filter
     signatures: [images.Meta OPTIONS]
+  topics: [metadata]
 ---
 
 {{< new-in 0.171.0 />}}

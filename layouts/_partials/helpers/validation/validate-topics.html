@@ -1,0 +1,30 @@
+{{/*
+We use the params.topics front matter field to determine related content. To
+ensure consistency, during site build we validate each topic against the
+entries in data/topics.yaml.
+
+As of March 5, 2025, this feature is experimental, pending usability
+assessment. We anticipate that the number of additions to data/topics.yaml
+will decrease over time, though the initial implementation will require some
+effort.
+
+The front matter keywords field is free-form. We use it for search terms, and
+do not validate it.
+*/}}
+
+{{- $t := debug.Timer "validateTopics" }}
+{{- $allowedTopics := collections.Apply hugo.Data.topics "strings.ToLower" "." }}
+{{- range $p := site.Pages }}
+	{{- with .Params.topics }}
+		{{- if reflect.IsSlice . }}
+			{{- range . }}
+				{{- if not (in $allowedTopics (lower .)) }}
+					{{- warnf "The word or phrase %q is not in the topics data file. See %s." . $p.Page.String }}
+				{{- end }}
+			{{- end }}
+		{{- else }}
+			{{- warnf "The topics field must be an array. See %s." $p.Page.String }}
+		{{- end }}
+	{{- end }}
+{{- end }}
+{{- $t.Stop }}

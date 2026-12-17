@@ -2,12 +2,13 @@
 title: collections.Shuffle
 linkTitle: Shuffle
 description: Returns a slice by randomizing the element order of the given slice.
-keywords: [random]
+keywords: []
 params:
   functions_and_methods:
     aliases: [shuffle]
     returnType: '[]any'
     signatures: [collections.Shuffle SLICE]
+  topics: [random]
 ---
 
 ## Usage

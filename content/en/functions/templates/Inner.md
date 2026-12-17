@@ -2,12 +2,13 @@
 title: templates.Inner
 linkTitle: Inner
 description: Returns the result of executing the template block enclosed by a partial decorator call, using the given context.
-keywords: [decorator]
+keywords: []
 params:
   functions_and_methods:
     aliases: [inner]
     returnType: any
     signatures: [templates.Inner CONTEXT]
+  topics: [decorator]
 ---
 
 {{< new-in 0.154.0 />}}

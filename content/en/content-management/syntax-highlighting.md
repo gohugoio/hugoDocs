@@ -1,7 +1,9 @@
 ---
 title: Syntax highlighting
 description: Add syntax highlighting to code examples.
-keywords: [highlight]
+keywords: []
+params:
+  topics: [highlight]
 ---
 
 Hugo provides several methods to add syntax highlighting to code examples:
