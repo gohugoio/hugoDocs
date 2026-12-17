@@ -1,6 +1,5 @@
 ---
 title: Frequently asked questions
-linkTitle: FAQs
 description: Find answers to the questions that new users ask most often.
 keywords: []
 ---
@@ -59,7 +58,7 @@ Can I use environment variables to control configuration?
 : Yes. You can set any configuration value with [environment variables][].
 
 Why am I seeing inconsistent output from one build to the next?
-: The most common causes are page collisions and the effects of concurrency. A page collision occurs when Hugo publishes two pages to the same path. Use the `--printPathWarnings` command-line flag to check for page collisions, and create a topic on the forum if you suspect concurrency problems.
+: The most common causes are page collisions and the effects of concurrency. A page collision occurs when Hugo publishes two or more files to the same path, such as two pages, or a page and an alias redirect. Use the `--printPathWarnings` command-line flag to check for page collisions, and create a topic on the forum if you suspect concurrency problems.
 
 Why isn't Hugo's development server detecting file changes?
 : In its default configuration, Hugo's file watcher may not detect file changes in these cases:
