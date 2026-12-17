@@ -1,16 +1,25 @@
 ---
 title: Limit
-description: Returns the given menu, limited to the first N entries.
+description: Returns the given menu, limited to the specified number of entries.
 keywords: []
 params:
   functions_and_methods:
     returnType: navigation.Menu
-    signatures: [MENU.Limit N]
+    signatures: [MENU.Limit LIMIT]
 ---
 
-The `Limit` method returns the given menu, limited to the first N entries.
+## Usage
 
-Consider this menu definition:
+The `Limit` method on a `Menu` object returns the given menu, limited to the specified number of entries. It limits the entries at the top level of the menu, and each entry keeps its children.
+
+## Arguments
+
+`LIMIT`
+: (`int`) The number of entries to return. If the value is `0`, the method returns an empty menu. If the value is greater than or equal to the number of entries, the method returns all of the entries. A negative value causes the build to fail. You can also pass a floating-point number without a fractional part, such as `2.0`. A floating-point number with a fractional part, a string, a boolean, or `nil` causes the build to fail.
+
+## Examples
+
+These examples use this menu definition:
 
 {{< code-toggle file=hugo >}}
 [[menus.main]]
@@ -29,7 +38,26 @@ pageRef = '/contact'
 weight = 30
 {{< /code-toggle >}}
 
-To sort the entries by name, and limit to the first 2 entries:
+Limiting the entries in the default sort order:
+
+```go-html-template
+<ul>
+  {{ range site.Menus.main.Limit 2 }}
+    <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+  {{ end }}
+</ul>
+```
+
+Hugo renders this to:
+
+```html
+<ul>
+  <li><a href="/services/">Services</a></li>
+  <li><a href="/about/">About</a></li>
+</ul>
+```
+
+Limiting the entries after sorting by name:
 
 ```go-html-template
 <ul>
@@ -44,6 +72,6 @@ Hugo renders this to:
 ```html
 <ul>
   <li><a href="/about/">About</a></li>
-  <li><a href="/contact">Contact</a></li>
+  <li><a href="/contact/">Contact</a></li>
 </ul>
 ```
