@@ -342,7 +342,7 @@ Field|Description|Required
 `title`|The page title|:heavy_check_mark:
 `linkTitle`|A short version of the page title|&nbsp;
 `description`|A complete sentence describing the page|:heavy_check_mark:
-`keywords`|An array of keywords used to identify related content|:heavy_check_mark:
+`keywords`|An array of search terms|:heavy_check_mark:
 `publishDate`|Applicable to news items: the publication date|&nbsp;
 `params.alt_title`|An alternate title: used in the "See also" sidebar if provided|&nbsp;
 `params.functions_and_methods.aliases`|Applicable to function and method pages: an array of alias names|&nbsp;
@@ -354,6 +354,7 @@ Field|Description|Required
 `params.minversion`|Applicable to the quick start page: the minimum Hugo version required|&nbsp;
 `params.permalink`|Reserved for use by the news content adapter|&nbsp;
 `params.reference`|Applicable to glossary entries: the URL of a page with additional information, either the logical path of a page on this site, optionally followed by a fragment, or an absolute URL|&nbsp;
+`params.topics`|An array of topics used to identify related content. See [related content](#related-content).|&nbsp;
 `params.show_publish_date`|Whether to show the `publishDate` when rendering the page|&nbsp;
 `params.variants`|Applicable to glossary entries: an array of other forms of the term, in lowercase, that link to the entry, such as `chaining` for `chain`. Do not include singular and plural forms, which link to the entry automatically.|&nbsp;
 `weight`|The page weight|&nbsp;
@@ -392,7 +393,15 @@ description: Use these functions to cast a value from one data type to another.
 
 ### Related content
 
-When available, the "See also" sidebar displays related pages using Hugo's [related content][] feature, based on front matter keywords. To keep keyword usage consistent, the build validates each keyword against `data/keywords.yaml`. If a keyword is not found, the build alerts you, and you must either change the keyword or update the data file. This validation improves the quality of related content.
+When available, the "See also" sidebar displays related pages using Hugo's [related content][] feature, based on the `params.topics` field in front matter. To keep the topics consistent, the build validates each topic against `data/topics.yaml`. If a topic is not found, the build alerts you, and you must either change the topic or update the data file. This validation improves the quality of related content.
+
+{{< code-toggle file=content/example.md fm=true >}}
+title: Use modules
+description: Use modules to manage the content, layout, presentation, and behavior of your site.
+keywords: []
+params:
+  topics: [module,mount]
+{{< /code-toggle >}}
 
 If the title in the "See also" sidebar is ambiguous or the same as another page, you can define an alternate title in the front matter:
 

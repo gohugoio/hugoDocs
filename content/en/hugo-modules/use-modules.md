@@ -2,6 +2,8 @@
 title: Use modules
 description: Use modules to manage the content, layout, presentation, and behavior of your site.
 keywords: []
+params:
+  topics: [module,mount]
 weight: 20
 ---
 

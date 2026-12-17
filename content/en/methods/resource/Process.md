@@ -1,12 +1,13 @@
 ---
 title: Process
 description: Returns a new image resource processed according to the given processing specification.
-keywords: [process]
+keywords: []
 params:
   alt_title: RESOURCE.Process
   functions_and_methods:
     returnType: images.ImageResource
     signatures: [RESOURCE.Process SPECIFICATION]
+  topics: [process]
 ---
 
 {{% include "/_common/resource-types-note.md" %}}

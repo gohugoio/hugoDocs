@@ -2,5 +2,7 @@
 title: Shortcodes
 description: Insert elements such as videos, images, and social media embeds into your content using Hugo's embedded shortcodes.
 keywords: []
+params:
+  topics: [shortcode]
 weight: 10
 ---

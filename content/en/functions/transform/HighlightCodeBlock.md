@@ -2,12 +2,13 @@
 title: transform.HighlightCodeBlock
 linkTitle: HighlightCodeBlock
 description: Returns highlighted code received in context within a code block render hook.
-keywords: [highlight]
+keywords: []
 params:
   functions_and_methods:
     aliases: []
     returnType: highlight.HighlightResult
     signatures: ['transform.HighlightCodeBlock CONTEXT [OPTIONS]']
+  topics: [highlight]
 ---
 
 ## Usage

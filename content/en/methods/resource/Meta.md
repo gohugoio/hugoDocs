@@ -1,11 +1,12 @@
 ---
 title: Meta
 description: Returns an image's Exif, IPTC, and XMP metadata, if the format supports it.
-keywords: [metadata]
+keywords: []
 params:
   functions_and_methods:
     returnType: meta.MetaInfo
     signatures: [RESOURCE.Meta]
+  topics: [metadata]
 ---
 
 {{< new-in 0.155.3 />}}

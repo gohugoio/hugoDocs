@@ -2,6 +2,8 @@
 title: Shortcodes
 description: Use embedded, custom, or inline shortcodes to insert elements such as videos, images, and social media embeds into your content.
 keywords: []
+params:
+  topics: [shortcode]
 ---
 
 ## Introduction

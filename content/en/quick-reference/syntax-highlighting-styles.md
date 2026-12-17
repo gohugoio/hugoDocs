@@ -1,7 +1,9 @@
 ---
 title: Syntax highlighting styles
 description: Look up the syntax highlighting styles you can apply to code examples.
-keywords: [highlight]
+keywords: []
+params:
+  topics: [highlight]
 ---
 
 A syntax highlighting style defines the colors and font styles of each element in a code example, such as keywords, strings, and comments.

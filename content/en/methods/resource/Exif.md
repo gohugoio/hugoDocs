@@ -1,11 +1,12 @@
 ---
 title: Exif
 description: Returns an object containing Exif metadata for supported image formats.
-keywords: [metadata]
+keywords: []
 params:
   functions_and_methods:
     returnType: meta.ExifInfo
     signatures: [RESOURCE.Exif]
+  topics: [metadata]
 expiryDate: 2028-01-28 # deprecated 2026-01-28 in v0.155.0
 ---
 

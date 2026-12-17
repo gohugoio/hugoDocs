@@ -2,12 +2,13 @@
 title: css.ChromaStyles
 linkTitle: ChromaStyles
 description: Returns a CSS stylesheet for the syntax highlighter.
-keywords: [highlight]
+keywords: []
 params:
   functions_and_methods:
     aliases: []
     returnType: resource.Resource
     signatures: ['css.ChromaStyles OPTIONS']
+  topics: [highlight]
 ---
 
 {{< new-in 0.165.0 />}}

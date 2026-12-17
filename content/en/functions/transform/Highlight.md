@@ -2,12 +2,13 @@
 title: transform.Highlight
 linkTitle: Highlight
 description: Returns the given code rendered with a syntax highlighter.
-keywords: [highlight]
+keywords: []
 params:
   functions_and_methods:
     aliases: [highlight]
     returnType: template.HTML
     signatures: ['transform.Highlight CODE [LANG] [OPTIONS]']
+  topics: [highlight]
 ---
 
 ## Usage

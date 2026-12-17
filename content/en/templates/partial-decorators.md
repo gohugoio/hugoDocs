@@ -1,7 +1,9 @@
 ---
 title: Partial decorators
 description: Use partial decorators to create reusable wrapper components that enclose and compose template content.
-keywords: [decorator]
+keywords: []
+params:
+  topics: [decorator]
 weight: 170
 ---
 

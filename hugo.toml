@@ -122,7 +122,7 @@ disableAliases = true
   threshold    = 80
   toLower      = true
   [[related.indices]]
-    name   = 'keywords'
+    name   = 'topics'
     weight = 1
 
 [search]

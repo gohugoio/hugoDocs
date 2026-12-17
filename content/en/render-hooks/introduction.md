@@ -2,6 +2,8 @@
 title: Introduction
 description: An introduction to Hugo's render hooks.
 keywords: []
+params:
+  topics: [render hook]
 weight: 10
 ---
 

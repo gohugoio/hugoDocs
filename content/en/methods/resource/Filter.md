@@ -1,12 +1,13 @@
 ---
 title: Filter
 description: Returns a new image resource with one or more image filters applied.
-keywords: [filter]
+keywords: []
 params:
   alt_title: RESOURCE.Filter
   functions_and_methods:
     returnType: images.ImageResource
     signatures: [RESOURCE.Filter FILTER...]
+  topics: [filter]
 ---
 
 {{% include "/_common/resource-types-note.md" %}}
