@@ -587,6 +587,12 @@ Open the `## Usage` section with a complete sentence that names the function or 
 No → The `eq` function reports whether the first argument is equal to any of the subsequent arguments.\
 Yes → The `compare.Eq` function reports whether the first argument is equal to any of the subsequent arguments.
 
+When naming a method, also name the type of the object on which it is called, wrapped in backticks. Write "object" after a Hugo type, such as `Page` or `Menu`, and "value" after a Go type, such as `time.Time` or `time.Duration`.
+
+No → The `Limit` method returns the given menu, limited to the first `N` entries.\
+Yes → The `Limit` method on a `Menu` object returns the given menu, limited to the first `N` entries.\
+Yes → The `Hours` method on a `time.Duration` value returns the given duration as a floating-point number of hours.
+
 This opening sentence typically overlaps with the front matter `description`. This is expected and intentional. Do not avoid or rephrase this overlap.
 
 When prose names an argument placeholder taken verbatim from the function's signature, wrap it in backticks. This does not apply when the argument is described in plain English instead of by its placeholder name.
