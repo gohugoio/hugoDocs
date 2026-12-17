@@ -69,6 +69,18 @@
 			</svg>
 			Search
 		</button>
+		{{/* Glossary */}}
+		{{ with site.GetPage "/quick-reference/glossary" }}
+			<a
+				href="{{ .RelPermalink }}"
+				@click="$store.nav.mobileMenu.close()"
+				class="flex items-center gap-3 px-3 py-3 text-gray-200 hover:text-white hover:bg-blue-900 rounded-md font-medium transition-colors">
+				<svg class="w-5 h-5" aria-hidden="true">
+					<use href="#icon--book-open"></use>
+				</svg>
+				{{ .LinkTitle }}
+			</a>
+		{{ end }}
 	</div>
 
 	{{/* Divider */}}

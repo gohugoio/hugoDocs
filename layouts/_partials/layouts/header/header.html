@@ -44,6 +44,19 @@
 	<div class="-my-5 pl-0 sm:pl-2 grow-0 flex items-center gap-0">
 		{{/* Search. */}}
 		{{ partialCached "layouts/search/input.html" . }}
+		{{/* Glossary - hidden on mobile (shown in mobile menu) */}}
+		{{ with site.GetPage "/quick-reference/glossary" }}
+			<a
+				href="{{ .RelPermalink }}"
+				aria-label="{{ .LinkTitle }}"
+				title="{{ .LinkTitle }}"
+				class="hidden sm:flex items-center gap-2 ml-2 rounded-md px-2 py-2 font-semibold text-gray-300 hover:text-gray-400">
+				<svg class="size-5 shrink-0" aria-hidden="true">
+					<use href="#icon--book-open"></use>
+				</svg>
+				<span class="hidden lg:inline">{{ .LinkTitle }}</span>
+			</a>
+		{{ end }}
 		{{/* Theme selector - shown inline on mobile */}}
 		<div class="sm:hidden">
 			{{ partialCached "./theme.html" . }}
