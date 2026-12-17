@@ -116,6 +116,8 @@ disableAliases = true
     errorLevel = 'warning' # ignore (default), warning, or error (fails the build)
   [params.social.mastodon]
     url = "https://fosstodon.org/@gohugoio"
+  [params.validation.front_matter]
+    errorLevel = 'warning' # ignore (default), warning, or error (fails the build)
 
 [related]
   includeNewer = true
