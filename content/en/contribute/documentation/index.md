@@ -342,7 +342,7 @@ Field|Description|Required
 `title`|The page title|:heavy_check_mark:
 `linkTitle`|A short version of the page title|&nbsp;
 `description`|A complete sentence describing the page|:heavy_check_mark:
-`keywords`|An array of search terms|:heavy_check_mark:
+`keywords`|An array of search terms. See [search terms](#search-terms).|:heavy_check_mark:
 `publishDate`|Applicable to news items: the publication date|&nbsp;
 `params.alt_title`|An alternate title: used in the "See also" sidebar if provided|&nbsp;
 `params.functions_and_methods.aliases`|Applicable to function and method pages: an array of alias names|&nbsp;
@@ -416,6 +416,18 @@ Use of the alternate title is limited to the "See also" sidebar.
 
 > [!NOTE]
 > Think carefully before setting the `alt_title`. Use it only when necessary.
+
+### Search terms
+
+The search index includes the `keywords` field in front matter, and gives a match in this field more weight than a match in the description or content. Use the `keywords` field to add terms that readers might search for, but that do not appear in the title, such as abbreviations or other names for the subject of the page. Enter each term in lowercase. For example:
+
+{{< code-toggle file=content/en/troubleshooting/faq.md fm=true >}}
+title: Frequently asked questions
+description: Find answers to the questions that new users ask most often.
+keywords: [faq]
+{{< /code-toggle >}}
+
+The build does not validate these terms, and the "See also" sidebar does not use them. Do not repeat words from the title, because a match in the title already ranks the page higher.
 
 ## Redirects
 
