@@ -2,7 +2,6 @@
 title: collections.Union
 linkTitle: Union
 description: Returns a slice containing the unique elements from two given slices.
-keywords: []
 params:
   functions_and_methods:
     aliases: [union]

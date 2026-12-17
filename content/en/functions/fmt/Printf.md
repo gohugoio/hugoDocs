@@ -2,7 +2,6 @@
 title: fmt.Printf
 linkTitle: Printf
 description: Returns a string formatted according to the given format string.
-keywords: []
 params:
   functions_and_methods:
     aliases: [printf]

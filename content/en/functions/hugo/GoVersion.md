@@ -2,7 +2,6 @@
 title: hugo.GoVersion
 linkTitle: GoVersion
 description: Returns the Go version used to compile the Hugo binary.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

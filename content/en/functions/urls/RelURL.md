@@ -2,7 +2,6 @@
 title: urls.RelURL
 linkTitle: RelURL
 description: Returns a relative URL.
-keywords: []
 params:
   functions_and_methods:
     aliases: [relURL]

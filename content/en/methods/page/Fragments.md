@@ -1,7 +1,6 @@
 ---
 title: Fragments
 description: Returns a data structure of the fragments in the given page.
-keywords: []
 params:
   functions_and_methods:
     returnType: tableofcontents.Fragments

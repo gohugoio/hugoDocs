@@ -2,7 +2,6 @@
 title: reflect.IsImageResource
 linkTitle: IsImageResource
 description: Reports whether the given value is a Resource object representing an image as defined by its media type.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

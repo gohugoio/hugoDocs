@@ -2,7 +2,6 @@
 title: os.FileExists
 linkTitle: FileExists
 description: Reports whether the file or directory exists.
-keywords: []
 params:
   functions_and_methods:
     aliases: [fileExists]

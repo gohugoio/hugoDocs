@@ -2,7 +2,6 @@
 title: hugo.IsDevelopment
 linkTitle: IsDevelopment
 description: Reports whether the current running environment is "development".
-keywords: []
 params:
   functions_and_methods:
     aliases: []

@@ -2,7 +2,6 @@
 title: collections.Append
 linkTitle: Append
 description: Returns a slice by adding one or more elements, or the elements of another slice, to the end of the given slice.
-keywords: []
 params:
   functions_and_methods:
     aliases: [append]

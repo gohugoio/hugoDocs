@@ -2,7 +2,6 @@
 title: strings.Trim
 linkTitle: Trim
 description: Returns the given string, removing leading and trailing characters specified in the cutset.
-keywords: []
 params:
   functions_and_methods:
     aliases: [trim]

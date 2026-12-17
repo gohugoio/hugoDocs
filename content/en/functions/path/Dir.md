@@ -2,7 +2,6 @@
 title: path.Dir
 linkTitle: Dir
 description: Returns all but the last element of the given path.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

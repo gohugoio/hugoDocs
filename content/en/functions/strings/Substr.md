@@ -2,7 +2,6 @@
 title: strings.Substr
 linkTitle: Substr
 description: Returns a substring of the given string, beginning with the start position and ending after the given length.
-keywords: []
 params:
   functions_and_methods:
     aliases: [substr]

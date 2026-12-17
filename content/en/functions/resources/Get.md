@@ -2,7 +2,6 @@
 title: resources.Get
 linkTitle: Get
 description: Returns a global resource from the given path, or nil if none found.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

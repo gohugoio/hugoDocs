@@ -2,7 +2,6 @@
 title: math.Tan
 linkTitle: Tan
 description: Returns the tangent of the given radian number.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

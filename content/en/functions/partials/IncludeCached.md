@@ -2,7 +2,6 @@
 title: partials.IncludeCached
 linkTitle: IncludeCached
 description: Returns the cached result of executing the given partial template, optionally passing one or more variant keys.
-keywords: []
 params:
   functions_and_methods:
     aliases: [partialCached]

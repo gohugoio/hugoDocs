@@ -2,7 +2,6 @@
 title: hash.XxHash
 linkTitle: XxHash
 description: Returns the 64-bit xxHash non-cryptographic hash of the given string.
-keywords: []
 params:
   functions_and_methods:
     aliases: [xxhash]

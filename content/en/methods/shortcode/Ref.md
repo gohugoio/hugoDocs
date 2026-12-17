@@ -1,7 +1,6 @@
 ---
 title: Ref
 description: Returns the absolute URL of the page with the given logical path.
-keywords: []
 params:
   functions_and_methods:
     returnType: string

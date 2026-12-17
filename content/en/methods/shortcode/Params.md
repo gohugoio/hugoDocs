@@ -1,7 +1,6 @@
 ---
 title: Params
 description: Returns a collection of the shortcode arguments.
-keywords: []
 params:
   functions_and_methods:
     returnType: any

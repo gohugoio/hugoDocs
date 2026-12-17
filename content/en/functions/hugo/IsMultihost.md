@@ -2,7 +2,6 @@
 title: hugo.IsMultihost
 linkTitle: IsMultihost
 description: Reports whether the project is multihost.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

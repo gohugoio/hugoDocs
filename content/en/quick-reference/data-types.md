@@ -1,7 +1,6 @@
 ---
 title: Data types
 description: Look up the data types you encounter in Hugo templates, including scalars, collections, safe types, and Hugo objects.
-keywords: []
 ---
 
 Every value in a template has a data type. The data type determines which functions and methods you can use with the value, and how Hugo prints it. Most function and method pages show the data type of the returned value.

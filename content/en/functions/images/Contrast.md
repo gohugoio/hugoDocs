@@ -2,7 +2,6 @@
 title: images.Contrast
 linkTitle: Contrast
 description: Returns an image filter that changes the contrast of an image.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

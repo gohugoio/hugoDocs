@@ -1,7 +1,6 @@
 ---
 title: Hours
 description: Returns the given time.Duration value as a floating-point number of hours.
-keywords: []
 params:
   functions_and_methods:
     returnType: float64

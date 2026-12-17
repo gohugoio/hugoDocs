@@ -1,7 +1,6 @@
 ---
 title: Content dimensions
 description: Publish content to many sites from a single project, where each site is a unique combination of language, version, and role.
-keywords: []
 ---
 
 {{< new-in 0.153.0 />}}

@@ -2,7 +2,6 @@
 title: math.Max
 linkTitle: Max
 description: Returns the greatest of all numbers. Accepts scalars, slices, or both.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

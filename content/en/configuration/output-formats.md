@@ -2,7 +2,6 @@
 title: Configure output formats
 linkTitle: Output formats
 description: Configure the output formats that Hugo can render for each page.
-keywords: []
 ---
 
 ## Usage

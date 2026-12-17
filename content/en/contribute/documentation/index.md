@@ -1,7 +1,6 @@
 ---
 title: Documentation
 description: Help us to improve the documentation by identifying issues and suggesting changes.
-keywords: []
 ---
 
 ## Introduction
@@ -327,12 +326,11 @@ Do not italicize the template type in a title, heading, or front matter descript
 
 This site uses the front matter fields listed in the table below.
 
-Of the three required fields, only `title` and `description` require data.
+The `title` and `description` fields are required.
 
 {{< code-toggle file=content/example.md fm=true >}}
 title: The title
 description: The description
-keywords: []
 {{< /code-toggle >}}
 
 If quotation marks are required, prefer single quotes to double quotes when possible.
@@ -342,7 +340,7 @@ Field|Description|Required
 `title`|The page title|:heavy_check_mark:
 `linkTitle`|A short version of the page title|&nbsp;
 `description`|A complete sentence describing the page|:heavy_check_mark:
-`keywords`|An array of search terms. See [search terms](#search-terms).|:heavy_check_mark:
+`keywords`|An array of search terms. See [search terms](#search-terms).|&nbsp;
 `publishDate`|Applicable to news items: the publication date|&nbsp;
 `params.alt_title`|An alternate title: used in the "See also" sidebar if provided|&nbsp;
 `params.functions_and_methods.aliases`|Applicable to function and method pages: an array of alias names|&nbsp;
@@ -398,7 +396,6 @@ When available, the "See also" sidebar displays related pages using Hugo's [rela
 {{< code-toggle file=content/example.md fm=true >}}
 title: Use modules
 description: Use modules to manage the content, layout, presentation, and behavior of your site.
-keywords: []
 params:
   topics: [module,mount]
 {{< /code-toggle >}}

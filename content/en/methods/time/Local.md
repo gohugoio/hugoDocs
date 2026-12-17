@@ -1,7 +1,6 @@
 ---
 title: Local
 description: Returns the given time.Time value converted to the time zone of the system running Hugo.
-keywords: []
 params:
   functions_and_methods:
     returnType: time.Time

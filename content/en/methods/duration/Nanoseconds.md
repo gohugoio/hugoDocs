@@ -1,7 +1,6 @@
 ---
 title: Nanoseconds
 description: Returns the given time.Duration value as an integer number of nanoseconds.
-keywords: []
 params:
   functions_and_methods:
     returnType: int64

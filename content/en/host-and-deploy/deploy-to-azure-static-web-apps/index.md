@@ -1,7 +1,6 @@
 ---
 title: Deploy to Azure Static Web Apps
 description: Deploy your project to Azure Static Web Apps.
-keywords: []
 ---
 
 Use these instructions to enable continuous deployment from a GitHub repository. The same general steps apply for other Git providers such as GitLab or Bitbucket.

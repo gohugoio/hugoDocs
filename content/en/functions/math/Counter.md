@@ -2,7 +2,6 @@
 title: math.Counter
 linkTitle: Counter
 description: Returns a global counter value, incrementing it each time the function is called.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

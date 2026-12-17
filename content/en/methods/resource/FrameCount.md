@@ -1,7 +1,6 @@
 ---
 title: FrameCount
 description: Returns the number of frames in the given image resource.
-keywords: []
 params:
   functions_and_methods:
     returnType: 'int'

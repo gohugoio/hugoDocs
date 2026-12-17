@@ -2,7 +2,6 @@
 title: partials.Include
 linkTitle: Include
 description: Returns the result of executing the given partial template, optionally passing context.
-keywords: []
 params:
   functions_and_methods:
     aliases: [partial]

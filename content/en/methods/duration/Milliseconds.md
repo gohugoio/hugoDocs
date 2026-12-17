@@ -1,7 +1,6 @@
 ---
 title: Milliseconds
 description: Returns the given time.Duration value as an integer number of milliseconds.
-keywords: []
 params:
   functions_and_methods:
     returnType: int64

@@ -1,7 +1,6 @@
 ---
 title: Pagination
 description: Split a list page into two or more subsets.
-keywords: []
 weight: 160
 ---
 

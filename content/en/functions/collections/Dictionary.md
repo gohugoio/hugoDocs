@@ -2,7 +2,6 @@
 title: collections.Dictionary
 linkTitle: Dictionary
 description: Returns a map created from the given key-value pairs.
-keywords: []
 params:
   functions_and_methods:
     aliases: [dict]

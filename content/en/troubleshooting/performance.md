@@ -1,7 +1,6 @@
 ---
 title: Performance
 description: Evaluate and improve the performance of your project builds.
-keywords: []
 ---
 
 ## Virus scanning

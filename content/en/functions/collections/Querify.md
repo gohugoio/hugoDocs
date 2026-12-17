@@ -2,7 +2,6 @@
 title: collections.Querify
 linkTitle: Querify
 description: Returns a URL query string from the given map, slice, or sequence of key-value pairs.
-keywords: []
 params:
   functions_and_methods:
     aliases: [querify]

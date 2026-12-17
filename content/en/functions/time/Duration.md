@@ -2,7 +2,6 @@
 title: time.Duration
 linkTitle: Duration
 description: Returns a time.Duration value using the given time unit and number.
-keywords: []
 params:
   functions_and_methods:
     aliases: [duration]

@@ -2,7 +2,6 @@
 title: strings.Replace
 linkTitle: Replace
 description: Returns the given string, replacing all occurrences of OLD with NEW.
-keywords: []
 params:
   functions_and_methods:
     aliases: [replace]

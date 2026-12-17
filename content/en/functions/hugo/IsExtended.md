@@ -2,7 +2,6 @@
 title: hugo.IsExtended
 linkTitle: IsExtended
 description: Reports whether the Hugo binary is the extended edition. Always returns true.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

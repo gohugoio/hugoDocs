@@ -2,7 +2,6 @@
 title: Configure cascade
 linkTitle: Cascade
 description: Configure the values that Hugo passes down to pages.
-keywords: []
 ---
 
 ## Usage

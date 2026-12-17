@@ -1,7 +1,6 @@
 ---
 title: UTC
 description: Returns the given time.Time value converted to UTC.
-keywords: []
 params:
   functions_and_methods:
     returnType: time.Time

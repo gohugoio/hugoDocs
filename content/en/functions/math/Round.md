@@ -2,7 +2,6 @@
 title: math.Round
 linkTitle: Round
 description: Returns the nearest integer, rounding half away from zero.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

@@ -2,7 +2,6 @@
 title: strings.ContainsAny
 linkTitle: ContainsAny
 description: Reports whether the given string contains any character within the given set.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

@@ -2,7 +2,6 @@
 title: strings.Repeat
 linkTitle: Repeat
 description: Returns the given string repeated the given number of times.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

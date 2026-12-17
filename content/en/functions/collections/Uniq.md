@@ -2,7 +2,6 @@
 title: collections.Uniq
 linkTitle: Uniq
 description: Returns a slice by removing duplicate elements from the given slice.
-keywords: []
 params:
   functions_and_methods:
     aliases: [uniq]

@@ -2,7 +2,6 @@
 title: resources.Concat
 linkTitle: Concat
 description: Returns a resource created by concatenating the given slice of resources.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

@@ -2,7 +2,6 @@
 title: Configure minify
 linkTitle: Minify
 description: Configure how Hugo minifies CSS, HTML, JavaScript, JSON, SVG, and XML.
-keywords: []
 ---
 
 ## Usage

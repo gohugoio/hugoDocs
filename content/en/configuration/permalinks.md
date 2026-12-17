@@ -2,7 +2,6 @@
 title: Configure permalinks
 linkTitle: Permalinks
 description: Configure the URL patterns that Hugo uses to publish pages.
-keywords: []
 ---
 
 ## Usage

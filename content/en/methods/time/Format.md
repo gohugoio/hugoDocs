@@ -1,7 +1,6 @@
 ---
 title: Format
 description: Returns a textual representation of the given time.Time value, formatted according to the given layout string.
-keywords: []
 params:
   functions_and_methods:
     returnType: string

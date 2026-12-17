@@ -2,7 +2,6 @@
 title: encoding.Base64Encode
 linkTitle: Base64Encode
 description: Returns the base64 encoding of the given content.
-keywords: []
 params:
   functions_and_methods:
     aliases: [base64Encode]

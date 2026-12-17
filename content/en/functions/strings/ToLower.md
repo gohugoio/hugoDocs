@@ -2,7 +2,6 @@
 title: strings.ToLower
 linkTitle: ToLower
 description: Returns the given string, converting all characters to lowercase.
-keywords: []
 params:
   functions_and_methods:
     aliases: [lower]

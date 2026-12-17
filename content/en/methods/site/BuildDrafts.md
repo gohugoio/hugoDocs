@@ -1,7 +1,6 @@
 ---
 title: BuildDrafts
 description: Reports whether draft publishing is enabled for the current build.
-keywords: []
 params:
   functions_and_methods:
     returnType: bool

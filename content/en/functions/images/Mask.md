@@ -2,7 +2,6 @@
 title: images.Mask
 linkTitle: Mask
 description: Returns an image filter that applies a mask to an image.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

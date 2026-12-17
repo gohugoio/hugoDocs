@@ -2,7 +2,6 @@
 title: strings.Title
 linkTitle: Title
 description: Returns the given string, converting it to title case.
-keywords: []
 params:
   functions_and_methods:
     aliases: [title]

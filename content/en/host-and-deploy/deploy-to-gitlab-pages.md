@@ -1,7 +1,6 @@
 ---
 title: Deploy to GitLab Pages
 description: Deploy your project to GitLab Pages.
-keywords: []
 ---
 
 Use these instructions to enable continuous deployment from a GitLab repository to GitLab Pages.

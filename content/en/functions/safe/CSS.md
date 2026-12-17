@@ -2,7 +2,6 @@
 title: safe.CSS
 linkTitle: CSS
 description: Returns the given string declared as safe CSS.
-keywords: []
 params:
   functions_and_methods:
     aliases: [safeCSS]

@@ -2,7 +2,6 @@
 title: Install Hugo on BSD
 linkTitle: BSD
 description: Install Hugo on BSD derivatives.
-keywords: []
 weight: 40
 ---
 

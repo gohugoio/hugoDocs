@@ -1,7 +1,6 @@
 ---
 title: ByLanguage
 description: Returns the given page collection sorted by language.
-keywords: []
 params:
   functions_and_methods:
     returnType: page.Pages

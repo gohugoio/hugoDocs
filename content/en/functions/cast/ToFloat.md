@@ -2,7 +2,6 @@
 title: cast.ToFloat
 linkTitle: ToFloat
 description: Returns the given value converted to a decimal floating-point number (base 10).
-keywords: []
 params:
   functions_and_methods:
     aliases: [float]

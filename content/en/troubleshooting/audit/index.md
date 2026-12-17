@@ -2,7 +2,6 @@
 title: Site audit
 linkTitle: Audit
 description: Run this audit before deploying your production site.
-keywords: []
 ---
 
 Some conditions produce errors in your published site that Hugo does not detect during the build. Run this command before your final build to find them.

@@ -2,7 +2,6 @@
 title: Install Hugo on macOS
 linkTitle: macOS
 description: Install Hugo on macOS.
-keywords: []
 weight: 10
 ---
 

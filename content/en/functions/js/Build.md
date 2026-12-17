@@ -2,7 +2,6 @@
 title: js.Build
 linkTitle: Build
 description: Returns a resource created by bundling, transpiling, tree shaking, and minifying the given JavaScript resource.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

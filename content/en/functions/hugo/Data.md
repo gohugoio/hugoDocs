@@ -2,7 +2,6 @@
 title: hugo.Data
 linkTitle: Data
 description: Returns a data structure composed from the files in the data directory.
-keywords: []
 params:
   functions_and_methods:
     returnType: map

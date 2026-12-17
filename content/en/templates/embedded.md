@@ -1,7 +1,6 @@
 ---
 title: Embedded partial templates
 description: Hugo provides embedded partial templates for common use cases.
-keywords: []
 weight: 180
 ---
 

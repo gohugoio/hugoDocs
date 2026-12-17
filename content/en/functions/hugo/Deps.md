@@ -2,7 +2,6 @@
 title: hugo.Deps
 linkTitle: Deps
 description: Returns a slice of the modules that the project depends on.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

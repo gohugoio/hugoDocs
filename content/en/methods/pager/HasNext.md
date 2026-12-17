@@ -1,7 +1,6 @@
 ---
 title: HasNext
 description: Reports whether there is a pager after the given pager.
-keywords: []
 params:
   functions_and_methods:
     returnType: bool

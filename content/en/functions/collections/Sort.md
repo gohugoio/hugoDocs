@@ -2,7 +2,6 @@
 title: collections.Sort
 linkTitle: Sort
 description: Returns a sorted map or slice by reordering the given collection by a key and order.
-keywords: []
 params:
   functions_and_methods:
     aliases: [sort]

@@ -1,7 +1,6 @@
 ---
 title: Glossary
 description: Look up terms used throughout the documentation.
-keywords: []
 build:
   render: always
   list: always

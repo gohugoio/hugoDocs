@@ -1,7 +1,6 @@
 ---
 title: Last
 description: Returns the last pager in the pager collection.
-keywords: []
 params:
   functions_and_methods:
     returnType: page.Pager

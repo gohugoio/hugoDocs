@@ -2,7 +2,6 @@
 title: inflect.Pluralize
 linkTitle: Pluralize
 description: Returns the plural form of the given word according to a set of common English pluralization rules.
-keywords: []
 params:
   functions_and_methods:
     aliases: [pluralize]

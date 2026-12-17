@@ -2,7 +2,6 @@
 title: fmt.Erroridf
 linkTitle: Erroridf
 description: Logs a suppressible ERROR from a template.
-keywords: []
 params:
   functions_and_methods:
     aliases: [erroridf]

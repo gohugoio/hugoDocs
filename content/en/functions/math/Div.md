@@ -2,7 +2,6 @@
 title: math.Div
 linkTitle: Div
 description: Returns the result of dividing the first number by one or more numbers.
-keywords: []
 params:
   functions_and_methods:
     aliases: [div]

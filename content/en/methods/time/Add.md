@@ -1,7 +1,6 @@
 ---
 title: Add
 description: Returns the given time.Time value plus the given duration.
-keywords: []
 params:
   functions_and_methods:
     returnType: time.Time

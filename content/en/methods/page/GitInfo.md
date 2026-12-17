@@ -1,7 +1,6 @@
 ---
 title: GitInfo
 description: Returns metadata for the last commit that modified the file backing the given page.
-keywords: []
 params:
   functions_and_methods:
     returnType: '*gitmap.GitInfo'

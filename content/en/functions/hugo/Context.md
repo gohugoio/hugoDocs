@@ -2,7 +2,6 @@
 title: hugo.Context
 linkTitle: Context
 description: Returns a Context object that provides access to values that depend on how Hugo is rendering the current content.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

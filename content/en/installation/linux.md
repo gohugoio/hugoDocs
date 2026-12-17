@@ -2,7 +2,6 @@
 title: Install Hugo on Linux
 linkTitle: Linux
 description: Install Hugo on Linux.
-keywords: []
 weight: 20
 ---
 

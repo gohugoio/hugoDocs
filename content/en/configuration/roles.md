@@ -2,7 +2,6 @@
 title: Configure roles
 linkTitle: Roles
 description: Configure the roles in your project, including the default role and the order in which Hugo builds each role.
-keywords: []
 ---
 
 {{< new-in 0.153.0 />}}

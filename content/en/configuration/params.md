@@ -2,7 +2,6 @@
 title: Configure params
 linkTitle: Params
 description: Configure custom site parameters that you can access from your templates.
-keywords: []
 ---
 
 ## Usage

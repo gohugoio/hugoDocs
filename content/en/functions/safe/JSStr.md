@@ -2,7 +2,6 @@
 title: safe.JSStr
 linkTitle: JSStr
 description: Returns the given string declared as a safe JavaScript string.
-keywords: []
 params:
   functions_and_methods:
     aliases: [safeJSStr]

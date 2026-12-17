@@ -1,7 +1,6 @@
 ---
 title: Exif
 description: Returns an object containing Exif metadata for supported image formats.
-keywords: []
 params:
   functions_and_methods:
     returnType: meta.ExifInfo

@@ -2,7 +2,6 @@
 title: math.Atan2
 linkTitle: Atan2
 description: Returns the arctangent, in radians, of the given number pair, determining the correct quadrant from their signs.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

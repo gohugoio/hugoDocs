@@ -2,7 +2,6 @@
 title: images.Dither
 linkTitle: Dither
 description: Returns an image filter that dithers an image.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

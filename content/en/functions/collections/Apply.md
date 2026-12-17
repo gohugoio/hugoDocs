@@ -2,7 +2,6 @@
 title: collections.Apply
 linkTitle: Apply
 description: Returns a slice by transforming each element of the given slice using a specific function and parameters.
-keywords: []
 params:
   functions_and_methods:
     aliases: [apply]

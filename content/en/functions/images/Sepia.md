@@ -2,7 +2,6 @@
 title: images.Sepia
 linkTitle: Sepia
 description: Returns an image filter that produces a sepia-toned version of an image.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

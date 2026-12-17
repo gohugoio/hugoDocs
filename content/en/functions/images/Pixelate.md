@@ -2,7 +2,6 @@
 title: images.Pixelate
 linkTitle: Pixelate
 description: Returns an image filter that applies a pixelation effect to an image.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

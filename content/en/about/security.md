@@ -2,7 +2,6 @@
 title: Security model
 linkTitle: Security
 description: Learn about Hugo's security model, including its trust boundaries and its runtime, dependency, and web application protections.
-keywords: []
 weight: 30
 ---
 

@@ -2,7 +2,6 @@
 title: collections.Shuffle
 linkTitle: Shuffle
 description: Returns a slice by randomizing the element order of the given slice.
-keywords: []
 params:
   functions_and_methods:
     aliases: [shuffle]

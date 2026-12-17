@@ -1,7 +1,6 @@
 ---
 title: PagerSize
 description: Returns the number of pages per pager.
-keywords: []
 params:
   functions_and_methods:
     returnType: int

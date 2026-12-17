@@ -2,7 +2,6 @@
 title: Configure taxonomies
 linkTitle: Taxonomies
 description: Configure the taxonomies that you use to classify content.
-keywords: []
 ---
 
 ## Usage

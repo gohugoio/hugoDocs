@@ -2,7 +2,6 @@
 title: strings.Chomp
 linkTitle: Chomp
 description: Returns the given string, removing all trailing newline characters and carriage returns.
-keywords: []
 params:
   functions_and_methods:
     aliases: [chomp]

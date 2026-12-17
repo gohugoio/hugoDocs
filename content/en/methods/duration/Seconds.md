@@ -1,7 +1,6 @@
 ---
 title: Seconds
 description: Returns the given time.Duration value as a floating-point number of seconds.
-keywords: []
 params:
   functions_and_methods:
     returnType: float64

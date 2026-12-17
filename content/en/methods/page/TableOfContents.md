@@ -1,7 +1,6 @@
 ---
 title: TableOfContents
 description: Returns a table of contents for the given page.
-keywords: []
 params:
   functions_and_methods:
     returnType: template.HTML

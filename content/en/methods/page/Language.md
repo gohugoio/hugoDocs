@@ -1,7 +1,6 @@
 ---
 title: Language
 description: Returns the Language object for the given page.
-keywords: []
 params:
   functions_and_methods:
     returnType: langs.Language

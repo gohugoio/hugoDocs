@@ -2,7 +2,6 @@
 title: hugo.WorkingDir
 linkTitle: WorkingDir
 description: Returns the project working directory.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

@@ -2,7 +2,6 @@
 title: Configure media types
 linkTitle: Media types
 description: Configure the media types that Hugo uses to define output formats and identify files.
-keywords: []
 ---
 
 ## Usage

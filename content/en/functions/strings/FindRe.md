@@ -2,7 +2,6 @@
 title: strings.FindRE
 linkTitle: FindRE
 description: Returns a slice of strings that match the regular expression.
-keywords: []
 params:
   functions_and_methods:
     aliases: [findRE]

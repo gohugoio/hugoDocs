@@ -1,7 +1,6 @@
 ---
 title: IsNode
 description: Reports whether the given page is a branch.
-keywords: []
 params:
   functions_and_methods:
     returnType: bool

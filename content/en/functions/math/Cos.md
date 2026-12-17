@@ -2,7 +2,6 @@
 title: math.Cos
 linkTitle: Cos
 description: Returns the cosine of the given radian number.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

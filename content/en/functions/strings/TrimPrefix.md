@@ -2,7 +2,6 @@
 title: strings.TrimPrefix
 linkTitle: TrimPrefix
 description: Returns the given string, removing the prefix from the beginning of the string.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

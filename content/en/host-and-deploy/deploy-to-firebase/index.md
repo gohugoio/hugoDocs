@@ -1,7 +1,6 @@
 ---
 title: Deploy to Firebase
 description: Deploy your project to Firebase.
-keywords: []
 ---
 
 Use these instructions to enable continuous deployment from a GitHub repository. The same general steps apply for other Git providers such as GitLab or Bitbucket.

@@ -2,7 +2,6 @@
 title: strings.SliceString
 linkTitle: SliceString
 description: Returns a substring of the given string, beginning with the start position and ending before the end position.
-keywords: []
 params:
   functions_and_methods:
     aliases: [slicestr]

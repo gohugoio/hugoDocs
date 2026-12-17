@@ -2,7 +2,6 @@
 title: reflect.IsImageResourceWithMeta
 linkTitle: IsImageResourceWithMeta
 description: Reports whether the given value is a Resource object representing an image from which Hugo can extract dimensions and, if present, Exif, IPTC, and XMP data.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

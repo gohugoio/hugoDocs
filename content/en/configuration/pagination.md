@@ -2,7 +2,6 @@
 title: Configure pagination
 linkTitle: Pagination
 description: Configure the number of pages per pager and the URL of each pager.
-keywords: []
 ---
 
 ## Usage

@@ -2,7 +2,6 @@
 title: math.Pow
 linkTitle: Pow
 description: Returns the first number raised to the power of the second number.
-keywords: []
 params:
   functions_and_methods:
     aliases: [pow]

@@ -1,7 +1,6 @@
 ---
 title: Directory structure
 description: An overview of Hugo's directory structure.
-keywords: []
 weight: 30
 ---
 

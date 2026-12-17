@@ -2,7 +2,6 @@
 title: fmt.Warnidf
 linkTitle: Warnidf
 description: Logs a suppressible WARNING from a template.
-keywords: []
 params:
   functions_and_methods:
     aliases: [warnidf]

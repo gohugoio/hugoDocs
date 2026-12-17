@@ -1,7 +1,6 @@
 ---
 title: ByName
 description: Returns the given menu with its entries sorted by name.
-keywords: []
 params:
   functions_and_methods:
     returnType: navigation.Menu

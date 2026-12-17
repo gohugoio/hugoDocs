@@ -2,7 +2,6 @@
 title: lang.FormatNumber
 linkTitle: FormatNumber
 description: Returns a numeric representation of a number with the given precision for the current language and region.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

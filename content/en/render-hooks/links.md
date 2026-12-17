@@ -2,7 +2,6 @@
 title: Link render hooks
 linkTitle: Links
 description: Create link render hook templates to override the rendering of Markdown links to HTML.
-keywords: []
 ---
 
 ## Usage

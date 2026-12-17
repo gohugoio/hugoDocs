@@ -2,7 +2,6 @@
 title: math.ToRadians
 linkTitle: ToRadians
 description: Returns the given degree value converted to radians.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

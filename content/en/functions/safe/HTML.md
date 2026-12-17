@@ -2,7 +2,6 @@
 title: safe.HTML
 linkTitle: HTML
 description: Returns the given string declared as safe HTML.
-keywords: []
 params:
   functions_and_methods:
     aliases: [safeHTML]

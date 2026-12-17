@@ -2,7 +2,6 @@
 title: math.Acos
 linkTitle: Acos
 description: Returns the arccosine, in radians, of the given number.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

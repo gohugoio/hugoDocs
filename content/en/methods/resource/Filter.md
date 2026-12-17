@@ -1,7 +1,6 @@
 ---
 title: Filter
 description: Returns a new image resource with one or more image filters applied.
-keywords: []
 params:
   alt_title: RESOURCE.Filter
   functions_and_methods:

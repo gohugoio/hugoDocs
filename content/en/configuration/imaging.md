@@ -2,7 +2,6 @@
 title: Configure imaging
 linkTitle: Imaging
 description: Configure image processing, including format-specific encoding and metadata extraction.
-keywords: []
 ---
 
 ## Usage

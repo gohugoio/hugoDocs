@@ -2,7 +2,6 @@
 title: templates.Defer
 linkTitle: Defer
 description: Defers execution of a template until all sites and output formats have been rendered.
-keywords: []
 params:
   functions_and_methods:
     aliases: []

@@ -1,7 +1,6 @@
 ---
 title: Themes
 description: Share your theme with the Hugo community.
-keywords: []
 ---
 
 Visit [themes.gohugo.io][] to browse a collection of themes created by the Hugo community.

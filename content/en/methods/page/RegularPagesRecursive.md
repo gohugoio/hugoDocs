@@ -1,7 +1,6 @@
 ---
 title: RegularPagesRecursive
 description: Returns a collection of regular pages within the current section, and regular pages within all descendant sections.
-keywords: []
 params:
   functions_and_methods:
     returnType: page.Pages

@@ -2,7 +2,6 @@
 title: Install Hugo on Windows
 linkTitle: Windows
 description: Install Hugo on Windows.
-keywords: []
 weight: 30
 ---
 
