@@ -9,6 +9,26 @@ params:
 
 The `Aliases` method on a `Page` object returns the values defined in the [`aliases`][] front matter field as server-relative URLs, resolved according to the current [content dimension](g).
 
+If the [`baseURL`][] includes a path, the returned URLs also include that path. For example, consider this project configuration:
+
+{{< code-toggle file=hugo >}}
+baseURL = 'https://example.org/docs/'
+{{< /code-toggle >}}
+
+This page defines a page-relative alias and a site-relative alias:
+
+{{< code-toggle file=content/examples/a.md fm=true >}}
+title = 'A'
+aliases = ['a-old', '/b-old']
+{{< /code-toggle >}}
+
+The `Aliases` method returns both aliases with the `/docs/` path prefix:
+
+```go-html-template
+{{ $page := site.GetPage "/examples/a" }}
+{{ $page.Aliases }} → [/docs/examples/a-old /docs/b-old]
+```
+
 The `Aliases` method is useful for generating a `_redirects` file, which contains a source URL, a target URL, and an HTTP status code for each alias. You can use a `_redirects` file with hosting services such as Cloudflare, GitLab Pages, and Netlify.
 
 ## Redirects
@@ -144,6 +164,7 @@ The resulting `_redirects` file looks like this:
 ```
 
 [`aliases`]: /content-management/front-matter/#aliases
+[`baseURL`]: /configuration/all/#baseurl
 [`collections.Merge`]: /functions/collections/merge/
 [`collections.NewScratch`]: /functions/collections/newscratch/
 [`strings.FindRE`]: /functions/strings/findre/
