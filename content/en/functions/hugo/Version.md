@@ -16,7 +16,7 @@ The `hugo.Version` function returns the current version of the Hugo binary. Use 
 ## Examples
 
 ```go-html-template
-{{ hugo.Version }} → 0.172.2
+{{ hugo.Version }} → 0.172.4
 ```
 
 Comparing versions:
