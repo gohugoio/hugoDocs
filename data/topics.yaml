@@ -8,6 +8,7 @@
 # The front matter keywords field is free-form. We use it for search terms, and
 # do not validate it.
 
+- build hook
 - content adapter
 - decorator
 - filter
