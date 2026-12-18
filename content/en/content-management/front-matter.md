@@ -134,7 +134,8 @@ The most common front matter fields are `date`, `draft`, `title`, and `weight`, 
 : (`string`) The page title. Access this value from a template using the [`Title`][] method on a `Page` object.
 
 `translationKey`
-: (`string`) An arbitrary value used to relate two or more translations of the same page. If not set, Hugo uses the [logical path](g) of the page as its translation key, so pages with the same logical path in different languages are translations of each other. Pages with the same value in this field are translations of each other, but they remain different pages. To translate the URL of a page, give each translation the same logical path and set the [`slug`](#slug) instead. Access the translation key from a template using the [`TranslationKey`][] method on a `Page` object.
+: {{< deprecated-in 0.173.0 />}}
+: Give each translation the same [logical path](g), and set the [`slug`](#slug) to translate its URL. To migrate your project, follow these [migration steps](https://discourse.gohugo.io/t/58364).
 
 `type`
 : (`string`) The [content type](g), overriding the value derived from the top-level section in which the page resides. Access this value from a template using the [`Type`][] method on a `Page` object. You can also set this field to target a specific template.
@@ -313,7 +314,6 @@ If a date/time string includes a time zone offset, Hugo uses that offset. Otherw
 [`Slug`]: /methods/page/slug/
 [`Summary`]: /methods/page/summary/
 [`Title`]: /methods/page/title/
-[`TranslationKey`]: /methods/page/translationkey/
 [`Type`]: /methods/page/type/
 [`Weight`]: /methods/page/weight/
 [`WordCount`]: /methods/page/wordcount/

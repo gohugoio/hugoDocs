@@ -11,11 +11,15 @@ params:
 
 ## Usage
 
-The `fmt.Erroridf` function logs a suppressible ERROR from a template. The function formats `INPUT` according to `FORMAT`, writes the result to the ERROR log, and fails the build. The function returns an empty string.
+The `fmt.Erroridf` function logs a suppressible ERROR from a template. The function formats `INPUT` according to `FORMAT`, writes the result to the ERROR log, stops execution of the current template and any calling templates, and fails the build.
+
+{{< new-in 0.173.0 >}}
+In earlier versions, the `fmt.Erroridf` function returned an empty string, and execution of the template continued.
+{{< /new-in >}}
 
 {{% include "/_common/format-string.md" %}}
 
-Unlike the [`fmt.Errorf`][] function, you can suppress errors logged by the `fmt.Erroridf` function. To suppress an error, add its `ID` to the [`ignoreLogs`][] array in your project configuration. Hugo does not log a suppressed error, and the build does not fail.
+Unlike the [`fmt.Errorf`][] function, you can suppress errors logged by the `fmt.Erroridf` function. To suppress an error, add its `ID` to the [`ignoreLogs`][] array in your project configuration. Hugo does not log a suppressed error, execution of the template continues, and the build does not fail. The function returns an empty string.
 
 ## Examples
 

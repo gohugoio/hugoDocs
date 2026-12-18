@@ -72,12 +72,12 @@ Stopping execution of a _shortcode_ template after each failed validation check,
 
 ```go-html-template {file="layouts/_shortcodes/img.html"}
 {{ if not (.Get "src") }}
-  {{ errorf "The %q shortcode requires a src argument. See %s" .Name .Position }}
+  {{ warnf "The %q shortcode requires a src argument. See %s" .Name .Position }}
   {{ return }}
 {{ end }}
 
 {{ if not (.Get "alt") }}
-  {{ errorf "The %q shortcode requires an alt argument. See %s" .Name .Position }}
+  {{ warnf "The %q shortcode requires an alt argument. See %s" .Name .Position }}
   {{ return }}
 {{ end }}
 
