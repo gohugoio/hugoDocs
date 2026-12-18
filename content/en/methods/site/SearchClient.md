@@ -21,19 +21,34 @@ Each site receives an ES module preconfigured with that site's language stemmer 
 The module exports a `createSearch` function that returns a client object with these methods:
 
 `init`
-: Loads `meta.json` for that site. Calling `search` also initializes the client if needed.
+: Loads `meta.json` for that site. Calling `search`, `list`, or `filters` also initializes the client if needed.
 
 `search`
-: Runs a query against the index and returns a promise resolving to an object with `total` and `results` properties. Accepts a query string and an optional options object with `limit`, `offset`, `filters`, and `groupByPage` properties. The `limit` property defaults to `20`, and the `offset` property defaults to `0`.
+: Runs a query against the index and returns a promise resolving to an object with `total` and `results` properties, plus a `facets` property ({{< new-in 0.173.0 />}}) containing unique-page facet counts across all matching pages (before `offset` and `limit`) when [`facets`][] are configured. Accepts a query string and an optional options object with `limit`, `offset`, `filters`, and `groupByPage` properties. The `limit` property defaults to `20`, and the `offset` property defaults to `0`.
+
+  The `filters` option narrows results by configured facet values. Multiple keys are combined with `AND`. For a given key, pass a single string or flat array to match any value (`OR`), or a nested array ({{< new-in 0.173.0 />}}) to combine `OR`-groups with `AND`:
+
+  ```js
+  // tags: "blog" OR "dark"
+  await client.search(query, { filters: { tags: ['blog', 'dark'] } });
+
+  // tags: "blog" AND "dark"
+  await client.search(query, { filters: { tags: [['blog'], ['dark']] } });
+
+  // tags: ("blog" OR "portfolio") AND ("dark" OR "minimal")
+  await client.search(query, { filters: { tags: [['blog', 'portfolio'], ['dark', 'minimal']] } });
+  ```
 
   The index contains one record for each page. When you enable the [`fragments`][] setting, it also contains one record for each section of a page. Each record has these properties:
 
   Property|Type|Description
   :--|:--|:--
   `anchor`|`string`|The `id` attribute of the section heading, or an empty string for a page record.
+  `facets`|`map`|{{< new-in 0.173.0 />}} The page's configured facet values, keyed by facet name. Omitted when the page has no facet values.
   `hierarchy`|`[]string`|The combined values of `pageCrumbs` and `localCrumbs`.
   `id`|`int`|The record identifier.
   `localCrumbs`|`[]string`|The text of the section heading and its enclosing headings, or an empty slice for a page record.
+  `meta`|`map`|{{< new-in 0.173.0 />}} Custom per-page metadata returned by a [search metadata build hook][]. Omitted when none is set.
   `pageCrumbs`|`[]string`|The link titles of the page's ancestor sections, excluding the home page, followed by the page's link title.
   `pageId`|`int`|The page identifier.
   `pageUrl`|`string`|The relative permalink of the page.
@@ -44,7 +59,10 @@ The module exports a `createSearch` function that returns a client object with t
 
   The `snippet` property is an excerpt of about 160 characters that Hugo creates when it builds the index. The excerpt does not depend on the query, and Hugo creates it regardless of the [`fields`][] setting. For a page record, Hugo uses the first of these that is not empty: the page description, the page summary, or the beginning of the content. When you enable the `fragments` setting, Hugo uses the first of these that is not empty: the page description, the content before the first heading, or the page summary. For a section record, Hugo uses the beginning of the section, or the page description or summary if the section is empty.
 
-  By default, each result is a matching record, and the `limit`, `offset`, and `total` properties count records. When you enable the `fragments` setting, a page can have more than one matching record. Set `groupByPage` to `true` to group the matching records by page. Each result is then an object with `pageId`, `url`, `hierarchy`, `score`, and `hits` properties, where `hits` contains the matching records for the page, and the `limit`, `offset`, and `total` properties count pages instead of records.
+  By default, each result is a matching record, and the `limit`, `offset`, and `total` properties count records. When you enable the `fragments` setting, a page can have more than one matching record. Set `groupByPage` to `true` to group the matching records by page. Each result is then an object with `pageId`, `url`, `hierarchy`, `score`, `hits`, and optional `meta` and `facets` properties, where `hits` contains the matching records for the page, and the `limit`, `offset`, and `total` properties count pages instead of records.
+
+`list`
+: {{< new-in 0.173.0 />}} Returns a promise resolving to a paginated list of indexed records in index order without a search query. Accepts the same optional `{ filters, limit, offset, groupByPage }` options object and returns the same `{ total, results, facets }` shape as `search`.
 
 `filters`
 : Returns a promise resolving to the available facet values and document counts when `facets` are configured.
@@ -185,8 +203,10 @@ Step 5
 > The search on this documentation site uses Hugo's built-in search. Try it in the header, or see the [Hugo documentation search implementation][] for a working example using Alpine.js.
 
 [Hugo documentation search implementation]: https://github.com/gohugoio/hugoDocs/blob/master/assets/js/alpinejs/data/search.js
+[`facets`]: /configuration/search/#facets
 [`fields`]: /configuration/search/#fields
 [`fragments`]: /configuration/search/#fragments
 [`js.Build`]: /functions/js/build/
 [search configuration]: /configuration/search/#enable
+[search metadata build hook]: /build-hooks/search-meta/
 [search settings]: /configuration/search/
