@@ -35,13 +35,13 @@ Step 1
       staticPublishPath: public
       envVars:
         - key: DART_SASS_VERSION
-          value: 1.109.0
+          value: 2.1.0
         - key: GO_VERSION
           value: 1.27.5
         - key: HUGO_VERSION
-          value: 0.172.2
+          value: 0.172.4
         - key: NODE_VERSION
-          value: 26.15.0
+          value: 26.15.1
         - key: TZ
           value: Europe/Oslo
   ```
