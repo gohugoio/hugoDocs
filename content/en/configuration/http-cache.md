@@ -10,20 +10,12 @@ The `HTTPCache` key controls caching and polling of remote resources. This confi
 
 Hugo employs a layered caching system.
 
-```goat {.w-40}
- .-----------.
-|  dynacache  |
- '-----+-----'
-       |
-       v
- .----------.
-| HTTP cache |
- '-----+----'
-       |
-       v
- .----------.
-| file cache |
- '-----+----'
+```mermaid
+%%{init: {'theme': 'neutral' } }%%
+flowchart TD
+  dc[Dynacache]
+  --> hc[HTTP cache]
+  --> fc[File cache]
 ```
 
 Dynacache
