@@ -8,7 +8,7 @@ description: Configure the client-side search index that Hugo generates for each
 
 ## Usage
 
-The `search` key controls the static client-side search index that Hugo generates for each [site](g) in your project. Hugo publishes each site's index alongside an embedded JavaScript search client, which you access with the [`SearchClient`][] method on a `Site` object.
+The `search` key controls the static client-side search index that Hugo generates for each [site](g) in your project. Hugo publishes each site's index alongside an embedded JavaScript search client, which you access with the [`SearchClient`][] method on a `Site` object. To attach custom per-page metadata (such as thumbnails or computed values) to search results, create a [search metadata build hook][].
 
 > [!NOTE]
 > Built-in search is experimental. The feature is here to stay, but the configuration settings and JavaScript client API may change before stabilizing.
@@ -90,7 +90,7 @@ The `includes` and `excludes` settings each accept a slice of page matchers. A p
 
 ## Cache headers
 
-When you build your project in any [environment](g) other than `development`, Hugo includes a hash of the file content in the name of each chunk, record bucket, and facet file in the search index, such as `c_004cd3a6e0.json`. Because the file name changes when the content changes, you can configure your server to cache these files indefinitely. Do not cache the `meta.json` file this way, because it lists the names of the current files.
+When you build your project in any [environment](g) other than `development`, Hugo includes a hash of the file content in the name of each chunk, record bucket, metadata bucket, and facet file in the search index, such as `c_004cd3a6e0.json`. Because the file name changes when the content changes, you can configure your server to cache these files indefinitely. Do not cache the `meta.json` file this way, because it lists the names of the current files.
 
 For example, to set cache headers for these files when you deploy to Netlify:
 
@@ -102,6 +102,11 @@ Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
 for = "/_search/r_*.json"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/_search/m_*.json"
 [headers.values]
 Cache-Control = "public, max-age=31536000, immutable"
 
@@ -134,3 +139,4 @@ kind = 'page'
 [`cleanDestinationDir`]: /configuration/build/#clean-destination-directory
 [`parser.autoDefinitionTermID`]: /configuration/markup/#parserautodefinitiontermid
 [localized settings]: /configuration/languages/#localized-settings
+[search metadata build hook]: /build-hooks/search-meta/

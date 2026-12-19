@@ -110,10 +110,12 @@ layouts/
 
 A template closer to the page's logical path does not always win. For example, when rendering a German page in the `blog` section, Hugo selects `layouts/page.de.html` over `layouts/blog/page.html` because the language identifier ranks higher than the page path.
 
-The same rules apply to [base templates][], to _render hook_ templates in a `_markup` directory, and to _shortcode_ templates in a `_shortcodes` directory. You can place `_markup` and `_shortcodes` directories at any level, but you must place the `_partials` directory in the root of the `layouts` directory. For example:
+The same rules apply to [base templates][], to _build hook_ templates in a `_build` directory, to _render hook_ templates in a `_markup` directory, and to _shortcode_ templates in a `_shortcodes` directory. You can place `_build`, `_markup`, and `_shortcodes` directories at any level, but you must place the `_partials` directory in the root of the `layouts` directory. For example:
 
 ```tree
 layouts/
+├── _build/
+│   └── search-meta.html      <-- search metadata for all other pages
 ├── _markup/
 │   └── render-link.html      <-- renders links on all other pages
 ├── _partials/
@@ -121,6 +123,8 @@ layouts/
 ├── _shortcodes/
 │   └── example.html          <-- used by all other pages
 ├── docs/
+│   ├── _build/
+│   │   └── search-meta.html  <-- search metadata for pages in docs and below
 │   ├── _markup/
 │   │   └── render-link.html  <-- renders links on pages in docs and below
 │   ├── _shortcodes/
@@ -138,7 +142,7 @@ layouts/
 └── term.html
 ```
 
-Like other templates, _render hook_ and _shortcode_ templates can include the page kind, custom layout, output format, and language identifiers, such as `render-link.section.html`, `render-link.contact.html`, `render-link.rss.xml`, or `example.de.html`. Hugo also uses the content type when searching for these templates. For example, Hugo uses the templates in `layouts/books/_markup` and `layouts/books/_shortcodes` for pages with a content type of `books`.
+Like other templates, _build hook_, _render hook_, and _shortcode_ templates can include the page kind, custom layout, output format, and language identifiers, such as `search-meta.page.html`, `render-link.section.html`, `render-link.contact.html`, `render-link.rss.xml`, or `example.de.html`. Hugo also uses the content type when searching for these templates. For example, Hugo uses the templates in `layouts/books/_build`, `layouts/books/_markup`, and `layouts/books/_shortcodes` for pages with a content type of `books`.
 
 ## Partial templates
 
@@ -235,6 +239,7 @@ Render regular pages with `layout` set to `featured` in front matter|`layouts/pa
 Render section pages with `layout` set to `featured` in front matter|`layouts/section.featured.html`
 Render pages with `type` set to `miscellaneous` in front matter|`layouts/miscellaneous/page.html`
 Apply a different _base_ template to pages in the `docs` section|`layouts/docs/baseof.html`
+Attach search metadata to pages in the `docs` section|`layouts/docs/_build/search-meta.html`
 Render links on pages in the `docs` section|`layouts/docs/_markup/render-link.html`
 Render links in the `rss` output format|`layouts/_markup/render-link.rss.xml`
 Render a shortcode named `note` on pages in the `docs` section|`layouts/docs/_shortcodes/note.html`

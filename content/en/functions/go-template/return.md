@@ -1,6 +1,6 @@
 ---
 title: return
-description: Terminates execution of the current template and, when used within a partial template, returns the given value, if any.
+description: Terminates execution of the current template and, when used within a partial or build hook template, returns the given value, if any.
 params:
   functions_and_methods:
     aliases: []
@@ -10,13 +10,13 @@ params:
 
 ## Usage
 
-The `return` statement terminates execution of the current template and, when used within a _partial_ template, returns the given value, if any. It is a non-standard extension to Go's [`text/template`][] package. The statement terminates execution of the current template only. Execution continues in any calling template.
+The `return` statement terminates execution of the current template and, when used within a _partial_ or _build hook_ template, returns the given value, if any. It is a non-standard extension to Go's [`text/template`][] package. The statement terminates execution of the current template only. Execution continues in any calling template.
 
 {{< new-in 0.166.0 >}}
 In earlier versions, the `return` statement was only supported within partial templates, limited to one `return` statement per template, executed regardless of its position within logical blocks. The `return` statement now follows normal flow control. You can use it in any template, in any position, any number of times, and Hugo executes it only when reached.
 {{< /new-in >}}
 
-Within a _partial_ template, the `return` statement may return a value of any data type, such as [`bool`](g), [`float`](g), [`int`](g), [`map`](g), [`resource`](g), [`slice`](g), or [`string`](g). When returning a value, Hugo discards any output rendered before the `return` statement. Using the `return` statement with a value in any other template type fails the build.
+Within a _partial_ or _build hook_ template, the `return` statement may return a value of any data type, such as [`bool`](g), [`float`](g), [`int`](g), [`map`](g), [`resource`](g), [`slice`](g), or [`string`](g). When returning a value, Hugo discards any output rendered before the `return` statement. Using the `return` statement with a value in any other template type fails the build.
 
 Use the `return` statement without a value to stop execution of the current template in any template type, such as when a page is a draft or when a validation check fails.
 

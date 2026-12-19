@@ -12,6 +12,8 @@ Although your site may not require each of these templates, the example below is
 
 ```tree
 layouts/
+├── _build/
+│   └── search-meta.html    <-- build hook
 ├── _markup/
 │   ├── render-image.html   <-- render hook
 │   └── render-link.html    <-- render hook
@@ -330,6 +332,20 @@ For example, Hugo applies a _base_ template to the _home_ template below, then r
 
 See the [`Render`][] method documentation for guidance on naming and organizing _view_ templates.
 
+## Build hook
+
+{{< new-in 0.173.0 />}}
+
+A _build hook_ template runs during Hugo's build pipeline to supply computed data or perform build-time logic, communicating back to Hugo using the `return` statement.
+
+For example, the _build hook_ template below attaches custom metadata to pages in the search index.
+
+```go-html-template {file="layouts/_build/search-meta.html"}
+{{ return (dict "updated" (.Lastmod.Format "2006-01-02")) }}
+```
+
+Learn more about [build hook templates][].
+
 ## Render hook
 
 A _render hook_ template overrides the conversion of Markdown to HTML.
@@ -400,6 +416,7 @@ Use other specialized templates to create these files:
 [`enableInlineShortcodes`]: /configuration/security/#enableinlineshortcodes
 [`partials.IncludeCached`]: /functions/partials/includecached/
 [`partials.Include`]: /functions/partials/include/
+[build hook templates]: /build-hooks/
 [inline shortcodes]: /content-management/shortcodes/#inline
 [partial template lookup]: /templates/lookup-order/#partial-templates
 [render hook templates]: /render-hooks/
