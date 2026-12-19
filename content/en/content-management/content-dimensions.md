@@ -318,9 +318,6 @@ The approach depends on how you organize your translations. If you plan to fill 
 
 With either approach, Hugo identifies each page by its logical path, and the translations of a page are the files that share that path. Give each translation the same path, such as `content/de/posts/my-post.md` and `content/en/posts/my-post.md`, or `content/posts/my-post.de.md` and `content/posts/my-post.en.md`.
 
-> [!WARNING]
-> If two translations of a page have different logical paths, Hugo treats them as two different pages, and each one fills the gap left by the other, even if they share the same [`translationKey`][]. For example, the German site then contains both the German page and the English page.
-
 To translate the URL of a page, set the [`slug`][] in front matter instead of changing the file name.
 
 {{< new-in 0.167.0 />}}
@@ -369,7 +366,7 @@ languages = 'de'
 languages = 'en'
 {{< /code-toggle >}}
 
-This does not create German pages. Instead, the page collections of the German site include each English page that has no German translation, and the links to those pages lead to the English site. This is like calling the [`lang.Merge`][] function on every page collection, with one difference: `lang.Merge` finds translations by their translation key, while sites complements find them by their logical path.
+This does not create German pages. Instead, the page collections of the German site include each English page that has no German translation, and the links to those pages lead to the English site. This is like calling the [`lang.Merge`][] function on every page collection.
 
 With this approach, visitors may leave the German site when they follow a link. A language selector that lists the translations of the current page does not list German on an English page with no German translation.
 
@@ -445,7 +442,6 @@ These features also use the multidimensional content model:
 [`site.Role`]: /methods/site/role/
 [`site.Version`]: /methods/site/version/
 [`slug`]: /content-management/urls/#slug
-[`translationKey`]: /content-management/front-matter/#translationkey
 [`versions`]: /configuration/versions/
 [cascade target]: /configuration/cascade/#target
 [file names]: /content-management/organization/#file-names
