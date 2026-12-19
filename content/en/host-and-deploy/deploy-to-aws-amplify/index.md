@@ -81,6 +81,10 @@ Step 1
               curl -sfL --output-dir "${build_temp_dir}" -O "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.gz"
               tar -C "${HOME}/.local" -xf "${build_temp_dir}/node-v${NODE_VERSION}-linux-x64.tar.gz"
               export PATH="${HOME}/.local/node-v${NODE_VERSION}-linux-x64/bin:${PATH}"
+              # Install libatomic if missing (required by Node 26 dynamic linker)
+              if ! ldconfig -p | grep -q libatomic; then
+                sudo dnf install -y libatomic
+              fi
             fi
 
           # Log tool versions
