@@ -64,7 +64,8 @@ export const search = (Alpine, clientURL) => {
 	};
 
 	return {
-		query: designMode ? 'display' : '',
+		// Persisted per tab so the query survives page navigation.
+		query: designMode ? 'display' : Alpine.$persist('').as('search-query').using(sessionStorage),
 		open: designMode,
 		result: {},
 		searchTime: '',
