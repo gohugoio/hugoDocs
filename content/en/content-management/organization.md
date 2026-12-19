@@ -173,7 +173,7 @@ content/
 This is the same content represented as a logical tree:
 
 ```tree
-content/
+/
 └── s1/
     ├── p1
     └── p2
