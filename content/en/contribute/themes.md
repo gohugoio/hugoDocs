@@ -12,11 +12,9 @@ Follow these steps to submit your theme:
 
 Browse these directories to find more themes:
 
-- [jamstack.club][]
 - [jamstackthemes.dev][]
 
-[jamstack.club]: https://jamstack.club/#ssg=hugo
 [jamstackthemes.dev]: https://jamstackthemes.dev/ssg/hugo
 [submission guidelines]: https://github.com/gohugoio/hugoThemesSiteBuilder/tree/main#readme
 [themes repository]: https://github.com/gohugoio/hugoThemesSiteBuilder
-[themes.gohugo.io]: https://themes.gohugo.io/
+[themes.gohugo.io]: https://themes.gohugo.io
