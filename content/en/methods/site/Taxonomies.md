@@ -45,7 +45,7 @@ content/
 ├── books/
 │   ├── and-then-there-were-none.md --> genres: suspense
 │   ├── death-on-the-nile.md        --> genres: suspense
-│   └── jamaica-inn.md              --> genres: suspense, romance
+│   ├── jamaica-inn.md              --> genres: suspense, romance
 │   └── pride-and-prejudice.md      --> genres: romance
 └── _index.md
 ```

@@ -7,14 +7,16 @@ params:
     signatures: [TAXONOMY.Count TERM]
 ---
 
-The `Count` method on a `Taxonomy` object returns the number of [weighted pages](g) to which the given [term](g) has been assigned.
+## Usage
+
+The `Count` method on a `Taxonomy` object returns the number of [weighted pages](g) to which the given [term](g) has been assigned. The `TERM` argument must be a string, and the comparison is case-insensitive. The method returns `0` if the term does not exist. Any other data type, including `nil`, causes the build to fail.
 
 {{% include "/_common/taxonomy-get-object.md" %}}
 
-## Count the weighted pages
-
-Now that we have captured the `genres` `Taxonomy` object, let's count the number of weighted pages to which the `suspense` term has been assigned:
+## Examples
 
 ```go-html-template
-{{ $taxonomyObject.Count "suspense" }} → 3
+{{ site.Taxonomies.genres.Count "suspense" }} → 3
+{{ site.Taxonomies.genres.Count "Suspense" }} → 3
+{{ site.Taxonomies.genres.Count "fantasy" }} → 0
 ```
