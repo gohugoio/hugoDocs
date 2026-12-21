@@ -1,5 +1,6 @@
 ---
-_comment: Do not remove front matter.
+params:
+  comment: Do not remove front matter.
 ---
 
 Format a `time.Time` value based on [Go's reference time][]:

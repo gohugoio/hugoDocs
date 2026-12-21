@@ -1,5 +1,6 @@
 ---
-_comment: Do not remove front matter.
+params:
+  comment: Do not remove front matter.
 ---
 
 Front matter is optional for page resources with resource type `page`. If you omit front matter, Hugo examines the first non-whitespace characters of the file to determine whether the file begins with front matter. Hugo treats the file as having front matter if it begins with any of these characters:

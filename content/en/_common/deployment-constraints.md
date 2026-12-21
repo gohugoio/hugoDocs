@@ -1,5 +1,6 @@
 ---
-_comment: Do not remove front matter.
+params:
+  comment: Do not remove front matter.
 ---
 
 Deploying a Hugo site requires more than copying files to your host. For example, typical FTP clients do not remove orphaned files from the server, and compare files by modification time and size.

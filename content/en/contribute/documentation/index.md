@@ -338,12 +338,12 @@ If quotation marks are required, prefer single quotes to double quotes when poss
 Field|Description|Required
 :--|:--|:--
 `title`|The page title|:heavy_check_mark:
-`_comment`|Applicable to shared content snippets: the only field, set to `Do not remove front matter.` See [shared content](#shared-content).|&nbsp;
 `linkTitle`|A short version of the page title|&nbsp;
 `description`|A complete sentence describing the page|:heavy_check_mark:
 `keywords`|An array of search terms. See [search terms](#search-terms).|&nbsp;
 `publishDate`|Applicable to news items: the publication date|&nbsp;
 `params.alt_title`|An alternate title: used in the "See also" sidebar if provided|&nbsp;
+`params.comment`|Applicable to shared content snippets: the only field, set to `Do not remove front matter.` See [shared content](#shared-content).|&nbsp;
 `params.functions_and_methods.aliases`|Applicable to function and method pages: an array of alias names|&nbsp;
 `params.functions_and_methods.returnType`|Applicable to function and method pages: the data type returned|&nbsp;
 `params.functions_and_methods.signatures`|Applicable to function and method pages: an array of signatures|&nbsp;
@@ -1093,7 +1093,7 @@ A small amount of repeated text is acceptable. Create a snippet only when keepin
 
 Follow these conventions when you create a snippet:
 
-- Begin each file with front matter that contains only the `_comment` field, set to `Do not remove front matter.` Without front matter, Hugo treats content that begins with certain characters, such as a list item or a horizontal rule, as front matter, and the build fails or the content is lost. The comment prevents others from removing front matter that looks empty.
+- Begin each file with front matter that contains only the `params.comment` field, set to `Do not remove front matter.` Without front matter, Hugo treats content that begins with certain characters, such as a list item or a horizontal rule, as front matter, and the build fails or the content is lost. The comment reminds others not to remove front matter that looks empty. It also causes GitHub to display the front matter as a table. A YAML comment, such as `# Do not remove front matter.`, would display as a heading instead.
 - Keep the directory flat. Do not create subdirectories.
 - Name each file with its subject first, followed by a descriptor if needed, so that related snippets sort together. For example, `image-filter-apply.md`, `image-processing-spec.md`, and `image-reflection-functions.md`.
 - Write content that makes sense on every page that includes it. Avoid phrases such as "this page" or "the example above" that depend on the surrounding content.
@@ -1103,7 +1103,8 @@ This snippet contains a callout that several deployment pages share:
 
 ```md {file="content/en/_common/gitignore-public.md"}
 ---
-_comment: Do not remove front matter.
+params:
+  comment: Do not remove front matter.
 ---
 
 > [!NOTE]

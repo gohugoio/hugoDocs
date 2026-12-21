@@ -1,5 +1,6 @@
 ---
-_comment: Do not remove front matter.
+params:
+  comment: Do not remove front matter.
 ---
 
 This example uses the following project configuration, which enables [emoji shortcodes][] and adds an emoji shortcode before and after each menu entry:

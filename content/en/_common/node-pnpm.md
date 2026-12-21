@@ -1,5 +1,6 @@
 ---
-_comment: Do not remove front matter.
+params:
+  comment: Do not remove front matter.
 ---
 
 If you use pnpm instead of npm, run these commands in the root of your project to set [`nodeLinker`][] to `hoisted` and reinstall your packages. Otherwise, the function fails.

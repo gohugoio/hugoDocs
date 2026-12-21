@@ -1,5 +1,6 @@
 ---
-_comment: Do not remove front matter.
+params:
+  comment: Do not remove front matter.
 ---
 
 Hugo sorts sites by dimension, where each subsequent dimension acts as a tie-breaker for the one above it.

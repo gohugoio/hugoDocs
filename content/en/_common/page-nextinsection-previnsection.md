@@ -1,5 +1,6 @@
 ---
-_comment: Do not remove front matter.
+params:
+  comment: Do not remove front matter.
 ---
 
 Hugo determines the _next_ and _previous_ page from the regular pages in the section of the given page, sorted by the [default sort order](g). Pages in descendant sections are not included.
