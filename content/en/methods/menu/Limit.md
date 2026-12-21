@@ -14,7 +14,7 @@ The `Limit` method on a `Menu` object returns the given menu, limited to the spe
 ## Arguments
 
 `LIMIT`
-: (`int`) The number of entries to return. If the value is `0`, the method returns an empty menu. If the value is greater than or equal to the number of entries, the method returns all of the entries. A negative value causes the build to fail. You can also pass a floating-point number without a fractional part, such as `2.0`. A floating-point number with a fractional part, a string, a boolean, or `nil` causes the build to fail.
+: (`int`) The maximum number of entries to return. If the value is `0`, the method returns an empty menu. If the value is greater than or equal to the number of entries, the method returns all of the entries. A negative value causes the build to fail.
 
 ## Examples
 

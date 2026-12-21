@@ -14,7 +14,7 @@ The `Round` method on a `time.Duration` value returns the result of rounding the
 ## Arguments
 
 `DURATION2`
-: (`time.Duration` or `int`) The duration to round to a multiple of. Create the duration with the [`time.ParseDuration`][] or [`time.Duration`][] function. If you pass an integer, the method treats it as a number of nanoseconds. Passing a string, such as `"1h"`, or a number with a fractional part causes the build to fail. If the value is zero or negative, the method returns `DURATION1` unchanged.
+: (`time.Duration` or `int`) The duration to round to a multiple of. Create the duration with the [`time.ParseDuration`][] or [`time.Duration`][] function. If you pass an integer, the method treats it as a number of nanoseconds. Passing a string, such as `"1h"`, causes the build to fail. If the value is zero or negative, the method returns `DURATION1` unchanged.
 
 ## Examples
 

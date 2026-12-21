@@ -16,7 +16,7 @@ The method operates on `TIME` as an absolute [duration](g) since the [zero time]
 ## Arguments
 
 `DURATION`
-: (`time.Duration` or `int`) The duration to truncate to a multiple of. Create the duration with the [`time.ParseDuration`][] or [`time.Duration`][] function. If you pass an integer, the method treats it as a number of nanoseconds. Passing a string, such as `"1h"`, or a number with a fractional part causes the build to fail. If the value is zero or negative, the method returns `TIME` unchanged.
+: (`time.Duration` or `int`) The duration to truncate to a multiple of. Create the duration with the [`time.ParseDuration`][] or [`time.Duration`][] function. If you pass an integer, the method treats it as a number of nanoseconds. Passing a string, such as `"1h"`, causes the build to fail. If the value is zero or negative, the method returns `TIME` unchanged.
 
 ## Examples
 

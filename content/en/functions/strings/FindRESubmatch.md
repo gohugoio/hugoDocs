@@ -15,7 +15,7 @@ The `strings.FindRESubmatch` function returns a slice of all successive matches 
 
 If a subexpression matches an empty string, or does not participate in the match, its element is an empty string.
 
-By default, the function finds all matches. To limit the number of matches, pass the optional `LIMIT` argument. A return value of `nil` indicates no match.
+By default, the function finds all matches. To limit the number of matches, pass the optional `LIMIT` argument, the maximum number of matches to return. If `LIMIT` is `0`, the function returns no matches. If `LIMIT` is negative, the function finds all matches. A return value of `nil` indicates no match.
 
 {{% include "/_common/regular-expressions.md" %}}
 
