@@ -338,6 +338,7 @@ If quotation marks are required, prefer single quotes to double quotes when poss
 Field|Description|Required
 :--|:--|:--
 `title`|The page title|:heavy_check_mark:
+`_comment`|Applicable to shared content snippets: the only field, set to `Do not remove front matter.` See [shared content](#shared-content).|&nbsp;
 `linkTitle`|A short version of the page title|&nbsp;
 `description`|A complete sentence describing the page|:heavy_check_mark:
 `keywords`|An array of search terms. See [search terms](#search-terms).|&nbsp;
@@ -572,10 +573,15 @@ Data types appear in the `returnType` front matter field, in parentheses at the 
 
 Use `float64` for every floating-point value, not `float` or `float32`, even if Hugo uses another floating-point type internally. Do not list `int` as an alternative to `float64`. Hugo converts an integer to a floating-point number where one is expected, as described on the [data types page][].
 
-Describe the data type that an argument is meant to accept, not every data type that Hugo converts to it. Do not say that an `int` argument accepts a `float64`, `string`, `bool`, or `nil`, even if Hugo converts the value without an error. Mention a failure only when readers are likely to make the mistake, such as passing a duration string like `"1h"` where a `time.Duration` value is expected.
+Describe the data type that an argument is meant to accept, not every data type that Hugo converts to it. Do not say that an `int` argument accepts a `float64`, `string`, `bool`, or `nil`, even if Hugo converts the value without an error.
+
+Do not describe an input that readers are unlikely to pass, whether Hugo converts it or rejects it, such as a string or a number passed where a page is expected. Mention a failure only when readers are likely to make the mistake, such as passing a duration string like `"1h"` where a `time.Duration` value is expected.
 
 No → (`int`) The maximum number of entries to return. You can also pass a floating-point number without a fractional part, such as `2.0`.\
 Yes → (`int`) The maximum number of entries to return.
+
+No → If the given page is not in the page collection, the method returns `-1`. Passing a value that is not a `Page` object, such as a string or a number, causes the build to fail.\
+Yes → If the given page is not in the page collection, the method returns `-1`.
 
 ### Function and method pages
 
@@ -1087,7 +1093,7 @@ A small amount of repeated text is acceptable. Create a snippet only when keepin
 
 Follow these conventions when you create a snippet:
 
-- Include front matter delimiters in each file. Front matter fields are not required, but the delimiters are.
+- Begin each file with front matter that contains only the `_comment` field, set to `Do not remove front matter.` Without front matter, Hugo treats content that begins with certain characters, such as a list item or a horizontal rule, as front matter, and the build fails or the content is lost. The comment prevents others from removing front matter that looks empty.
 - Keep the directory flat. Do not create subdirectories.
 - Name each file with its subject first, followed by a descriptor if needed, so that related snippets sort together. For example, `image-filter-apply.md`, `image-processing-spec.md`, and `image-reflection-functions.md`.
 - Write content that makes sense on every page that includes it. Avoid phrases such as "this page" or "the example above" that depend on the surrounding content.
