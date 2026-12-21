@@ -1902,6 +1902,7 @@ config:
     disableJSON: false
     disableSVG: false
     disableXML: false
+    minifier: tdewolff
     minifyOutput: false
     tdewolff:
       css:
@@ -3193,8 +3194,8 @@ tpl:
         - format
         - args
         Description: |-
-          Errorf formats args according to a format specifier and logs an ERROR.
-          It returns an empty string.
+          Errorf formats args according to a format specifier, logs an ERROR
+          and returns an error to stop template execution.
         Examples:
         - - '{{ errorf "%s." "failed" }}'
           - ''
@@ -3208,7 +3209,7 @@ tpl:
         Description: |-
           Erroridf formats args according to a format specifier and logs an ERROR and
           an information text that the error with the given id can be suppressed in config.
-          It returns an empty string.
+          Unless suppressed, it returns an error to stop template execution.
         Examples:
         - - '{{ erroridf "my-err-id" "%s." "failed" }}'
           - ''

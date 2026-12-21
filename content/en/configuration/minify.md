@@ -6,7 +6,7 @@ description: Configure how Hugo minifies CSS, HTML, JavaScript, JSON, SVG, and X
 
 ## Usage
 
-The `minify` key controls how Hugo minifies CSS, HTML, JavaScript, JSON, SVG, and XML when you call the [`resources.Minify`][] function, and whether Hugo minifies the rendered output when you build your project. To minify the rendered output, set `minifyOutput` to `true` or build your project with the `--minify` flag. Hugo uses the [`tdewolff/minify`][] package to minify these formats.
+The `minify` key controls how Hugo minifies CSS, HTML, JavaScript, JSON, SVG, and XML when you call the [`resources.Minify`][] function, and whether Hugo minifies the rendered output when you build your project. To minify the rendered output, set `minifyOutput` to `true` or build your project with the `--minify` flag. By default, Hugo uses the [`tdewolff/minify`][] package to minify these formats; you can also opt in to [`bep/myminify`][] via the `minifier` setting.
 
 ## Settings
 
@@ -20,6 +20,7 @@ disableJS = false
 disableJSON = false
 disableSVG = false
 disableXML = false
+minifier = 'tdewolff'
 minifyOutput = false
 {{< /code-toggle >}}
 
@@ -41,12 +42,18 @@ minifyOutput = false
 `disableXML`
 : (`bool`) Whether to disable minification of XML. Default is `false`.
 
+`minifier`
+: {{< new-in 0.173.0 />}}
+: (`string`) The minifier implementation to use, either `tdewolff` or `myminify`. Default is `tdewolff`.
+
+  When set to `myminify`, Hugo uses [`bep/myminify`][] for HTML, JSON, SVG, and XML, and [esbuild][] for CSS and JavaScript, caching repeated inline CSS, JavaScript, and SVG blocks in memory. Compared to `tdewolff`, `myminify` prioritizes speed and safety—it collapses whitespace and strips comments without omitting tags, unquoting attributes, or rewriting attribute values or SVG paths. Settings under the [`tdewolff`](#tdewolff) key do not apply when `minifier` is set to `myminify`.
+
 `minifyOutput`
 : (`bool`) Whether to minify the rendered output when you build your project, equivalent to building your project with the `--minify` flag. Default is `false`.
 
 ### Tdewolff
 
-The `tdewolff` key configures the minifier for each format. The settings for each format correspond to the options of the `tdewolff/minify` package.
+The `tdewolff` key configures the minifier for each format when `minifier` is set to `tdewolff`. The settings for each format correspond to the options of the `tdewolff/minify` package.
 
 #### CSS
 
@@ -141,5 +148,7 @@ This is the default configuration:
 `keepWhitespace`
 : (`bool`) Whether to keep whitespace between elements. The minifier still collapses multiple whitespace characters into one. Default is `false`.
 
+[`bep/myminify`]: https://github.com/bep/myminify
+[esbuild]: https://esbuild.github.io/
 [`resources.Minify`]: /functions/resources/minify/
 [`tdewolff/minify`]: https://github.com/tdewolff/minify
