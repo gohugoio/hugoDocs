@@ -14,7 +14,7 @@ The `Add` method on a [`time.Time`][] value returns the given time plus the give
 ## Arguments
 
 `DURATION`
-: (`time.Duration` or `int`) The duration to add. Create the duration with the [`time.ParseDuration`][] or [`time.Duration`][] function. If you pass an integer, the method treats it as a number of nanoseconds. Passing a string, such as `"1h"`, or a number with a fractional part causes the build to fail.
+: (`time.Duration` or `int`) The duration to add. Create the duration with the [`time.ParseDuration`][] or [`time.Duration`][] function. If you pass an integer, the method treats it as a number of nanoseconds. Passing a string, such as `"1h"`, causes the build to fail.
 
 ## Examples
 

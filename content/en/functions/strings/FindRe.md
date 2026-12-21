@@ -11,7 +11,7 @@ params:
 
 ## Usage
 
-The `strings.FindRE` function returns a slice of strings that match the regular expression. By default, the function finds all matches. To limit the number of matches, pass the optional `LIMIT` argument.
+The `strings.FindRE` function returns a slice of strings that match the regular expression. By default, the function finds all matches. To limit the number of matches, pass the optional `LIMIT` argument, the maximum number of matches to return. If `LIMIT` is `0`, the function returns no matches. If `LIMIT` is negative, the function finds all matches.
 
 {{% include "/_common/regular-expressions.md" %}}
 

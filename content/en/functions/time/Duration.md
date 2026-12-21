@@ -19,7 +19,7 @@ The `time.Duration` function returns a [`time.Duration`][] value using the given
 : (`string`) The unit of time, one of `hour`, `minute`, `second`, `millisecond`, `microsecond`, or `nanosecond`. You can also use the abbreviations `h`, `m`, `s`, `ms`, `us`, and `ns`, or `µs` for microseconds.
 
 `NUMBER`
-: (`int`) The number of time units. If you pass a floating-point number, the function discards the fractional part.
+: (`int`) The number of time units.
 
 ## Examples
 

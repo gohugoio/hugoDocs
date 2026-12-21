@@ -11,7 +11,7 @@ params:
 
 ## Usage
 
-The `strings.ReplaceRE` function returns the given string, replacing all occurrences of a regular expression with a replacement pattern. To limit the number of replacements, pass the optional `LIMIT` argument. Within `REPLACEMENT`, use `$1`, `$2`, and so on to insert the content of each capturing group within the regular expression.
+The `strings.ReplaceRE` function returns the given string, replacing all occurrences of a regular expression with a replacement pattern. To limit the number of replacements, pass the optional `LIMIT` argument, the maximum number of replacements to make. If `LIMIT` is `0`, the function makes no replacements. If `LIMIT` is negative, the function replaces all occurrences. Within `REPLACEMENT`, use `$1`, `$2`, and so on to insert the content of each capturing group within the regular expression.
 
 {{% include "/_common/regular-expressions.md" %}}
 

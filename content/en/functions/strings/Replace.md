@@ -11,7 +11,7 @@ params:
 
 ## Usage
 
-The `strings.Replace` function returns the given string, replacing all occurrences of `OLD` with `NEW`. To limit the number of replacements, pass the optional `LIMIT` argument.
+The `strings.Replace` function returns the given string, replacing all occurrences of `OLD` with `NEW`. To limit the number of replacements, pass the optional `LIMIT` argument, the maximum number of replacements to make. If `LIMIT` is `0`, the function makes no replacements. If `LIMIT` is negative, the function replaces all occurrences.
 
 ## Examples
 
