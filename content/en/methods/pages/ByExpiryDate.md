@@ -7,7 +7,15 @@ params:
     signatures: [PAGES.ByExpiryDate]
 ---
 
-When sorting by expiration date, the value is determined by your [project configuration][], defaulting to the `expiryDate` field in front matter.
+## Usage
+
+The `ByExpiryDate` method on a `Pages` object returns the given page collection sorted by the expiration date of each page, as returned by the [`ExpiryDate`][] method, in ascending order. To sort in descending order, chain the [`Reverse`][] method.
+
+{{% include "/_common/pages-sort-date.md" %}}
+
+## Examples
+
+Sorting by expiration date:
 
 ```go-html-template
 {{ range .Pages.ByExpiryDate }}
@@ -15,7 +23,7 @@ When sorting by expiration date, the value is determined by your [project config
 {{ end }}
 ```
 
-To sort in descending order:
+Sorting by expiration date in descending order:
 
 ```go-html-template
 {{ range .Pages.ByExpiryDate.Reverse }}
@@ -23,4 +31,5 @@ To sort in descending order:
 {{ end }}
 ```
 
-[project configuration]: /configuration/front-matter/#dates
+[`ExpiryDate`]: /methods/page/expirydate/
+[`Reverse`]: /methods/pages/reverse/

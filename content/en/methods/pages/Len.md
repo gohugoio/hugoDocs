@@ -7,6 +7,14 @@ params:
     signatures: [PAGES.Len]
 ---
 
+## Usage
+
+The `Len` method on a `Pages` object returns the number of pages in the given page collection. If the collection is empty, the method returns `0`.
+
+## Examples
+
+Given a section with three pages:
+
 ```go-html-template
-{{ .Pages.Len }} → 42
+{{ .Pages.Len }} → 3
 ```
