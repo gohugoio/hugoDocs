@@ -1,5 +1,6 @@
 ---
-_comment: Do not remove front matter.
+params:
+  comment: Do not remove front matter.
 ---
 
 When the `images` front matter parameter is set, Hugo processes each value. For internal paths, it searches page resources then global resources, using the resource permalink if found or converting the path to an absolute URL if not. External URLs are used as-is.

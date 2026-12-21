@@ -1,5 +1,6 @@
 ---
-_comment: Do not remove front matter.
+params:
+  comment: Do not remove front matter.
 ---
 
 Use these functions to determine which operations Hugo supports for a given resource. While Hugo classifies a variety of file types as image resources, its ability to process them or extract metadata varies by format.

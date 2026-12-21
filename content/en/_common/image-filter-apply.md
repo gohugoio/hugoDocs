@@ -1,5 +1,6 @@
 ---
-_comment: Do not remove front matter.
+params:
+  comment: Do not remove front matter.
 ---
 
 Applying the filter with the [`images.Filter`][] function:

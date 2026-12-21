@@ -1,5 +1,6 @@
 ---
-_comment: Do not remove front matter.
+params:
+  comment: Do not remove front matter.
 ---
 
 The `TZ` environment variable sets the time zone of the system running Hugo. This time zone affects:

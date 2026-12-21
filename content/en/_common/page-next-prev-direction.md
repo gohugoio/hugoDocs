@@ -1,5 +1,6 @@
 ---
-_comment: Do not remove front matter.
+params:
+  comment: Do not remove front matter.
 ---
 
 The _previous_ page is the page after the given page in this sort order, and the _next_ page is the page before it. For example, the _previous_ page has a higher weight than the given page, or an older date if the weights are equal. The method returns `nil` when there is no page to return, such as when the given page is the first or last page in the sort order.

@@ -1,5 +1,6 @@
 ---
-_comment: Do not remove front matter.
+params:
+  comment: Do not remove front matter.
 ---
 
 You often set stored values within a _shortcode_ template, a _partial_ template called by a _shortcode_ template, or a _render hook_ template. In all three cases, the stored values are indeterminate until Hugo renders the page content.
