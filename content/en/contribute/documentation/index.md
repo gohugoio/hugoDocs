@@ -572,6 +572,11 @@ Data types appear in the `returnType` front matter field, in parentheses at the 
 
 Use `float64` for every floating-point value, not `float` or `float32`, even if Hugo uses another floating-point type internally. Do not list `int` as an alternative to `float64`. Hugo converts an integer to a floating-point number where one is expected, as described on the [data types page][].
 
+Describe the data type that an argument is meant to accept, not every data type that Hugo converts to it. Do not say that an `int` argument accepts a `float64`, `string`, `bool`, or `nil`, even if Hugo converts the value without an error. Mention a failure only when readers are likely to make the mistake, such as passing a duration string like `"1h"` where a `time.Duration` value is expected.
+
+No → (`int`) The maximum number of entries to return. You can also pass a floating-point number without a fractional part, such as `2.0`.\
+Yes → (`int`) The maximum number of entries to return.
+
 ### Function and method pages
 
 Function and method pages are reference pages that describe Hugo's template functions and the methods available on Hugo's objects. They follow specific conventions for the front matter description and the page structure.
@@ -607,8 +612,8 @@ Yes → The `compare.Eq` function reports whether the first argument is equal to
 
 When naming a method, also name the type of the object on which it is called, wrapped in backticks. Write "object" after a Hugo type, such as `Page` or `Menu`, and "value" after a Go type, such as `time.Time` or `time.Duration`.
 
-No → The `Limit` method returns the given menu, limited to the first `N` entries.\
-Yes → The `Limit` method on a `Menu` object returns the given menu, limited to the first `N` entries.\
+No → The `Limit` method returns the given menu, limited to the specified number of entries.\
+Yes → The `Limit` method on a `Menu` object returns the given menu, limited to the specified number of entries.\
 Yes → The `Hours` method on a `time.Duration` value returns the given duration as a floating-point number of hours.
 
 This opening sentence typically overlaps with the front matter `description`. This is expected and intentional. Do not avoid or rephrase this overlap.
@@ -617,6 +622,12 @@ When prose names an argument placeholder taken verbatim from the function's sign
 
 No → If CONTROL is truthy the function returns ARG1, otherwise it returns ARG2.\
 Yes → If `CONTROL` is truthy the function returns `ARG1`, otherwise it returns `ARG2`.
+
+Name an argument placeholder for what it means. Use `LIMIT` for a maximum, and describe it as "the maximum number of" the items. Use `N` for an exact count, and describe it as "the number of" the items.
+
+No → `PAGES.Limit N` with the description "The number of pages to return."\
+Yes → `PAGES.Limit LIMIT` with the description "The maximum number of pages to return."\
+Yes → `collections.After N SLICE` with the description "The number of elements to skip."
 
 Describe the return value within `## Usage` when the front matter `description` and `returnType` are not sufficient, such as when the value depends on the arguments or the returned object has methods that the reader needs. Do not create a separate heading for the return value.
 
