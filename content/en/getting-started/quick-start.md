@@ -193,8 +193,8 @@ Hugo's [forum][] is an active community of users and developers who answer quest
 [Markdown]: https://daringfireball.net/projects/markdown
 [PowerShell]: https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows
 [are different applications]: https://learn.microsoft.com/en-us/powershell/scripting/whats-new/differences-from-windows-powershell?view=powershell-7.3
-[demonstration site]: https://ananke-theme.netlify.app/
-[documentation]: https://ananke-documentation.netlify.app/
+[demonstration site]: https://gohugo-ananke.github.io/documentation/
+[documentation]: https://gohugo-ananke.github.io/documentation/
 [draft, future, and expired content]: /getting-started/usage/#draft-future-and-expired-content
 [forum]: https://discourse.gohugo.io/
 [front matter]: /content-management/front-matter/
