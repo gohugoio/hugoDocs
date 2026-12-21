@@ -168,7 +168,7 @@ hugo server -D
 ```
 
 > [!TIP]
-> Now that you have the Ananke theme installed, check out their [documentation][] and [demonstration site][] to learn how to configure and customize it.
+> To learn how to configure and customize the Ananke theme, visit its [documentation][], which is also a demonstration of the theme.
 
 ## Publish the project
 
@@ -186,14 +186,13 @@ To learn how to _deploy_ your project, see the [host and deploy][] section.
 
 Hugo's [forum][] is an active community of users and developers who answer questions, share knowledge, and provide examples. A quick search of over 20,000 topics will often answer your question. Please be sure to read about [requesting help][] before asking your first question.
 
-[Ananke]: https://github.com/theNewDynamic/gohugo-theme-ananke
+[Ananke]: https://github.com/gohugo-ananke/ananke
 [Git submodule]: https://git-scm.com/book/en/v2/Git-Tools-Submodules
 [Install Git]: https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
 [Install Hugo]: /installation/
 [Markdown]: https://daringfireball.net/projects/markdown
 [PowerShell]: https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows
 [are different applications]: https://learn.microsoft.com/en-us/powershell/scripting/whats-new/differences-from-windows-powershell?view=powershell-7.3
-[demonstration site]: https://gohugo-ananke.github.io/documentation/
 [documentation]: https://gohugo-ananke.github.io/documentation/
 [draft, future, and expired content]: /getting-started/usage/#draft-future-and-expired-content
 [forum]: https://discourse.gohugo.io/
