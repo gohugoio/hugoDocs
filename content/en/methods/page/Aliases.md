@@ -78,39 +78,36 @@ To implement this, you must update your project configuration to:
 1. Configure the home page [outputs][] to include the `redirects` format in addition to `html`.
 
 {{< code-toggle file=hugo >}}
-baseURL = 'https://example.org/'
-disableAliases = true
-
-defaultContentLanguage         = 'en'
-defaultContentLanguageInSubdir = true
-
-[languages.en]
- locale      = 'en-US'
- direction = 'ltr'
- name      = 'English'
-  weight            = 1
-  title             = 'My Site in English'
-
-[languages.de]
- locale      = 'de-DE'
- direction = 'ltr'
- name      = 'Deutsch'
-  weight            = 2
-  title             = 'My Site in German'
-
-[mediaTypes]
-  [mediaTypes.'text/redirects']
-    delimiter = ''
-
-[outputFormats]
-  [outputFormats.redirects]
-    baseName    = '_redirects'
-    isPlainText = true
-    mediaType   = 'text/redirects'
-    root        = true
-
-[outputs]
-  home = ['html', 'redirects']
+baseURL: https://example.org/
+disableAliases: true
+defaultContentLanguage: en
+defaultContentLanguageInSubdir: true
+languages:
+  en:
+    locale: en-US
+    direction: ltr
+    name: English
+    weight: 1
+    title: My Site in English
+  de:
+    locale: de-DE
+    direction: ltr
+    name: Deutsch
+    weight: 2
+    title: My Site in German
+mediaTypes:
+  text/redirects:
+    delimiter: ""
+outputFormats:
+  redirects:
+    baseName: _redirects
+    isPlainText: true
+    mediaType: text/redirects
+    root: true
+outputs:
+  home:
+    - html
+    - redirects
 {{< /code-toggle >}}
 
 ### Template implementation

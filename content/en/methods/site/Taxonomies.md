@@ -33,9 +33,9 @@ For example, on a book review site you might create two taxonomies; one for genr
 With this project configuration:
 
 {{< code-toggle file=hugo >}}
-[taxonomies]
-genre = 'genres'
-author = 'authors'
+taxonomies:
+  genre: genres
+  author: authors
 {{< /code-toggle >}}
 
 And this content structure:
