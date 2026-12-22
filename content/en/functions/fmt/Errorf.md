@@ -11,7 +11,11 @@ params:
 
 ## Usage
 
-The `fmt.Errorf` function logs an ERROR from a template. The function formats `INPUT` according to `FORMAT`, writes the result to the ERROR log, and fails the build. The function returns an empty string.
+The `fmt.Errorf` function logs an ERROR from a template. The function formats `INPUT` according to `FORMAT`, writes the result to the ERROR log, stops execution of the current template and any calling templates, and fails the build.
+
+{{< new-in 0.173.0 >}}
+In earlier versions, the `fmt.Errorf` function returned an empty string, and execution of the template continued.
+{{< /new-in >}}
 
 {{% include "/_common/format-string.md" %}}
 

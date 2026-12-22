@@ -12,7 +12,7 @@ See [configure languages][].
 
 There are two ways to manage your content translations: by file name or by directory. Both assign a language to each page.
 
-Hugo relates the translations of a page to each other using the page's translation key. The translation key is the value of the [`translationKey`][] field in front matter if set, otherwise the [logical path](g) of the page. The logical path does not include the language, so pages with the same logical path in different languages are translations of each other. Give each translation the same logical path, and [localize its URL](#localizing-permalinks) with the `slug` field in front matter.
+Hugo identifies each page by its [logical path](g), which does not include the language. Pages with the same logical path in different languages are translations of each other. Give each translation the same logical path, and [localize its URL](#localizing-permalinks) with the `slug` field in front matter.
 
 ### Translation by file name
 
@@ -418,7 +418,6 @@ hugo new content content/de/post/test.md
 [`lang.Translate`]: /functions/lang/translate/
 [`slug`]: /content-management/urls/#slug
 [`time.Format`]: /functions/time/format/
-[`translationKey`]: /content-management/front-matter/#translationkey
 [`url`]: /content-management/urls/#url
 [`urls.AbsLangURL`]: /functions/urls/abslangurl/
 [`urls.RelLangURL`]: /functions/urls/rellangurl/
