@@ -3,7 +3,7 @@ params:
   comment: Do not remove front matter.
 ---
 
-Hugo determines the _next_ and _previous_ page from the page collection in its current order, without sorting it. The _previous_ page is the page after the given page in the collection, and the _next_ page is the page before it. The method returns `nil` when there is no page to return, such as when the given page is the first or last page in the collection, or is not in the collection.
+Hugo determines the _next_ and _previous_ page from the page collection in its current order, without sorting it. The _previous_ page is the page after the given page in the collection, and the _next_ page is the page before it. The method returns `nil` when there is no page to return, such as when the given page is the first or last page in the collection, is not in the collection, or is `nil`.
 
 Sort the page collection before calling the method. Consider a section with three regular pages, each with a different weight:
 
