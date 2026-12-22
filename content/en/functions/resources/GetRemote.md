@@ -195,7 +195,7 @@ Setting a timeout to prevent a slow server from stalling the build:
 {{ $resource := resources.GetRemote $url $opts }}
 ```
 
-[Content-Type]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type
+[Content-Type]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Type
 [`Data.Headers`]: /methods/resource/data/#headers
 [`Data`]: /methods/resource/data/
 [`Permalink`]: /methods/resource/permalink/
