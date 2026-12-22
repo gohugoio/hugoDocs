@@ -1,6 +1,6 @@
 ---
 title: Store
-description: Returns a persistent data structure for storing and manipulating keyed values, scoped to the current shortcode.
+description: Returns a persistent data structure for storing and manipulating keyed values, scoped to the given shortcode call.
 params:
   functions_and_methods:
     returnType: maps.Scratch
@@ -9,7 +9,7 @@ params:
 
 ## Usage
 
-The `Store` method on a `Shortcode` object returns a persistent data structure for storing and manipulating keyed values, scoped to the current shortcode. Use a different function or method to create a data structure with a different [scope](#scope).
+The `Store` method on a `Shortcode` object returns a persistent data structure for storing and manipulating keyed values, scoped to the given shortcode call. Each shortcode call has its own data structure, so values that you set in one call are not available in another call to the same shortcode. Use a different function or method to create a data structure with a different [scope](#scope).
 
 > [!NOTE]
 > With the introduction of the [`collections.NewScratch`][] function, and the ability to [assign values to template variables][] after initialization, the `Store` method within a shortcode is mostly obsolete.
