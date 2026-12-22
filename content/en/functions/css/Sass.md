@@ -307,8 +307,8 @@ In development, the template optimizes for debugging. Expanded CSS is easy to re
 In production, the template optimizes for delivery. Compressed CSS reduces the download size. The [`resources.Fingerprint`][] function adds a hash of the content to the file name, so browsers download the file again only when its content changes, and returns an [SRI][] hash that the `integrity` attribute uses to verify the file. In development, the template skips this step so the file name stays the same when you edit your Sass files.
 
 [Dart Sass]: https://sass-lang.com/dart-sass/
-[SCSS]: https://sass-lang.com/documentation/syntax#scss
-[SRI]: https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity
+[SCSS]: https://sass-lang.com/documentation/syntax/#scss
+[SRI]: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity
 [Snap package]: https://snapcraft.io/hugo
 [`assets`]: /configuration/caches/#assets
 [`css.Quoted`]: /functions/css/quoted/
@@ -320,7 +320,7 @@ In production, the template optimizes for delivery. Compressed CSS reduces the d
 [brew.sh]: https://brew.sh/
 [chocolatey.org]: https://community.chocolatey.org/packages/sass
 [hosting guides]: /host-and-deploy/deployment-methods/#push-to-a-git-repository
-[indented]: https://sass-lang.com/documentation/syntax#the-indented-syntax
+[indented]: https://sass-lang.com/documentation/syntax/#the-indented-syntax
 [prebuilt binaries]: https://github.com/sass/dart-sass/releases/latest
 [scoop.sh]: https://scoop.sh/#/apps?q=sass
 [snapcraft.io]: https://snapcraft.io/dart-sass

@@ -168,8 +168,8 @@ With a package manager, downgrading is easy only if a previous version is still 
 [CentOS]: https://www.centos.org/
 [Debian]: https://www.debian.org/
 [EndeavourOS]: https://endeavouros.com/
-[Exherbo]: https://www.exherbolinux.org/
-[Fedora]: https://getfedora.org/
+[Exherbo]: https://www.exherbo.org/
+[Fedora]: https://fedoraproject.org/
 [Funtoo]: https://www.funtoo.org/
 [Garuda Linux]: https://garudalinux.org/
 [GeckoLinux]: https://geckolinux.github.io/
@@ -181,8 +181,8 @@ With a package manager, downgrading is easy only if a previous version is still 
 [MX Linux]: https://mxlinux.org/
 [Manjaro]: https://manjaro.org/
 [NixOS]: https://nixos.org/
-[Pop!_OS]: https://pop.system76.com/
-[Red Hat Enterprise Linux]: https://www.redhat.com/
+[Pop!_OS]: https://system76.com/pop
+[Red Hat Enterprise Linux]: https://www.redhat.com/en
 [Snap]: https://snapcraft.io/
 [Solus]: https://getsol.us/
 [Ubuntu]: https://ubuntu.com/
@@ -190,6 +190,6 @@ With a package manager, downgrading is easy only if a previous version is still 
 [Zorin OS]: https://zorin.com/os/
 [elementary OS]: https://elementary.io/
 [latest release]: https://github.com/gohugoio/hugo/releases/latest
-[most distributions]: https://snapcraft.io/docs/installing-snapd
+[most distributions]: https://snapcraft.io/docs/installing-snapd/
 [openSUSE]: https://www.opensuse.org/
-[strictly confined]: https://snapcraft.io/docs/snap-confinement
+[strictly confined]: https://snapcraft.io/docs/snap-confinement/

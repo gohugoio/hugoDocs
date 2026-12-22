@@ -175,7 +175,7 @@ warning = 'Warning'
 [GitHub]: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts
 [Markdown attributes]: /content-management/markdown-attributes/
 [Markdown render hook]: /render-hooks/introduction/
-[Obsidian]: https://help.obsidian.md/Editing+and+formatting/Callouts
+[Obsidian]: https://obsidian.md/help/Editing+and+formatting/Callouts
 [Typora]: https://support.typora.io/Markdown-Reference/#callouts--github-style-alerts
 [`RenderShortcodes`]: /methods/page/rendershortcodes/
 [`text.Position`]: /quick-reference/data-types/#source-position

@@ -100,7 +100,7 @@ The rendered output:
 </dl>
 ```
 
-[OpenAPI Description]: https://swagger.io/specification/#openapi-description
-[OpenAPI Document]: https://swagger.io/specification/#openapi-document
+[OpenAPI Description]: https://swagger.io/specification/#introduction
+[OpenAPI Document]: https://swagger.io/specification/#introduction
 [`getkin/kin-openapi`]: https://pkg.go.dev/github.com/getkin/kin-openapi/openapi3
 [`resources.GetRemote`]: /functions/resources/getremote/
