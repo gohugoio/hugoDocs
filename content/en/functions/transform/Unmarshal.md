@@ -380,7 +380,7 @@ Hugo renders this to:
 </ul>
 ```
 
-[Content-Type]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type
+[Content-Type]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Type
 [`cast.ToFloat`]: /functions/cast/tofloat/
 [`cast.ToInt`]: /functions/cast/toint/
 [`collections.Index`]: /functions/collections/indexfunction/
