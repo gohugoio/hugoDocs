@@ -85,7 +85,7 @@ For example, this shortcode composes a page from multiple content files, while p
 {{ end }}
 ```
 
-Call the shortcode in your Markdown using the [Markdown notation][]:
+Call the shortcode in your Markdown using [pre-render notation][]:
 
 ```md {file="content/posts/post-1.md"}
 {{%/* include "/posts/post-2" */%}}
@@ -99,7 +99,7 @@ Any render hook triggered while rendering the content of `/posts/post-2` receive
 Use `PageInner` to resolve links and [page resources](g) relative to the nested page. When there is no nested page, `PageInner` returns the same value as `Page`. For example, Hugo's [embedded link render hook][] and [embedded image render hook][] use `PageInner` to resolve Markdown link and image destinations.
 
 > [!NOTE]
-> `PageInner` differs from `Page` only when a shortcode calls the `RenderShortcodes` method, and you call that shortcode using the Markdown notation.
+> `PageInner` differs from `Page` only when a shortcode calls the `RenderShortcodes` method, and you call that shortcode using pre-render notation.
 
 [Blockquotes]: /render-hooks/blockquotes/
 [Code blocks]: /render-hooks/code-blocks/
@@ -107,11 +107,11 @@ Use `PageInner` to resolve links and [page resources](g) relative to the nested 
 [Headings]: /render-hooks/headings/
 [Images]: /render-hooks/images/
 [Links]: /render-hooks/links/
-[Markdown notation]: /content-management/shortcodes/#notation
 [Passthrough elements]: /render-hooks/passthrough/
 [Tables]: /render-hooks/tables/
 [`RenderShortcodes`]: /methods/page/rendershortcodes/
 [content formats]: /content-management/formats/
 [embedded image render hook]: <{{% eturl render-image %}}>
 [embedded link render hook]: <{{% eturl render-link %}}>
+[pre-render notation]: /content-management/shortcodes/#pre-render-notation
 [template lookup order]: /templates/lookup-order/

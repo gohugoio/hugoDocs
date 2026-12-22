@@ -74,7 +74,7 @@ You can use the [`markdownify`][] function instead of the `RenderString` method,
 
 ## Alternative notation
 
-Instead of calling the shortcode with the `{{</* */>}}` notation, use the `{{%/* */%}}` notation:
+Instead of calling the shortcode using [post-render notation][], call it using [pre-render notation][]:
 
 ```md {file="content/services.md"}
 {{%/* card title="Product Design" */%}}
@@ -82,7 +82,7 @@ We design the **best** widgets in the world.
 {{%/* /card */%}}
 ```
 
-When you use the `{{%/* */%}}` notation, Hugo renders the entire shortcode as Markdown, requiring the following changes.
+With pre-render notation, the Markdown renderer processes the entire output of the shortcode, requiring the following changes.
 
 First, configure the renderer to allow raw HTML within Markdown:
 
@@ -127,14 +127,15 @@ The difference between this and the previous example is subtle but required. Not
 ```
 
 > [!NOTE]
-> Don't process the `Inner` value with `RenderString` or `markdownify` when using [Markdown notation][] to call the shortcode.
+> Don't process the `Inner` value with `RenderString` or `markdownify` when using pre-render notation to call the shortcode.
 
 [CommonMark]: https://spec.commonmark.org/current/
-[Markdown notation]: /content-management/shortcodes/#notation
 [`RenderString`]: /methods/page/renderstring/
 [`markdownify`]: /functions/transform/markdownify/
 [`strings.TrimSpace`]: /functions/strings/trimspace/
 [details]: /methods/page/renderstring/
 [indentation]: https://spec.commonmark.org/current/#indented-code-blocks
+[post-render notation]: /content-management/shortcodes/#post-render-notation
+[pre-render notation]: /content-management/shortcodes/#pre-render-notation
 [raw HTML blocks]: https://spec.commonmark.org/current/#html-blocks
 [security model]: /about/security/

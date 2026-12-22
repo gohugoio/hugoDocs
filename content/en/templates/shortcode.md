@@ -52,7 +52,7 @@ Hugo selects _shortcode_ templates using the [template lookup order][], based on
 
 When rendering a page in an output format other than `html`, such as `rss`, Hugo uses a shortcode template for that output format if one exists, such as `layouts/_shortcodes/example.rss.xml`. Otherwise, Hugo uses the `html` template, such as `layouts/_shortcodes/example.html`.
 
-To render a shortcode template with a plain text media type, such as `layouts/_shortcodes/example.txt`, in HTML output, call it using [Markdown notation][], such as `{{%/* example */%}}`. Hugo does not use these templates for shortcodes called using standard notation.
+To render a shortcode template with a plain text media type, such as `layouts/_shortcodes/example.txt`, in HTML output, call it using [pre-render notation][], such as `{{%/* example */%}}`. Hugo does not use these templates for shortcodes called using post-render notation.
 
 ## Methods
 
@@ -234,7 +234,7 @@ This is a **bold** word, and this is an _emphasized_ word.
 </div>
 ```
 
-The preceding example called the shortcode using [standard notation][], requiring us to process the inner content with the [`RenderString`][] method to convert the Markdown to HTML. This conversion is unnecessary when calling a shortcode using [Markdown notation][].
+The preceding example called the shortcode using [post-render notation][], requiring us to process the inner content with the [`RenderString`][] method to convert the Markdown to HTML. This conversion is unnecessary when calling a shortcode using pre-render notation.
 
 ### Nesting
 
@@ -281,13 +281,13 @@ This will output the following HTML. Note how the first two `img` shortcodes inh
 
 ### Rendering order
 
-The [notation][] used to call a shortcode determines when it executes relative to Markdown rendering:
+The [notation][] used to call a shortcode determines when it executes relative to rendering the page content:
 
-1. Shortcodes called using [Markdown notation][] execute before the Markdown renderer, in document order.
-1. The Markdown renderer runs.
-1. Shortcodes called using [standard notation][] execute after the Markdown renderer, in document order.
+1. Shortcodes called using pre-render notation execute, in document order.
+1. The content renderer converts the page content to HTML.
+1. Shortcodes called using post-render notation execute, in document order.
 
-This means a shortcode called using standard notation that appears earlier in the document still executes after a shortcode called using Markdown notation that appears later.
+This means a shortcode called using post-render notation that appears earlier in the document still executes after a shortcode called using pre-render notation that appears later.
 
 Within each phase, shortcodes at the same nesting level execute in document order, top to bottom. When shortcodes are nested, Hugo renders them from the inside out: each nested shortcode executes before its parent. The parent receives the fully rendered output of all nested shortcodes as its [`Inner`][] content.
 
@@ -331,7 +331,6 @@ You can use the `HasShortcode` method in your _base_ template to conditionally l
 ```
 
 [GitHub]: https://github.com/gohugoio/hugo/tree/master/tpl/tplimpl/embedded/templates/_shortcodes
-[Markdown notation]: /content-management/shortcodes/#notation
 [`Get`]: /methods/shortcode/get/
 [`HasShortcode`]: /methods/page/hasshortcode/
 [`Inner`]: /methods/shortcode/inner/
@@ -349,7 +348,8 @@ You can use the `HasShortcode` method in your _base_ template to conditionally l
 [introduction to templating]: /templates/introduction/
 [named or positional]: /content-management/shortcodes/#arguments
 [notation]: /content-management/shortcodes/#notation
+[post-render notation]: /content-management/shortcodes/#post-render-notation
+[pre-render notation]: /content-management/shortcodes/#pre-render-notation
 [shortcodes]: /content-management/shortcodes/
-[standard notation]: /content-management/shortcodes/#notation
 [template lookup order]: /templates/lookup-order/
 [whitespace]: /templates/introduction/#whitespace

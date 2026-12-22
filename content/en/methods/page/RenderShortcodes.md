@@ -31,18 +31,11 @@ Then call the shortcode in your Markdown:
 {{%/* include "/snippets/leadership" */%}}
 ```
 
+Call the shortcode using [pre-render notation][], as shown above. The `RenderShortcodes` method returns Markdown, which the content renderer converts to HTML only when you call the shortcode using pre-render notation.
+
 Each of the included Markdown files can contain calls to other shortcodes.
 
 To render the shortcodes in a named scope, call [`Markup.RenderShortcodes`][] on a `Page` object.
-
-## Shortcode notation
-
-In the example above it's important to understand the difference between the two delimiters used when calling a shortcode:
-
-- `{{</* myshortcode */>}}` tells Hugo that the rendered shortcode does not need further processing. For example, the shortcode content is HTML.
-- `{{%/* myshortcode */%}}` tells Hugo that the rendered shortcode needs further processing. For example, the shortcode content is Markdown.
-
-Use the latter for the "include" shortcode described above.
 
 ## Further explanation
 
@@ -87,3 +80,4 @@ WARN .RenderShortcodes detected inside HTML block in "/content/mypost.md"; this 
 The above warning can be turned off is this is what you really want.
 
 [`Markup.RenderShortcodes`]: /methods/page/markup/#rendershortcodes
+[pre-render notation]: /content-management/shortcodes/#pre-render-notation

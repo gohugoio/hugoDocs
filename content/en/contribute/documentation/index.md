@@ -98,7 +98,7 @@ Adhere to these Markdown conventions:
   This is a link to a [fragment](#fragment).
   ```
 
-- Use inline links within the inner content of shortcodes called with the `{{</* */>}}` notation, such as `deprecated-in` and `new-in`. The inner content is rendered separately, so link reference definitions elsewhere on the page are not available to it.
+- Use inline links within the inner content of shortcodes such as `deprecated-in` and `new-in`, which you call using post-render notation. The inner content is rendered separately, so link reference definitions elsewhere on the page are not available to it.
 
 - Use [fenced code blocks][] instead of [indented code blocks][].
 - Use hyphens, not asterisks, for unordered [list items][].
@@ -231,6 +231,7 @@ Link to glossary terms as described in [links](#links), and use terms consistent
 - "multihost" (one word) and "single-host" (hyphenated), both lowercase, as in "a multihost project" or "a single-host project." Do not write "multilingual multihost," because every multihost project is multilingual. Write "multilingual single-host" only when the statement does not apply to a project with one language.
 - "Node.js" (first mention per page), "Node" (subsequent mentions), "node" (for the executable), "npm" (always lowercase)
 - "open source" (noun), "open-source" (adjective)
+- "[post-render notation](g)" (for calls such as `{{</* foo */>}}`) and "[pre-render notation](g)" (for calls such as `{{%/* foo */%}}`)
 - "print" (to write a value to the output, such as with an action like `{{ .Title }}`)
 - "render" (to convert a template, page, or Markdown to output)
 - "server side" (noun), "server-side" (adjective)
@@ -1219,7 +1220,7 @@ Use the `glossary-term` shortcode to insert the definition of the given glossary
 
 ### include
 
-Use the `include` shortcode to include content from another page. Call this shortcode using the `{{%/* */%}}` notation.
+Use the `include` shortcode to include content from another page. Call this shortcode using pre-render notation, with the `{{%/* */%}}` delimiters.
 
 ```md {file="content/example.md"}
 {{%/* include "/_common/content-format-table.md" */%}}

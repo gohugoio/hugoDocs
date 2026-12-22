@@ -52,7 +52,7 @@ When I paginate a list page, why is the page collection not filtered as specifie
 : You probably call the [`Paginate`][] or [`Paginator`][] method more than once on the same page. Call the method once, as described in [pagination][].
 
 Why are there two ways to call a shortcode?
-: Use the `{{%/* shortcode */%}}` notation if the _shortcode_ template, or the content between the opening and closing shortcode tags, contains Markdown. Otherwise, use the `{{</* shortcode */>}}` notation, as described in [shortcode notation][].
+: The notation determines when Hugo executes the shortcode. Use pre-render notation, such as `{{%/* foo */%}}`, if the _shortcode_ template, or the content between the opening and closing shortcode tags, contains markup that the content renderer must process, such as Markdown. Otherwise, use post-render notation, such as `{{</* foo */>}}`, as described in [shortcode notation][].
 
 Can I use environment variables to control configuration?
 : Yes. You can set any configuration value with [environment variables][].

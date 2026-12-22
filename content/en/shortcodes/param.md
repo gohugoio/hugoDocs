@@ -8,7 +8,7 @@ description: Insert a parameter from front matter or your project configuration 
 
 The `param` shortcode inserts the value of the given parameter from front matter, falling back to the site parameter with the same name. Hugo fails the build if the parameter does not exist.
 
-Call this shortcode using the `{{%/* */%}}` notation.
+Call this shortcode using [pre-render notation][], with the `{{%/* */%}}` delimiters.
 
 > [!TIP]
 > To override Hugo's embedded `param` shortcode, copy the [source code][] to a file with the same name in the `layouts/_shortcodes` directory.
@@ -60,4 +60,5 @@ Hugo renders this to:
 <p>We found a red shirt.</p>
 ```
 
+[pre-render notation]: /content-management/shortcodes/#pre-render-notation
 [source code]: <{{% eturl param %}}>

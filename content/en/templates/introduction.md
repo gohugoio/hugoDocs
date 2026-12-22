@@ -142,7 +142,7 @@ Whitespace in HTML output is usually harmless, but it can change the result in t
 
 - Between inline elements such as `a` and `span`, whitespace renders as a visible space.
 - Within a `pre` element, the browser preserves whitespace.
-- In a _shortcode_ template called with [Markdown notation][], Hugo renders the output as Markdown. A line indented by four or more spaces can become a code block, and a blank line ends an HTML block.
+- In a _shortcode_ template called with [pre-render notation][], the content renderer processes the output. In Markdown content, a line indented by four or more spaces can become a code block, and a blank line ends an HTML block.
 
 ### Quote characters
 
@@ -569,7 +569,6 @@ In the template example above, each of the keys is a valid identifier. For examp
 {{ index .Params "key-with-hyphens" }} → must use index function
 ```
 
-[Markdown notation]: /content-management/shortcodes/#notation
 [`Date`]: /methods/page/date/
 [`Page`]: /methods/page/
 [`Site`]: /methods/site/
@@ -600,5 +599,6 @@ In the template example above, each of the keys is a valid identifier. For examp
 [params_page]: /methods/page/params/
 [params_site]: /methods/site/params/
 [partial templates]: /templates/types/#partial
+[pre-render notation]: /content-management/shortcodes/#pre-render-notation
 [site_function]: /functions/global/site/
 [title_site]: /methods/site/title/

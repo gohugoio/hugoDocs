@@ -28,7 +28,7 @@ To set the `id` attribute of a heading yourself, add a [Markdown attribute](g) t
 
 The `Fragments` object describes the page content rendered in the default scope. To get the fragments of content rendered in a named scope, use the [`Markup.Fragments`][] method on a `Page` object.
 
-You can safely use the `Fragments` method within a render hook, even for the current page. Within a _shortcode_ template, use the `Fragments` method only if you call the shortcode using [standard notation][]. If you call the shortcode using [Markdown notation][], Hugo includes the rendered shortcode when it creates the `Fragments` object, resulting in a circular loop.
+You can safely use the `Fragments` method within a render hook, even for the current page. Within a _shortcode_ template, use the `Fragments` method only if you call the shortcode using [post-render notation][]. If you call the shortcode using [pre-render notation][], Hugo includes the rendered shortcode when it creates the `Fragments` object, resulting in a circular loop.
 
 Use these methods on the `Fragments` object:
 
@@ -157,12 +157,12 @@ Logging a warning for each link to a fragment that does not exist on the same pa
 ```
 
 [ATX]: https://spec.commonmark.org/current/#atx-headings
-[Markdown notation]: /content-management/shortcodes/#markdown-notation
 [`Markup.Fragments`]: /methods/page/markup/#fragments
 [`TableOfContents`]: /methods/page/tableofcontents/
 [`parser.autoDefinitionTermID`]: /configuration/markup/#parserautodefinitiontermid
 [`parser.autoHeadingID`]: /configuration/markup/#parserautoheadingid
 [`safe.HTML`]: /functions/safe/html/
+[post-render notation]: /content-management/shortcodes/#post-render-notation
+[pre-render notation]: /content-management/shortcodes/#pre-render-notation
 [setext]: https://spec.commonmark.org/current/#setext-headings
-[standard notation]: /content-management/shortcodes/#standard-notation
 [table of contents settings]: /configuration/markup/#table-of-contents
