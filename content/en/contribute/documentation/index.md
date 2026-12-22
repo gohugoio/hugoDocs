@@ -1040,6 +1040,17 @@ draft = false
 {{</* /code-toggle */>}}
 ```
 
+Place custom fields under the [`params`][] key, including taxonomy fields such as `tags`. Hugo also accepts custom fields at the top level of front matter, but do not show them there. At the top level, use only predefined fields. For example:
+
+```md {file="content/example.md"}
+{{</* code-toggle file=content/books/book-1.md fm=true */>}}
+title = 'Book 1'
+[params]
+author = 'John Smith'
+tags = ['fiction']
+{{</* /code-toggle */>}}
+```
+
 ## Callouts
 
 Use callouts, also known as admonitions, to visually emphasize important information.
@@ -1286,6 +1297,7 @@ Step 9
 [Markdown attributes]: /content-management/markdown-attributes/
 [`aliases`]: /content-management/front-matter/#aliases
 [`layout`]: /content-management/front-matter/#layout
+[`params`]: /content-management/front-matter/#parameters
 [collapsed link references]: https://discourse.gohugo.io/t/55714
 [data types page]: /quick-reference/data-types/#scalars
 [developer documentation style guide]: https://developers.google.com/style
