@@ -192,7 +192,7 @@ Hugo's [forum][] is an active community of users and developers who answer quest
 [Install Hugo]: /installation/
 [Markdown]: https://daringfireball.net/projects/markdown
 [PowerShell]: https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows
-[are different applications]: https://learn.microsoft.com/en-us/powershell/scripting/whats-new/differences-from-windows-powershell?view=powershell-7.3
+[are different applications]: https://learn.microsoft.com/en-us/powershell/scripting/whats-new/differences-from-windows-powershell?view=powershell-7.6
 [documentation]: https://gohugo-ananke.github.io/documentation/
 [draft, future, and expired content]: /getting-started/usage/#draft-future-and-expired-content
 [forum]: https://discourse.gohugo.io/
