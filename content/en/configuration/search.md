@@ -31,10 +31,18 @@ This is the default configuration:
 : (`slice`) A slice of [page matchers](#page-matchers) that select the pages to omit from the index. Exclusions take precedence over `includes`.
 
 `facets`
-: (`[]string`) A slice of taxonomy or page parameter names whose values you can use to filter search results.
+: (`[]string`) A slice of [predefined front matter fields][] or [custom page parameters][] whose values you can use to filter search results.
+
+  {{< new-in 0.173.0 >}}
+  Use the `params` prefix to identify a page parameter in the `facets` setting.
+  {{< /new-in >}}
+
+  To filter by a page parameter, include the `params` prefix, such as `params.tags`. To filter by a nested page parameter, use dot notation, such as `params.book.genres`.
 
 `fields`
-: (`map`) A map of the page fields to index, where each key is a field name, and each value is a weight that determines how much a match in that field contributes to the ranking of a search result. Use these built-in field names, or the name of a page parameter:
+: (`map`) A map of built-in fields or custom page parameters to index, where each value is a weight that determines how much a match in that field contributes to the ranking of a search result.
+
+  These are the built-in fields:
 
   - `content`
   - `description`
@@ -46,21 +54,30 @@ This is the default configuration:
 
   Hugo indexes the `linktitle` field only when the page's link title differs from its title.
 
-  To index a page parameter, use its name without the `params` prefix, such as `author` for a parameter defined as `params.author` in front matter. Hugo does not index a parameter whose value is a map, or a parameter nested within a map, such as `params.book.isbn`.
+  {{< new-in 0.173.0 >}}
+  Use the `params` prefix to identify a page parameter in the `fields` setting.
+  {{< /new-in >}}
+
+  To index a page parameter, include the `params` prefix, such as `params.tags`. To index a nested page parameter, use dot notation, such as `params.book.genres`.
+
+  In the `fields` map, you can write the name as nested keys, so a `tags` key under a `params` key identifies the same page parameter as `params.tags`.
+
+  Hugo does not index a parameter whose value is a map.
 
   Each weight is a positive number, and does not need to be an integer. A match in a field with a higher weight raises the ranking of a search result more than a match in a field with a lower weight. Only the ratios between the weights affect the ranking, so multiplying every weight by the same number does not change the ranking. Hugo omits a field with a weight of `0` or less from the index.
 
-  A value you set for `fields` replaces the default value, so include each field that you want to index. If a [module](g) sets `fields` and your project does not, Hugo uses the value from the module. This configuration indexes a custom `author` page parameter in addition to the default fields:
+  A value you set for `fields` replaces the default value, so include each field that you want to index. If a [module](g) sets `fields` and your project does not, Hugo uses the value from the module. This configuration indexes the `params.tags` page parameter in addition to the default fields:
 
   {{< code-toggle file=hugo >}}
   [search.fields]
-  author = 2
   content = 1
   description = 2
   headings = 3
   keywords = 3
   summary = 2
   title = 5
+  [search.fields.params]
+  tags = 2
   {{< /code-toggle >}}
 
   The `headings` field contains the link titles of the page's ancestor sections. When you index the `content` field or enable the `fragments` setting, it also contains the page's headings. If you omit the `headings` field or set its weight to `0`, Hugo does not index the link titles of the page's ancestor sections. When you also index the `content` field, Hugo indexes the page's headings as part of the `content` field.
@@ -138,5 +155,7 @@ kind = 'page'
 [`SearchClient`]: /methods/site/searchclient/
 [`cleanDestinationDir`]: /configuration/build/#clean-destination-directory
 [`parser.autoDefinitionTermID`]: /configuration/markup/#parserautodefinitiontermid
+[custom page parameters]: /content-management/front-matter/#parameters
 [localized settings]: /configuration/languages/#localized-settings
+[predefined front matter fields]: /content-management/front-matter/#fields
 [search metadata build hook]: /build-hooks/search-meta/
