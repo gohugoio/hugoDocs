@@ -122,6 +122,8 @@ slug = 'música'
 
 Hugo publishes the Portuguese term page to `/pt/tags/música/`, and links it to the English term page as a translation.
 
+The term in front matter is the same in every language, so use the [`GetTerms`][] method to display the translated title of each term page instead of printing the term from front matter.
+
 To validate the terms in every taxonomy, create a partial template that throws an error when a term contains characters other than those listed above:
 
 ```go-html-template {file="layouts/_partials/validate-terms.html" copy=true}
@@ -230,5 +232,6 @@ Or create a _term_ template specific to the `authors` taxonomy:
 In the example above we display the author including their affiliation and portrait, then a list of associated content.
 
 [URL path]: /content-management/organization/#url-paths
+[`GetTerms`]: /methods/page/getterms/
 [`slug`]: /content-management/urls/#slug
 [configure taxonomies]: /configuration/taxonomies/
