@@ -1164,13 +1164,13 @@ title = 'My Site'
 
 ### deprecated-in
 
-Use the `deprecated-in` shortcode to indicate that a feature is deprecated:
+Use the `deprecated-in` shortcode to indicate that a feature is deprecated. To render a badge, use a [self-closing](g) shortcode call:
 
 ```md {file="content/example.md"}
 {{</* deprecated-in 0.144.0 /*/>}}
 ```
 
-You can also include details:
+To render a callout instead, include details between the opening and closing tags:
 
 ```md {file="content/example.md"}
 {{</* deprecated-in 0.144.0 */>}}
@@ -1218,13 +1218,13 @@ Follow the [shared content](#shared-content) guidelines to decide when and how t
 
 ### new-in
 
-Use the `new-in` shortcode to indicate a new feature:
+Use the `new-in` shortcode to indicate a new feature. To render a badge, use a [self-closing](g) shortcode call:
 
 ```md {file="content/example.md"}
 {{</* new-in 0.144.0 /*/>}}
 ```
 
-You can also include details:
+To render a callout instead, include details between the opening and closing tags:
 
 ```md {file="content/example.md"}
 {{</* new-in 0.144.0 */>}}

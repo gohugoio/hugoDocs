@@ -109,6 +109,13 @@ Or use the self-closing syntax with a trailing slash to pass the text as an argu
 {{</* qr text=https://gohugo.io /*/>}}
 ```
 
+A self-closing shortcode call ends with a slash before the closing delimiter, instead of a closing tag. Whether you can call a shortcode this way depends on its _shortcode_ template:
+
+- If the template calls the [`Inner`][] or [`InnerDeindent`][] method, close or self-close each call. Otherwise, the build fails.
+- If the template calls neither method, do not close or self-close the call. Otherwise, the build fails.
+
+This does not apply to an [inline](#inline) shortcode. After you define an inline shortcode, you can call it again with or without the slash.
+
 Refer to each shortcode's documentation for specific usage instructions and available arguments.
 
 ### Arguments
@@ -222,6 +229,8 @@ Shortcodes (excluding [inline](#inline) shortcodes) can be nested, creating pare
 
 The shortcode templates section provides detailed explanations and examples of [nesting][] and [rendering order][].
 
+[`InnerDeindent`]: /methods/shortcode/innerdeindent/
+[`Inner`]: /methods/shortcode/inner/
 [`TableOfContents`]: /methods/page/tableofcontents/
 [`details`]: /shortcodes/details/
 [`figure`]: /shortcodes/figure/
