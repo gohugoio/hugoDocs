@@ -127,7 +127,7 @@ disableAliases = true
   threshold    = 80
   toLower      = true
   [[related.indices]]
-    name   = 'topics'
+    name   = 'params.topics'
     weight = 1
 
 [search]

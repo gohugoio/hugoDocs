@@ -56,7 +56,7 @@ threshold    = 20
 includeNewer = true
 toLower      = false
 [[related.indices]]
-name        = 'fragmentrefs'
+name        = 'params.fragmentrefs'
 type        = 'fragments'
 applyFilter = true
 weight      = 80

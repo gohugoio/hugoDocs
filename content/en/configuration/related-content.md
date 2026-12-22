@@ -43,7 +43,15 @@ Use the `indices` key to define a slice of indices. The default indices include 
 : (`int`) When [`tokenize`](#tokenize) is `true`, the minimum token length in Unicode [code points](g). Use this to exclude short words such as `a`, `in`, and `the`, regardless of their frequency. This setting is applied before [`cardinalityThreshold`](#cardinalitythreshold), so excluded tokens never enter the index. Default is `0`, meaning no minimum.
 
 `name`
-: (`string`) The index name, which is also the name of the front matter field or page parameter to index, such as `author`, `tags`, `keywords`, or `date`. The value of the field or parameter must be a string, a slice of strings, or a date. Any other data type, such as an integer, causes the build to fail.
+: (`string`) The index name, which identifies the [predefined front matter field][] or [custom page parameter][] to index, such as `keywords`, `date`, or `params.tags`. The value of the field or parameter must be a string, a slice of strings, or a date. Any other data type, such as an integer, causes the build to fail.
+
+  {{< new-in 0.173.0 >}}
+  Use the `params` prefix to identify a page parameter in the `name` setting.
+  {{< /new-in >}}
+
+  To index a page parameter, include the `params` prefix, such as `params.tags`. To index a nested page parameter, use dot notation, such as `params.book.genres`.
+
+  For an index of type `fragments`, the name is optional, because the index includes the fragment identifiers of each page whether or not you set a name. To also relate a page to headings on other pages, set the name to a page parameter, such as `params.fragmentrefs`, and set the value of that parameter in front matter to a slice of fragment identifiers, such as `[install-hugo]`.
 
 `pattern`
 : (`string`) The [layout string][] that Hugo uses to format each date before indexing it. This setting applies only to indices of dates. Pages whose dates produce the same string match. For example, with `2006`, pages from the same year match, and with `200601`, pages from the same year and month match. Default is `2006`.
@@ -62,7 +70,7 @@ Use the `indices` key to define a slice of indices. The default indices include 
 : (`bool`) Whether to convert the indexed values and the search keywords of the index to lowercase, so that matches are not case-sensitive. If the top-level [`toLower`](#tolower) setting is `true`, Hugo ignores this setting. Default is `false`.
 
 `type`
-: (`string`) The type of index. A `basic` index indexes the value of the field or parameter named by [`name`](#name). A `fragments` index also indexes the [fragment](g) identifiers of each page, such as the identifiers of its headings, so that you can [find content related by heading][]. One of `basic` or `fragments`. Default is `basic`.
+: (`string`) The type of index. A `basic` index indexes the value of the field or parameter identified by [`name`](#name). A `fragments` index also indexes the [fragment](g) identifiers of each page, such as the identifiers of its headings, so that you can [find content related by heading][]. One of `basic` or `fragments`. Default is `basic`.
 
 `weight`
 : (`int`) The importance of the index relative to the other indices. Hugo ignores an index with a weight of `0`. Test different values to see what fits your content best. Default is `0`.
@@ -101,10 +109,10 @@ includeNewer = true
 threshold = 80
 toLower = true
 [[related.indices]]
-name = 'authors'
+name = 'params.authors'
 weight = 2
 [[related.indices]]
-name = 'genres'
+name = 'params.genres'
 weight = 1
 {{< /code-toggle >}}
 
@@ -145,7 +153,9 @@ With `tokenize` set to `true`, Hugo splits each page title on whitespace and ind
 
 [`HeadingsFiltered`]: /methods/page/headingsfiltered/
 [`Pages.Related`]: /methods/pages/related/
+[custom page parameter]: /content-management/front-matter/#parameters
 [description list terms]: /configuration/markup/#parserautodefinitiontermid
 [find content related by heading]: /content-management/related-content/#index-content-headings
 [layout string]: /functions/time/format/#layout-string
 [localized settings]: /configuration/languages/#localized-settings
+[predefined front matter field]: /content-management/front-matter/#fields
