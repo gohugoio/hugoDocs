@@ -79,7 +79,6 @@ The `resources.GetRemote` function accepts an options map.
 : (`string`) The action to perform on the requested resource, typically one of `GET`, `POST`, or `HEAD`. Default is `GET`. By default, Hugo allows only the `GET` and `POST` methods. To use another method, add it to the [`security.http.methods`][] setting in your project configuration.
 
 `responseHeaders`
-: {{< new-in 0.143.0 />}}
 : (`[]string`) The headers to extract from the server's response, accessible through the resource's [`Data.Headers`][] method. Header name matching is case-insensitive.
 
 `timeout`
