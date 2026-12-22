@@ -118,22 +118,22 @@ To serve a custom 404 page, consult the official documentation for your storage 
 [Amazon CloudFront custom error responses]: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/GeneratingCustomErrorResponses.html
 [Amazon S3 custom error document]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/CustomErrorDocSupport.html
 [Amazon S3]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html
-[Application Default Credentials]: https://cloud.google.com/docs/authentication/application-default-credentials
+[Application Default Credentials]: https://docs.cloud.google.com/docs/authentication/application-default-credentials
 [Azure Blob Storage error document]: https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blob-static-website-how-to#enable-static-website-hosting
 [Azure Blob Storage]: https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blob-static-website
-[Azure CLI]: https://learn.microsoft.com/en-us/cli/azure/install-azure-cli
+[Azure CLI]: https://learn.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest
 [Azure credential chains]: https://learn.microsoft.com/en-us/azure/developer/go/sdk/authentication/credential-chains
 [Configure deployment]: /configuration/deployment/
-[Google Cloud CLI]: https://cloud.google.com/sdk/docs/install
-[Google Cloud Storage error page]: https://cloud.google.com/storage/docs/static-website#error-page
-[Google Cloud Storage]: https://cloud.google.com/storage/docs/hosting-static-website
+[Google Cloud CLI]: https://docs.cloud.google.com/sdk/docs/install-sdk
+[Google Cloud Storage error page]: https://docs.cloud.google.com/storage/docs/static-website#error-page
+[Google Cloud Storage]: https://docs.cloud.google.com/storage/docs/hosting-static-website
 [SignInLocalDevelopmentAccess]: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/SignInLocalDevelopmentAccess.html
 [Storage Blob Data Contributor]: https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/storage#storage-blob-data-contributor
 [`.well-known`]: https://www.rfc-editor.org/info/rfc8615/
 [`aws login`]: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html
-[`az login`]: https://learn.microsoft.com/en-us/cli/azure/authenticate-azure-cli
+[`az login`]: https://learn.microsoft.com/en-us/cli/azure/authenticate-azure-cli?view=azure-cli-latest
 [`baseURL`]: /configuration/all/#baseurl
-[`gcloud auth application-default login`]: https://cloud.google.com/sdk/gcloud/reference/auth/application-default/login
+[`gcloud auth application-default login`]: https://docs.cloud.google.com/sdk/gcloud/reference/auth/application-default/login
 [`hugo deploy`]: /commands/hugo_deploy/
 [configure build]: /configuration/build/
 [configure file caches]: /configuration/caches/

@@ -54,5 +54,5 @@ WARN  npm dependencies are out of sync, please run "hugo mod npm pack" (you may 
 This ensures you don't forget to re-run `hugo mod npm pack` after updating module versions.
 
 [`hugo mod npm pack`]: /commands/hugo_mod_npm_pack/
-[npm workspace]: https://docs.npmjs.com/cli/using-npm/workspaces
+[npm workspace]: https://docs.npmjs.com/cli/using-npm/workspaces/
 [v0.159.0]: https://github.com/gohugoio/hugo/releases/tag/v0.159.0

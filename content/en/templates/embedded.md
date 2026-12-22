@@ -304,7 +304,7 @@ Hugo also emits the following metadata:
 [Disqus]: https://disqus.com
 [Google Analytics 4]: https://support.google.com/analytics/answer/10089681
 [Open Graph protocol]: https://ogp.me/
-[X (Twitter) Cards]: https://developer.x.com/en/docs/twitter-for-websites/cards/overview/abouts-cards
+[X (Twitter) Cards]: https://docs.x.com/overview
 [`partial`]: /functions/partials/include/
 [`privacy.disqus.disable`]: /configuration/privacy/#disqusdisable
 [`privacy.googleAnalytics`]: /configuration/privacy/#googleanalyticsdisable

@@ -148,7 +148,7 @@ This example defines production and staging targets, and applies cache and compr
     name = 'staging'
 {{< /code-toggle >}}
 
-[Ceph]: https://docs.ceph.com/
+[Ceph]: https://docs.ceph.com/en/latest/
 [MinIO]: https://www.min.io/
 [SeaweedFS]: https://github.com/seaweedfs/seaweedfs
 [`Cache-Control`]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control

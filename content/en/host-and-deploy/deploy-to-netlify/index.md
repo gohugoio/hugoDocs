@@ -139,7 +139,7 @@ For more information on hosting and managing your site with Netlify, consult the
 - [Custom 404 page][]
 
 [Custom 404 page]: https://docs.netlify.com/manage/routing/redirects/redirect-options/#custom-404-page-handling
-[Custom domain setup]: https://docs.netlify.com/domains-https/custom-domains/
+[Custom domain setup]: https://docs.netlify.com/manage/domains/get-started-with-domains/
 [General documentation]: https://docs.netlify.com/
 [`cacheDir`]: /configuration/all/#cachedir
 [configure file caches]: /configuration/caches/

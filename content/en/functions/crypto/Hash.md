@@ -45,7 +45,7 @@ Constructing an SRI hash from a string:
 {{ printf "%s-%s" $algo ("Hello world" | crypto.Hash $algo | encoding.HexDecode | base64Encode) }} → sha256-ZOyIygCyaOW6GjVnihtTFtIS9PNmskdyMlNKiuyjfzw=
 ```
 
-[Subresource Integrity]: https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity
+[Subresource Integrity]: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity
 [`.Data.Integrity`]: /methods/resource/data/
 [`encoding.Base64Encode`]: /functions/encoding/base64encode/
 [`encoding.HexDecode`]: /functions/encoding/hexdecode/

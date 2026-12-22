@@ -44,7 +44,7 @@ Hugo renders this to something like:
 <script src="/js/main.62e...df1.js" integrity="sha256-Yuh...rfE=" crossorigin="anonymous"></script>
 ```
 
-[Subresource Integrity]: https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity
+[Subresource Integrity]: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity
 [`Data.Integrity`]: /methods/resource/data/
 [`Permalink`]: /methods/resource/permalink/
 [`RelPermalink`]: /methods/resource/relpermalink/
