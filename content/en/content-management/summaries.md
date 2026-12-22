@@ -18,10 +18,10 @@ Review the [comparison table](#comparison) below to understand the characteristi
 Use a `<!--more-->` divider to indicate the end of the summary. Hugo will not render the summary divider itself.
 
 ```md {file="content/example.md"}
-+++
+---
 title: 'Example'
 date: 2024-05-26T09:10:33-07:00
-+++
+---
 
 This is the first paragraph.
 
@@ -66,11 +66,11 @@ When using the Emacs Org Mode [content format][], use a `# more` divider to indi
 Use front matter to define a summary independent of content.
 
 ```md {file="content/example.md"}
-+++
+---
 title: 'Example'
 date: 2024-05-26T09:10:33-07:00
 summary: 'This summary is independent of the content.'
-+++
+---
 
 This is the first paragraph.
 
@@ -82,10 +82,10 @@ This is the second paragraph.
 If you do not define the summary manually or in front matter, Hugo automatically defines the summary based on the [`summaryLength`][] in your project configuration.
 
 ```md {file="content/example.md"}
-+++
+---
 title: 'Example'
 date: 2024-05-26T09:10:33-07:00
-+++
+---
 
 This is the first paragraph.
 
