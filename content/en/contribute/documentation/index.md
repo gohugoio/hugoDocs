@@ -583,6 +583,17 @@ Yes → (`int`) The maximum number of entries to return.
 No → If the given page is not in the page collection, the method returns `-1`. Passing a value that is not a `Page` object, such as a string or a number, causes the build to fail.\
 Yes → If the given page is not in the page collection, the method returns `-1`.
 
+### Caching
+
+Mention that Hugo caches a result only when the cache affects what readers do or what they get. Mention a cache when:
+
+- The cache persists across builds, such as a file cache.
+- Readers can configure or clear the cache. Link to the setting.
+- The cache changes the output, such as when later calls return the first result or have no effect.
+- The cache affects which function, method, or approach readers choose.
+
+Do not mention a cache that only avoids repeating work within a single build, such as the cache that Hugo uses to sort a page collection.
+
 ### Function and method pages
 
 Function and method pages are reference pages that describe Hugo's template functions and the methods available on Hugo's objects. They follow specific conventions for the front matter description and the page structure.
