@@ -15,7 +15,7 @@ The `ref` shortcode inserts the absolute URL of the page with the given [logical
 
 To insert a relative URL, use the [`relref`][] shortcode instead.
 
-Use the `ref` shortcode to provide the destination of a Markdown link or image. Always call the shortcode with [Markdown notation][], as shown in the examples below. With Markdown notation, Hugo inserts the URL before rendering the Markdown, so link and image [render hooks][] receive the URL as the destination. With standard notation, render hooks receive a placeholder instead of the URL.
+Use the `ref` shortcode to provide the destination of a Markdown link or image. Always call the shortcode with [pre-render notation][], as shown in the examples below. With pre-render notation, Hugo inserts the URL before rendering the Markdown, so link and image [render hooks][] receive the URL as the destination. With post-render notation, render hooks receive a placeholder instead of the URL.
 
 {{% include "/_common/ref-and-relref-error-handling.md" %}}
 
@@ -60,9 +60,9 @@ Hugo renders this to:
 <p><a href="https://example.org/de/books/book-1/index.json">Link D</a></p>
 ```
 
-[Markdown notation]: /content-management/shortcodes/#notation
 [`relref`]: /shortcodes/relref/
 [`renderHooks.link.useEmbedded`]: /configuration/markup/#renderhookslinkuseembedded
 [embedded link render hook]: /render-hooks/links/#embedded-render-hook
+[pre-render notation]: /content-management/shortcodes/#pre-render-notation
 [render hooks]: /render-hooks/
 [source code]: <{{% eturl ref %}}>
