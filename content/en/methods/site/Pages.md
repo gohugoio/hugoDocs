@@ -12,7 +12,7 @@ params:
 
 The `Pages` method on a `Site` object returns a collection of all pages in the given site, in the [default sort order](g). The collection includes every [page kind](g): the home page, [section pages](g), [taxonomy pages](g), [term pages](g), and [regular pages](g).
 
-To change the sort order, use any of the `Pages` [sorting methods][].
+To change the sort order or group the pages, use any of the `Pages` [sorting methods][] or [grouping methods][].
 
 ## Examples
 
@@ -32,4 +32,5 @@ Rendering the pages in the collection sorted by title:
 {{ end }}
 ```
 
-[sorting methods]: /methods/pages/
+[grouping methods]: /quick-reference/page-collections/#group
+[sorting methods]: /quick-reference/page-collections/#sort
