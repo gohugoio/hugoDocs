@@ -11,12 +11,9 @@ params:
 
 The `ByWeight` method on a `Pages` object returns the given page collection sorted by the [weight](g) of each page, as returned by the [`Weight`][] method, in ascending order. Assign a weight to a page using the `weight` field in front matter. Hugo places pages without a weight, or with a weight of `0`, at the end of the collection. To sort in descending order, chain the [`Reverse`][] method.
 
-Hugo sorts the page collection using these criteria, in order:
+Hugo sorts the page collection using the default sort order.
 
-1. Weight, in ascending order
-1. Date, in descending order
-1. Link title, in ascending order, according to the rules of the current language
-1. File path, in ascending order
+{{% glossary-term "default sort order" %}}
 
 ## Examples
 
