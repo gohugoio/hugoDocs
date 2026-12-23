@@ -5,6 +5,7 @@ params:
   functions_and_methods:
     returnType: page.Pages
     signatures: [SITE.AllPages]
+  topics: [site collection]
 expiryDate: '2028-02-18' # deprecated 2026-02-18 in v0.156.0
 ---
 
