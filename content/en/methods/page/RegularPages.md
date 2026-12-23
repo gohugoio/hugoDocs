@@ -20,7 +20,7 @@ Page kind|Pages in the collection
 `term`|Regular pages to which the term has been assigned
 `page`|None
 
-To get every regular page in the site, use the [`RegularPages`][site-regularpages] method on a `Site` object instead. To change the sort order, use any of the `Pages` [sorting methods][].
+To get every regular page in the site, use the [`RegularPages`][site-regularpages] method on a `Site` object instead. To change the sort order or group the pages, use any of the `Pages` [sorting methods][] or [grouping methods][].
 
 ## Examples
 
@@ -94,5 +94,6 @@ Rendering the pages in the collection sorted by title:
 {{ end }}
 ```
 
+[grouping methods]: /quick-reference/page-collections/#group
 [site-regularpages]: /methods/site/regularpages/
-[sorting methods]: /methods/pages/
+[sorting methods]: /quick-reference/page-collections/#sort

@@ -12,7 +12,7 @@ params:
 
 The `RegularPages` method on a `Site` object returns a collection of all [regular pages](g) in the given site, in the [default sort order](g). The collection includes the regular pages within every [section](g).
 
-To get the regular pages within a given section, use the [`RegularPages`][page-regularpages] or [`RegularPagesRecursive`][] method on a `Page` object instead. To change the sort order, use any of the `Pages` [sorting methods][].
+To get the regular pages within a given section, use the [`RegularPages`][page-regularpages] or [`RegularPagesRecursive`][] method on a `Page` object instead. To change the sort order or group the pages, use any of the `Pages` [sorting methods][] or [grouping methods][].
 
 ## Examples
 
@@ -33,5 +33,6 @@ Rendering the pages in the collection sorted by title:
 ```
 
 [`RegularPagesRecursive`]: /methods/page/regularpagesrecursive/
+[grouping methods]: /quick-reference/page-collections/#group
 [page-regularpages]: /methods/page/regularpages/
-[sorting methods]: /methods/pages/
+[sorting methods]: /quick-reference/page-collections/#sort

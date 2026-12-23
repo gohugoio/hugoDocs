@@ -12,7 +12,7 @@ params:
 
 The `Sections` method on a `Page` object returns a collection of [section pages](g), one for each immediate descendant [section](g) of the given page, in the [default sort order](g). On the home page, the collection contains the section pages of the top-level sections. On any other [page kind](g), the collection contains no pages unless the given page is a section page with descendant sections.
 
-To get the top-level section pages from any page, use the [`Sections`][site-sections] method on a `Site` object instead. To change the sort order, use any of the `Pages` [sorting methods][].
+To get the top-level section pages from any page, use the [`Sections`][site-sections] method on a `Site` object instead. To change the sort order or group the pages, use any of the `Pages` [sorting methods][] or [grouping methods][].
 
 ## Examples
 
@@ -82,5 +82,6 @@ On the home page, Hugo renders this to:
 <h2><a href="/films/">Films</a></h2>
 ```
 
+[grouping methods]: /quick-reference/page-collections/#group
 [site-sections]: /methods/site/sections/
-[sorting methods]: /methods/pages/
+[sorting methods]: /quick-reference/page-collections/#sort
