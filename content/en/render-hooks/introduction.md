@@ -71,7 +71,7 @@ Some render hooks also accept a type in the file name, such as `render-codeblock
 
 Every render hook receives two references to a page in its context: `Page` and `PageInner`. In most cases, both refer to the page being rendered. They differ when a shortcode inserts the content of another page using the [`RenderShortcodes`][] method.
 
-For example, this shortcode composes a page from multiple content files, while preserving a single context for footnotes and the table of contents:
+For example, this shortcode includes the content of one page in another:
 
 ```go-html-template {file="layouts/_shortcodes/include.html" copy=true}
 {{ with .Get 0 }}
