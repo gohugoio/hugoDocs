@@ -572,6 +572,16 @@ The types of reference pages described below follow specific conventions for the
 
 Data types appear in the `returnType` front matter field, in parentheses at the beginning of a description, and in tables that describe properties. Use Go type notation for scalar types and slices of scalars, such as `string`, `int`, `float64`, `[]string`, and `[][]string`. Use `map` for a map, and `slice` for a slice of maps, describing its elements in the description. Use `any` only when a value can be of any type. When a value accepts a fixed set of types, list them, such as (`bool` or `string`). Use "array" only to describe TOML, YAML, or JSON syntax, such as the array form of a setting.
 
+In the `returnType` field, use the data type that the [`fmt.Printf`][] function prints with the `%T` verb, with these exceptions:
+
+- If the value is an internal implementation of a Hugo interface, use the interface, such as `page.Page` instead of `hugolib.pageState`, or `page.Site` instead of `page.siteWrapper`.
+- If the data type depends on the arguments, use `any`, or `[]any` for a slice, unless the function or method returns a predictable data type, such as `page.Pages` or `time.Time`.
+- Omit the pointer prefix, such as `hstore.Scratch` instead of `*hstore.Scratch`.
+- Use `map` for a map, as described above, except for named map types such as `hmaps.Params`.
+- If the function or method does not return a value, or returns only an error, leave the field empty.
+
+Add each Hugo object that readers commonly use to the table of Hugo objects on the data types page.
+
 Use `float64` for every floating-point value, not `float` or `float32`, even if Hugo uses another floating-point type internally. Do not list `int` as an alternative to `float64`. Hugo converts an integer to a floating-point number where one is expected, as described on the [data types page][].
 
 Describe the data type that an argument is meant to accept, not every data type that Hugo converts to it. Do not say that an `int` argument accepts a `float64`, `string`, `bool`, or `nil`, even if Hugo converts the value without an error.
@@ -1308,6 +1318,7 @@ Step 9
 [Glossary]: /quick-reference/glossary/
 [Markdown attributes]: /content-management/markdown-attributes/
 [`aliases`]: /content-management/front-matter/#aliases
+[`fmt.Printf`]: /functions/fmt/printf/
 [`layout`]: /content-management/front-matter/#layout
 [`params`]: /content-management/front-matter/#parameters
 [collapsed link references]: https://discourse.gohugo.io/t/55714

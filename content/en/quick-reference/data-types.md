@@ -136,6 +136,8 @@ An [object](g) is a value with its own methods. These are the objects you use mo
 Data type|Description|Methods
 :--|:--|:--
 `hmaps.Params`|A map of parameters with case-insensitive keys|[`Params`][]
+`hstore.Scratch`|A data structure for storing and manipulating keyed values|[`Store`][]
+`hugolib.ShortcodeWithPage`|A shortcode|[Shortcode][]
 `navigation.Menu`|A collection of menu entries|[Menu][]
 `navigation.MenuEntry`|A menu entry|[Menu entry][]
 `page.OutputFormat`|An output format of a page|[Output format][]
@@ -205,6 +207,7 @@ Similarly, some function pages show `[]any` as the returned data type when the f
 [Pager]: /methods/pager/
 [Pages]: /methods/pages/
 [Resource]: /methods/resource/
+[Shortcode]: /methods/shortcode/
 [Site]: /methods/site/
 [Taxonomy]: /methods/taxonomy/
 [Time]: /methods/time/
@@ -217,6 +220,7 @@ Similarly, some function pages show `[]any` as the returned data type when the f
 [`Position`]: /methods/shortcode/position/
 [`RenderString`]: /methods/page/renderstring/
 [`Resources`]: /methods/page/resources/
+[`Store`]: /methods/page/store/
 [`Sub`]: /methods/time/sub/
 [`cast.ToFloat`]: /functions/cast/tofloat/
 [`cast.ToInt`]: /functions/cast/toint/
