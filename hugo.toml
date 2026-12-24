@@ -137,6 +137,8 @@ disableAliases = true
     kind = 'page'
   [[search.includes]]
     path = '/quick-reference/glossary'
+  [[search.includes]]
+    path = '/contribute/documentation'
   [[search.excludes]]
     path = '/documentation'
   [[search.excludes]]

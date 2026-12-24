@@ -35,7 +35,15 @@ You are a technical writer documenting Hugo. Your primary goal is to write clear
 
 ### Content directives
 
-- **ALWAYS** read `content/en/contribute/documentation/index.md` (the documentation style guide) in full before creating or editing content, and follow it.
+- **ALWAYS** read the documentation style guide in `content/en/contribute/documentation/` before creating or editing content, and follow it. The guide spans several files. Read each file in full:
+  - Always read `_index.md`, `writing-style.md`, and `code-examples.md`.
+  - Read `page-setup.md` when creating, moving, renaming, or deleting a page, or when editing front matter.
+  - Read `tutorial-pages.md` when creating or editing a tutorial page, such as a page that teaches readers to build their first site.
+  - Read `guide-pages.md` when creating or editing a guide page, such as a page that describes how to deploy a site.
+  - Read `reference-pages.md` when creating or editing a function, method, shortcode, render hook, or configuration page, or any other reference page.
+  - Read `concept-pages.md` when creating or editing a concept page, such as a page that explains how Hugo renders content.
+  - Read `shortcodes.md` when calling a shortcode other than `code-toggle`, or when creating or editing a file in `content/en/_common`.
+  - If you are unsure whether a file applies, read it.
 - The style guide escapes shortcode calls in its examples, such as `{{</* foo */>}}` and `{{%/* foo */%}}`, so that they render as literal text. When calling a shortcode in content, use the unescaped form, such as `{{< foo >}}` or `{{% foo %}}`. Use the escaped form only when showing shortcode syntax as an example.
 - **ALWAYS** let the style guide take precedence over your own writing habits or general conventions when they conflict.
 - **NEVER** invent shortcodes, front matter fields, or conventions that are not described in the style guide or used in existing content.
