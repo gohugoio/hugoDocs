@@ -9,7 +9,19 @@ weight: 20
 Each top-level key in the project configuration is either a general setting or a configuration category. A general setting is a single value, such as [`baseURL`](#baseurl) or [`title`](#title).
 
 `_merge`
-: (`string`) Controls how Hugo merges module configuration into the project configuration. Set at any level of nesting within a configuration category to control merging for that section, at the root of a category to control merging for the entire category, or at the root of the project configuration to change the default for every category that does not specify its own value. At the root of the project configuration, a value of `deep` also merges module values for general settings and slice-typed categories that the project configuration does not define, such as `copyright`, `disableKinds`, and `cascade`. One of `none`, `shallow`, or `deep`. See [merge configuration settings][] and the [security implications][] of changing the default `none` strategy.
+: (`string`) Controls how Hugo merges module configuration into the project configuration. One of `none`, `shallow`, or `deep`. See [merge configuration settings][] and the [security implications][] of changing the default `none` strategy.
+
+  Set this value at any of these levels:
+
+  - Within a configuration category, at any level of nesting, to control merging for that section.
+  - At the root of a configuration category, to control merging for the entire category.
+  - At the root of the project configuration, to change the default for every category that does not specify its own value. At this level, a value of `deep` also merges module values for general settings and slice-typed categories that the project configuration does not define, such as `copyright`, `disableKinds`, and `cascade`.
+
+  Hugo never merges the `security` and `newContentEditor` settings from modules, regardless of this value.
+
+  {{< new-in 0.173.1 >}}
+  In earlier versions, setting `_merge` to `shallow` or `deep` on the `security` key allowed modules to change the security policy.
+  {{< /new-in >}}
 
 `archetypeDir`
 : (`string`) The designated directory for [archetypes](g). Default is `archetypes`.
@@ -159,7 +171,7 @@ Each top-level key in the project configuration is either a general setting or a
 : (`string` or `[]string`) The main sections of a site. If set, the [`MainSections`][] method on the `Site` object returns the given sections, otherwise it returns the section with the most pages.
 
 `newContentEditor`
-: (`string`) The command that the [`hugo new content`][] command runs to open a new content file. Specify the name of an executable in your `PATH`, or the absolute path to an executable, optionally followed by flags separated by spaces, such as `code --wait`. Hugo passes the path of the new content file as the final argument. Hugo does not open the editor when it creates a page bundle from a directory-based archetype. The `--editor` command-line flag overrides this setting.
+: (`string`) The command that the [`hugo new content`][] command runs to open a new content file. Specify the name of an executable in your `PATH`, or the absolute path to an executable, optionally followed by flags separated by spaces, such as `code --wait`. Hugo passes the path of the new content file as the final argument. Hugo does not open the editor when it creates a page bundle from a directory-based archetype. The `--editor` command-line flag overrides this setting. Define this setting in the root of your project configuration. Hugo ignores this setting in module configuration, and the build fails if you define it for a language.
 
   You must also add the executable to the [`security.exec.allow`][] allowlist, otherwise Hugo creates the file but fails to open the editor. When you specify an absolute path, the allowlist must match the absolute path. This configuration uses Visual Studio Code:
 

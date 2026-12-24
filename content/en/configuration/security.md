@@ -8,6 +8,8 @@ description: Configure the security policy that restricts external executables, 
 
 The `security` key configures Hugo's built-in security policy, which restricts access to `os/exec`, remote communication, and similar operations using allowlists. By default, access is restricted. If a build attempts to use a feature not included in the allowlist, it will fail, providing a detailed message.
 
+Define the `security` key in the root of your project configuration. Hugo ignores this key in module configuration, and the build fails if you define it for a language.
+
 ## Settings
 
 This is the default configuration:
