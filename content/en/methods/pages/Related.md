@@ -34,10 +34,10 @@ Specify at least one of the `document`, `fragments`, or `namedSlices` options. O
 : (`[]string`) The [fragment](g) identifiers to search for in indices of type `fragments`.
 
 `indices`
-: (`[]string`) The names of the indices to search for the `document` and `fragments` options. The `namedSlices` option always searches the indices named by its keys. Default is every index in your related content configuration. A name that is not in your related content configuration causes the build to fail.
+: (`[]string`) The names of the indices to search for the `document` and `fragments` options. The `namedSlices` option always searches the indices named by its keys. Default is every index in your related content configuration. Each name must match an index name in your related content configuration exactly, in lower case. Otherwise, the build fails. For example, if the index name is `params.tags`, use `params.tags`, not `tags`.
 
 `namedSlices`
-: (`slice`) The keywords to search for, each a `KeyValues` value created with the [`collections.KeyVals`][] function. The key of each `KeyValues` value must be the name of an index in your related content configuration. Otherwise, the build fails.
+: (`slice`) The keywords to search for, each a `KeyValues` value created with the [`collections.KeyVals`][] function. The key of each `KeyValues` value must match an index name in your related content configuration exactly, in lower case. Otherwise, the build fails. For example, if the index name is `params.tags`, use `params.tags`, not `tags`.
 
 ## Examples
 
