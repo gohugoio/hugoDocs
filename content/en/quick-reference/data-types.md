@@ -125,7 +125,7 @@ A value is safe only in its own context. For example, if you print a `template.H
 
 Hugo still escapes a safe value as needed for its surroundings. For example, if you print a `template.CSS` value in a `style` attribute, Hugo escapes quotation marks and ampersands for the attribute. If you print a `template.URL` value in an `href` attribute, Hugo encodes spaces and other special characters in the URL.
 
-Only declare a value safe if it comes from a trusted source, because Hugo does not check the value for unsafe content. Some functions and methods return a `template.HTML` value, so you do not need to declare their values safe. For example, the [`transform.Markdownify`][] function and the [`Content`][] method on a `Page` object return a `template.HTML` value, and so does the [`partials.Include`][] function when `isPlainText` is `false` for the _partial_ template's output format.
+Only declare a value safe if it comes from a trusted source, because Hugo does not check the value for unsafe content. Some functions and methods return a `template.HTML` value, so you do not need to declare their values safe. For example, the [`Content`][] and [`RenderString`][] methods on a `Page` object return a `template.HTML` value, and so does the [`partials.Include`][] function when `isPlainText` is `false` for the _partial_ template's output format.
 
 When `isPlainText` is `true`, Hugo does not escape values, and these data types have no effect.
 
@@ -215,6 +215,7 @@ Similarly, some function pages show `[]any` as the returned data type when the f
 [`HUGO_FILE_LOG_FORMAT`]: /configuration/introduction/#hugo_file_log_format
 [`Params`]: /methods/page/params/
 [`Position`]: /methods/shortcode/position/
+[`RenderString`]: /methods/page/renderstring/
 [`Resources`]: /methods/page/resources/
 [`Sub`]: /methods/time/sub/
 [`cast.ToFloat`]: /functions/cast/tofloat/
@@ -250,7 +251,6 @@ Similarly, some function pages show `[]any` as the returned data type when the f
 [`time.In`]: /functions/time/in/
 [`time.Now`]: /functions/time/now/
 [`timeZone`]: /configuration/all/#timezone
-[`transform.Markdownify`]: /functions/transform/markdownify/
 [`with`]: /functions/go-template/with/
 [custom page parameter]: /content-management/front-matter/#parameters
 [front matter dates]: /content-management/front-matter/#dates

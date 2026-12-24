@@ -30,7 +30,7 @@ Decoding and rendering a README file from the GitHub API:
     {{ errorf "%s" . }}
   {{ else with .Value }}
     {{ with . | unmarshal }}
-      {{ .content | encoding.Base64Decode | markdownify }}
+      {{ .content | encoding.Base64Decode | $.RenderString }}
     {{ end }}
   {{ else }}
     {{ errorf "Unable to get remote resource %q" $url }}

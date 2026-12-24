@@ -28,22 +28,22 @@ summary = 'A **bold** word.'
 {{ .RawSummary }} → A **bold** word.
 ```
 
-Rendering Markdown with the [`transform.Markdownify`][] function, showing the raw HTML output:
+Rendering Markdown with the [`RenderString`][] method, showing the raw HTML output:
 
 ```go-html-template
-{{ .RawSummary | markdownify }} → A <strong>bold</strong> word.
+{{ .RawSummary | .RenderString }} → A <strong>bold</strong> word.
 ```
 
 Falling back to the page description when the front matter summary is not defined:
 
 ```go-html-template
 {{ with .RawSummary }}
-  {{ . | markdownify }}
+  {{ $.RenderString . }}
 {{ else }}
   {{ .Description }}
 {{ end }}
 ```
 
+[`RenderString`]: /methods/page/renderstring/
 [`Summary`]: /methods/page/summary/
-[`transform.Markdownify`]: /functions/transform/markdownify/
 [summary]: /content-management/summaries/

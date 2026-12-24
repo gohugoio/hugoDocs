@@ -31,10 +31,10 @@ Reading the file:
 {{ os.ReadFile "README.md" }} → This is **bold** text.
 ```
 
-Rendering the content with the [`transform.Markdownify`][] function:
+Rendering the content with the [`RenderString`][] method on a `Page` object:
 
 ```go-html-template
-{{ os.ReadFile "README.md" | markdownify }} → This is <strong>bold</strong> text.
+{{ os.ReadFile "README.md" | .RenderString }} → This is <strong>bold</strong> text.
 ```
 
-[`transform.Markdownify`]: /functions/transform/markdownify/
+[`RenderString`]: /methods/page/renderstring/
