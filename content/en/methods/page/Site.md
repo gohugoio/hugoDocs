@@ -3,7 +3,7 @@ title: Site
 description: Returns the Site object.
 params:
   functions_and_methods:
-    returnType: page.siteWrapper
+    returnType: page.Site
     signatures: [PAGE.Site]
 ---
 

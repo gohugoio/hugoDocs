@@ -3,7 +3,7 @@ title: File
 description: Returns file information for the given page, or nil if the page is not backed by a file.
 params:
   functions_and_methods:
-    returnType: hugolib.fileInfo
+    returnType: source.File
     signatures: [PAGE.File]
 ---
 

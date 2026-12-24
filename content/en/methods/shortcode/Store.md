@@ -3,7 +3,7 @@ title: Store
 description: Returns a persistent data structure for storing and manipulating keyed values, scoped to the given shortcode call.
 params:
   functions_and_methods:
-    returnType: maps.Scratch
+    returnType: hstore.Scratch
     signatures: [SHORTCODE.Store]
 ---
 

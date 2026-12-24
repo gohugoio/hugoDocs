@@ -4,7 +4,7 @@ description: Returns the Site object of the site being rendered, accessible from
 params:
   functions_and_methods:
     aliases: []
-    returnType: page.siteWrapper
+    returnType: page.Site
     signatures: [site]
 ---
 
