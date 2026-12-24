@@ -5,7 +5,7 @@ description: Returns a map created from the given key-value pairs.
 params:
   functions_and_methods:
     aliases: [dict]
-    returnType: map[string]any
+    returnType: map
     signatures: ['collections.Dictionary [VALUE...]']
 ---
 

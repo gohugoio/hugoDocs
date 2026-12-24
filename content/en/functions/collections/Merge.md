@@ -5,7 +5,7 @@ description: Returns a map by combining two or more given maps.
 params:
   functions_and_methods:
     aliases: [merge]
-    returnType: map[string]any
+    returnType: map
     signatures: [collections.Merge MAP MAP...]
 ---
 

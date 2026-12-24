@@ -3,7 +3,7 @@ title: Publish
 description: Publishes the given resource.
 params:
   functions_and_methods:
-    returnType: nil
+    returnType:
     signatures: [RESOURCE.Publish]
 ---
 
