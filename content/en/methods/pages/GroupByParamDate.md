@@ -1,6 +1,6 @@
 ---
 title: GroupByParamDate
-description: Returns the given page collection grouped by the given date parameter in descending order.
+description: Returns the given page collection grouped by the date in the given page parameter, in descending order.
 params:
   functions_and_methods:
     returnType: page.PagesGroup
@@ -9,10 +9,10 @@ params:
 
 ## Usage
 
-The `GroupByParamDate` method on a `Pages` object returns the given page collection grouped by the given [custom date parameter][], with the groups in descending order by default. To group by a reserved date field, use the corresponding grouping method: [`GroupByDate`][], [`GroupByExpiryDate`][], [`GroupByLastmod`][], or [`GroupByPublishDate`][].
+The `GroupByParamDate` method on a `Pages` object returns the given page collection grouped by the date in the given [page parameter](g), with the groups in descending order by default. To group by a predefined date field, use the corresponding grouping method: [`GroupByDate`][], [`GroupByExpiryDate`][], [`GroupByLastmod`][], or [`GroupByPublishDate`][].
 
 {{< deprecated-in 0.169.0 >}}
-Passing the name of a reserved field, such as `date`, to the `GroupByParamDate` method is deprecated. Use the corresponding grouping method instead, such as `GroupByDate`. Hugo does not log a deprecation warning in every case.
+Passing the name of a predefined field, such as `date`, to the `GroupByParamDate` method is deprecated. Use the corresponding grouping method instead, such as `GroupByDate`. Hugo does not log a deprecation warning in every case.
 {{< /deprecated-in >}}
 
 Hugo converts the value of the parameter to a date. If a page does not have the parameter, or if Hugo cannot convert its value to a date, Hugo uses the zero time value. With a `LAYOUT` of `January 2006`, the [`Key`](#key) method on its group returns `January 0001`.
@@ -71,4 +71,3 @@ Grouping by year and month, and sorting the pages within each group by title:
 [`GroupByExpiryDate`]: /methods/pages/groupbyexpirydate/
 [`GroupByLastmod`]: /methods/pages/groupbylastmod/
 [`GroupByPublishDate`]: /methods/pages/groupbypublishdate/
-[custom date parameter]: /content-management/front-matter/#parameters

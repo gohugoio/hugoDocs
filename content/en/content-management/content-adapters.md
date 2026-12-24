@@ -141,7 +141,7 @@ Key|Description|Required
 
 While `path` is the only required field, we recommend setting `title` as well.
 
-Hugo fills in an omitted date from the other dates you set, following the date sources defined in the [front matter configuration][]. Hugo ignores the tokens and custom front matter fields in that configuration.
+Hugo fills in an omitted date from the other dates you set, following the order of the date sources in the [front matter configuration][]. Hugo uses only the sources named `date`, `expiryDate`, `lastmod`, or `publishDate`, and skips any other source, such as a token, an alias, or another key such as `myDate`.
 
 When setting the `path`, Hugo transforms the given string to a logical path. For example, setting `path` to `A B C` produces a logical path of `/section/a-b-c`.
 

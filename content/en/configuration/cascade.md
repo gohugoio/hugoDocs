@@ -10,7 +10,7 @@ Use the `cascade` key in your project configuration to pass values down to pages
 
 {{% glossary-term "cascade" %}}
 
-A cascade can set any [front matter field][], such as `layout`, `outputs`, or `sites`. Use the `params` key to cascade custom page parameters, and the `sites` key to [assign content to sites][].
+A cascade can set any [front matter field][], such as `layout`, `outputs`, or `sites`. Use the `params` key to cascade [page parameters](g), and the `sites` key to [assign content to sites][].
 
 Hugo supports two forms: a map form for a single cascade, and an array form for applying different values to different subsets of pages. Both forms support the [`target`](#target) key. You can also [define a cascade in front matter][].
 

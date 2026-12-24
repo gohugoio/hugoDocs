@@ -33,9 +33,9 @@ Front matter fields may be [boolean](g), [integer](g), [float](g), [string](g), 
 The most common front matter fields are `date`, `draft`, `title`, and `weight`, but you can specify metadata using any of these fields.
 
 > [!NOTE]
-> These field names are reserved. For example, you cannot create a custom field named `type`. Create custom fields under the `params` key, as described in [parameters](#parameters).
+> These field names are reserved. Do not use them for your own data. Create page parameters under the `params` key instead, as described in [parameters](#parameters).
 >
-> To access a reserved field from a template, call the corresponding method on a `Page` object, as described for each field.
+> To access a predefined field from a template, call the corresponding method on a `Page` object, as described for each field.
 
 `aliases`
 : (`[]string`) An array of one or more [page-relative](g) or [site-relative](g) paths that should redirect to the current page. Hugo resolves these to [server-relative](g) URLs during the build process. Hugo creates a redirect from each path, as described in [aliases][]. Access these values from a template using the [`Aliases`][] method on a `Page` object.
@@ -92,7 +92,7 @@ The most common front matter fields are `date`, `draft`, `title`, and `weight`, 
 : (`[]string`) The [output formats][] to render, overriding the [output formats for the page kind][].
 
 `params`
-: (`map`) A map of custom page parameters.
+: (`map`) A map of [page parameters](#parameters).
 
 `pubdate`
 : Alias to [`publishDate`](#publishdate).
@@ -151,7 +151,7 @@ The most common front matter fields are `date`, `draft`, `title`, and `weight`, 
 
 ## Parameters
 
-Specify custom page parameters under the `params` key in front matter:
+Specify page parameters under the `params` key in front matter:
 
 {{< code-toggle file=content/example.md fm=true >}}
 title = 'Example'
@@ -295,7 +295,7 @@ Note that you can also specify array elements on a single line:
 
 ## Dates
 
-When populating a date field, whether a [custom page parameter](#parameters) or one of the four predefined fields ([`date`](#date), [`expiryDate`](#expirydate), [`lastmod`](#lastmod), [`publishDate`](#publishdate)), use one of these parsable formats:
+When setting a date, whether in a [page parameter](#parameters) or in one of the four predefined fields ([`date`](#date), [`expiryDate`](#expirydate), [`lastmod`](#lastmod), [`publishDate`](#publishdate)), use one of these parsable formats:
 
 {{% include "/_common/parsable-date-time-strings.md" %}}
 

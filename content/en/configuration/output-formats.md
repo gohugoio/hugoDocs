@@ -77,7 +77,7 @@ Each output format accepts these settings:
 : (`bool`) Whether to return the rendering output format rather than the main output format when invoking the [`Permalink`][] and [`RelPermalink`][] methods on a `Page` object. Along with [`isHTML`](#ishtml), this must be `true` to create [alias redirects][]. Default is `false`, except for the `html`, `amp`, and `404` output formats, where the default is `true`.
 
 `protocol`
-: (`string`) The protocol (scheme) of the URL for this output format. For example, `https://` or `webcal://`. Default is the scheme of the [`baseURL`][] parameter in your project configuration, typically `https://`.
+: (`string`) The protocol (scheme) of the URL for this output format. For example, `https://` or `webcal://`. Default is the scheme of the [`baseURL`][] setting in your project configuration, typically `https://`.
 
 `rel`
 : (`string`) The relationship of the output format to the current page. Hugo uses this property to determine the [canonical output format](g) of the current page. The predefined output formats have different default values, such as `canonical` for the `html` output format and `alternate` for the `json` and `rss` output formats. Default is `alternate` for output formats that you create.

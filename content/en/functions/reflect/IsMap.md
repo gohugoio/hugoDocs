@@ -21,7 +21,7 @@ The `reflect.IsMap` function reports whether the given value is a [map](g).
 {{ reflect.IsMap "yo" }} → false
 ```
 
-Checking the project's custom parameters:
+Checking the site parameters:
 
 ```go-html-template
 {{ reflect.IsMap site.Params }} → true

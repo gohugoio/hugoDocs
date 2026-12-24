@@ -325,9 +325,9 @@ The most commonly accessed objects are the [`Page`][] and [`Site`][] objects. Th
 Object|Method|Description
 :--|:--|:--
 `Page`|[`Date`][]|Returns the date of the given page.
-`Page`|[`Params`][params_page]|Returns a map of custom parameters as defined in the front matter of the given page.
+`Page`|[`Params`][params_page]|Returns a map of [page parameters](g) as defined in the front matter of the given page.
 `Page`|[`Title`][]|Returns the title of the given page.
-`Site`|[`Params`][params_site]|Returns a map of custom parameters as defined in your project configuration.
+`Site`|[`Params`][params_site]|Returns a map of site parameters as defined in your project configuration.
 `Site`|[`Title`][title_site]|Returns the title as defined in your project configuration.
 
 Chain the method to its object with a dot (`.`) as shown below, remembering that the leading dot represents the [current context](#current-context).
@@ -526,7 +526,7 @@ baseURL = 'https://example.org/'
     rfc_3339 = '2006-01-02T15:04:05-07:00'
 {{< /code-toggle >}}
 
-Access the custom site parameters by chaining the identifiers:
+Access the site parameters by chaining the identifiers:
 
 ```go-html-template
 {{ site.Params.subtitle }} → The Best Widgets on Earth
@@ -553,9 +553,9 @@ key-with-hyphens = 'must use index function'
   name = 'John Smith'
 {{< /code-toggle >}}
 
-The `title` and `date` fields are reserved [front matter fields][], while the fields under the `params` key are custom fields.
+In this front matter, `title` and `date` are [predefined fields](g), while the keys under the `params` key are page parameters.
 
-Access the custom fields by [chaining](g) the [identifiers](g) when needed:
+Access the page parameters by [chaining](g) the [identifiers](g) when needed:
 
 ```go-html-template
 {{ .Params.display_related }} → true
@@ -591,7 +591,6 @@ In the template example above, each of the keys is a valid identifier. For examp
 [`with`]: /functions/go-template/with/
 [data type]: /quick-reference/data-types/
 [embedded templates]: /templates/embedded/
-[front matter fields]: /content-management/front-matter/#fields
 [front matter]: /content-management/front-matter/
 [functions]: /functions/
 [go-templates]: /functions/go-template/

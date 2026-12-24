@@ -1,12 +1,12 @@
 ---
 title: Configure params
 linkTitle: Params
-description: Configure custom site parameters that you can access from your templates.
+description: Configure site parameters that you can access from your templates.
 ---
 
 ## Usage
 
-Use the `params` key to define custom site parameters:
+Use the `params` key to define [site parameters](g):
 
 {{< code-toggle file=hugo >}}
 baseURL = 'https://example.org/'
@@ -19,7 +19,7 @@ email = 'info@example.org'
 phone = '+1 206-555-1212'
 {{< /code-toggle >}}
 
-Access the custom parameters from your templates using the [`Params`][] method on a `Site` object:
+Access the site parameters from your templates using the [`Params`][] method on a `Site` object:
 
 ```go-html-template
 {{ site.Params.subtitle }} → Reference, Tutorials, and Explanations
@@ -45,7 +45,7 @@ You can define these settings separately for each language, as described in [loc
 
 ## Namespacing
 
-To prevent naming conflicts, [module](g) developers should namespace any custom parameters specific to their module. This applies to all modules, including [themes](g).
+To prevent naming conflicts, [module](g) developers should namespace any site parameters specific to their module. This applies to all modules, including [themes](g).
 
 {{< code-toggle file=hugo >}}
 [params.modules.myModule.colors]

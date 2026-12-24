@@ -277,6 +277,15 @@ Use "[template](g)" when referring to a template, not "layout," even though temp
 No → Unless you provide a custom layout, Hugo uses its embedded alias template.\
 Yes → Unless you provide a custom template, Hugo uses its embedded alias template.
 
+Distinguish between a [field](g) and a [parameter](g). A field is a key that Hugo defines at the top level of front matter, such as `title` or `date`. A parameter is a key that you define under the `params` key, either in front matter or in the project configuration. Use "predefined field" when you need to contrast a field with a parameter, and use "page parameter" or "site parameter" when the context does not make clear which one you mean. Do not write "custom date" or "date parameter." Write "a date in a page parameter" instead.
+
+Do not use "reserved field," "built-in field," or "standard field." Do not write "custom" or "user-defined" before "parameter," because every parameter is user-defined. Other uses of "custom," such as "custom template" or "custom output format," are fine. Do not refer to a parameter as a field, and do not use "parameter" to refer to a predefined field, such as `draft`, or a configuration setting, such as `baseURL`.
+
+No → The `title` field is reserved, while `author` is a custom field.\
+Yes → The `title` field is a predefined field, while `author` is a page parameter.
+
+To define "page parameter," "site parameter," or "predefined field" at its first occurrence on a page, link to the glossary, such as `[page parameter](g)`. "Page parameter" and "site parameter" share one glossary entry, so link only the first one that appears. Link to the [list of fields][] or the [parameters section][] of the front matter page, or to the [site parameters][] page, only when readers need the list or the instructions there, such as when a setting accepts the name of a field or parameter.
+
 ### Products and executables
 
 Distinguish between a product or project and its command-line executable.
@@ -1062,7 +1071,7 @@ draft = false
 {{</* /code-toggle */>}}
 ```
 
-Place custom fields under the [`params`][] key, including taxonomy fields such as `tags`. Hugo also accepts custom fields at the top level of front matter, but do not show them there. At the top level, use only predefined fields. For example:
+Place page parameters under the [`params`][] key, including taxonomy fields such as `tags`. Hugo also accepts page parameters at the top level of front matter, but do not show them there. At the top level, use only predefined fields. For example:
 
 ```md {file="content/example.md"}
 {{</* code-toggle file=content/books/book-1.md fm=true */>}}
@@ -1331,11 +1340,14 @@ Step 9
 [issues]: https://github.com/gohugoio/hugoDocs/issues
 [layout_method]: /methods/page/layout/
 [list items]: https://spec.commonmark.org/current/#list-items
+[list of fields]: /content-management/front-matter/#fields
 [multidimensional content model]: /content-management/content-dimensions/
+[parameters section]: /content-management/front-matter/#parameters
 [predefined threshold]: https://github.com/gohugoio/hugoDocs/blob/master/layouts/_partials/layouts/blocks/feature-state.html
 [project repository]: https://github.com/gohugoio/hugo
 [raw HTML]: https://spec.commonmark.org/current/#raw-html
 [related content]: /content-management/related-content/
 [search settings]: /configuration/search/
 [setext]: https://spec.commonmark.org/current/#setext-heading
+[site parameters]: /configuration/params/
 [template lookup order]: /templates/lookup-order/

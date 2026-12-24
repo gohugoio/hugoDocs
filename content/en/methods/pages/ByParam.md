@@ -9,10 +9,10 @@ params:
 
 ## Usage
 
-The `ByParam` method on a `Pages` object returns the given page collection sorted by the value of the given custom parameter in ascending order. To sort in descending order, chain the [`Reverse`][] method. To sort by a reserved field, use the corresponding sorting method, such as [`ByWeight`][], or pass the name of the corresponding `Page` method to the [`collections.Sort`][] function.
+The `ByParam` method on a `Pages` object returns the given page collection sorted by the value of the given [page parameter](g) in ascending order. To sort in descending order, chain the [`Reverse`][] method. To sort by a [predefined field](g), use the corresponding sorting method, such as [`ByWeight`][], or pass the name of the corresponding `Page` method to the [`collections.Sort`][] function.
 
 {{< deprecated-in 0.169.0 >}}
-Passing the name of a reserved field, such as `weight`, to the `ByParam` method is deprecated. Use the corresponding sorting method instead, such as `ByWeight`. Hugo does not log a deprecation warning in every case.
+Passing the name of a predefined field, such as `weight`, to the `ByParam` method is deprecated. Use the corresponding sorting method instead, such as `ByWeight`. Hugo does not log a deprecation warning in every case.
 {{< /deprecated-in >}}
 
 If a page does not have the parameter in front matter, Hugo uses the value of the parameter in your project configuration, if any. Hugo compares two numbers by value, and compares any other two values as strings, according to the rules of the current language. Hugo places pages without a value at the end of the collection. Pages with the same value keep their order from the given page collection.

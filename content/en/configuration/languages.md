@@ -119,7 +119,7 @@ enable = true
 title = 1
 {{< /code-toggle >}}
 
-The `params` category is an exception. Hugo merges the custom parameters that you define for a language with those defined in the root of your project configuration, key by key, including nested keys.
+The `params` category is an exception. Hugo merges the site parameters that you define for a language with those defined in the root of your project configuration, key by key, including nested keys.
 
 ## Language keys
 

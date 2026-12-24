@@ -29,4 +29,6 @@ A component that is part of a theme can have its own configuration file, such as
 - `menu` (global and per language)
 - `outputformats` and `mediatypes`
 
-The same rules apply here: The left-most parameter/menu etc. with the same ID will win. There are some hidden and experimental namespace support in the above, which we will work to improve in the future, but theme authors are encouraged to create their own namespaces to avoid naming conflicts.
+The same precedence applies to these settings. If two theme components define a setting with the same key, such as a site parameter or a menu entry, the left-most component wins. To avoid naming conflicts, [namespace][] your site parameters.
+
+[namespace]: /configuration/params/#namespacing

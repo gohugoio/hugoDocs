@@ -31,7 +31,7 @@ This is the default configuration:
 : (`slice`) A slice of [page matchers](#page-matchers) that select the pages to omit from the index. Exclusions take precedence over `includes`.
 
 `facets`
-: (`[]string`) A slice of [predefined front matter fields][] or [custom page parameters][] whose values you can use to filter search results.
+: (`[]string`) A slice of front matter keys whose values you can use to filter search results. Each key is either a [predefined field][] or a [page parameter][].
 
   {{< new-in 0.173.0 >}}
   Use the `params` prefix to identify a page parameter in the `facets` setting.
@@ -40,19 +40,30 @@ This is the default configuration:
   To filter by a page parameter, include the `params` prefix, such as `params.tags`. To filter by a nested page parameter, use dot notation, such as `params.book.genres`.
 
 `fields`
-: (`map`) A map of built-in fields or custom page parameters to index, where each value is a weight that determines how much a match in that field contributes to the ranking of a search result.
+: (`map`) A map of the page data to index, where each key is one of the field names below or a page parameter, and each value is a weight that determines how much a match in that field contributes to the ranking of a search result.
 
-  These are the built-in fields:
+  Use these field names to index the corresponding page data:
 
-  - `content`
-  - `description`
-  - `headings`
-  - `keywords`
-  - `linktitle`
-  - `summary`
-  - `title`
+  `content`
+  : The text of the rendered content, returned by the [`Content`][] method.
 
-  Hugo indexes the `linktitle` field only when the page's link title differs from its title.
+  `description`
+  : The value returned by the [`Description`][] method.
+
+  `headings`
+  : The link titles of the page's ancestor sections and, when you index the `content` field or enable the `fragments` setting, the page's headings. If you do not index this field, Hugo does not index the link titles of the page's ancestor sections. When you also index the `content` field, Hugo indexes the page's headings as part of the `content` field.
+
+  `keywords`
+  : The values returned by the [`Keywords`][] method.
+
+  `linktitle`
+  : The value returned by the [`LinkTitle`][] method. Hugo indexes this field only when the page's link title differs from its title.
+
+  `summary`
+  : The text of the summary, returned by the [`Summary`][] method.
+
+  `title`
+  : The value returned by the [`Title`][] method.
 
   {{< new-in 0.173.0 >}}
   Use the `params` prefix to identify a page parameter in the `fields` setting.
@@ -79,8 +90,6 @@ This is the default configuration:
   [search.fields.params]
   tags = 2
   {{< /code-toggle >}}
-
-  The `headings` field contains the link titles of the page's ancestor sections. When you index the `content` field or enable the `fragments` setting, it also contains the page's headings. If you omit the `headings` field or set its weight to `0`, Hugo does not index the link titles of the page's ancestor sections. When you also index the `content` field, Hugo indexes the page's headings as part of the `content` field.
 
 `fragments`
 : (`bool`) Whether to index each section of a page separately, splitting the rendered content at each heading or description term that has an `id` attribute. Hugo adds an `id` attribute to description terms only when you enable the [`parser.autoDefinitionTermID`][] setting. Default is `false`.
@@ -152,10 +161,16 @@ fragments = true
 kind = 'page'
 {{< /code-toggle >}}
 
+[`Content`]: /methods/page/content/
+[`Description`]: /methods/page/description/
+[`Keywords`]: /methods/page/keywords/
+[`LinkTitle`]: /methods/page/linktitle/
 [`SearchClient`]: /methods/site/searchclient/
+[`Summary`]: /methods/page/summary/
+[`Title`]: /methods/page/title/
 [`cleanDestinationDir`]: /configuration/build/#clean-destination-directory
 [`parser.autoDefinitionTermID`]: /configuration/markup/#parserautodefinitiontermid
-[custom page parameters]: /content-management/front-matter/#parameters
 [localized settings]: /configuration/languages/#localized-settings
-[predefined front matter fields]: /content-management/front-matter/#fields
+[page parameter]: /content-management/front-matter/#parameters
+[predefined field]: /content-management/front-matter/#fields
 [search metadata build hook]: /build-hooks/search-meta/

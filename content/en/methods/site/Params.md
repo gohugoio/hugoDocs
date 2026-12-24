@@ -1,6 +1,6 @@
 ---
 title: Params
-description: Returns a map of custom parameters as defined in your project configuration.
+description: Returns a map of site parameters as defined in your project configuration.
 params:
   functions_and_methods:
     returnType: hmaps.Params
@@ -21,7 +21,7 @@ With this project configuration:
     rfc_3339 = '2006-01-02T15:04:05-07:00'
 {{< /code-toggle >}}
 
-Access the custom parameters by [chaining](g) the [identifiers](g):
+Access the [site parameters](g) by [chaining](g) the [identifiers](g):
 
 ```go-html-template
 {{ site.Params.subtitle }} → The Best Widgets on Earth

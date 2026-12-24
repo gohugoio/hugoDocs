@@ -47,7 +47,7 @@ my-project/
 └── hugo.toml
 ```
 
-For example, this configuration defines three general settings and two custom parameters:
+For example, this configuration defines three general settings and three site parameters, two of which are nested under `contact`:
 
 {{< code-toggle file=hugo >}}
 baseURL = 'https://example.org/'
@@ -201,7 +201,7 @@ To satisfy these requirements, configure your project as follows:
       ID = 'G-PPPPPPPPP'
       {{< /code-toggle >}}
 
-    - You do not need to include other parameters in this file. Include only those parameters that are specific to your production environment. Hugo overwrites the default configuration with these parameters.
+    - You do not need to include other settings in this file. Include only those settings that are specific to your production environment. Hugo overwrites the default configuration with these settings.
     - By default, Hugo sets its `environment` to `production` when running `hugo build`. The analytics code uses the `G-PPPPPPPPP` tag ID.
 
 1. `config/staging/hugo.toml`
@@ -213,7 +213,7 @@ To satisfy these requirements, configure your project as follows:
       ID = 'G-SSSSSSSSS'
       {{< /code-toggle >}}
 
-    - You do not need to include other parameters in this file. Include only those parameters that are specific to your staging environment. Hugo overwrites the default configuration with these parameters.
+    - You do not need to include other settings in this file. Include only those settings that are specific to your staging environment. Hugo overwrites the default configuration with these settings.
     - To build your staging site, run `hugo build --environment staging`. The analytics code uses the `G-SSSSSSSSS` tag ID.
 
 ## Merge configuration settings
@@ -333,7 +333,7 @@ Environment variables simplify configuration for [CI/CD](g) platforms by allowin
 > [!NOTE]
 > Environment variable names must be prefixed with `HUGO_`.
 >
-> To set custom site parameters, prefix the name with `HUGO_PARAMS_`.
+> To set site parameters, prefix the name with `HUGO_PARAMS_`.
 
 For snake_case variable names, the standard `HUGO_` prefix won't work. Hugo infers the delimiter from the first character following `HUGO`. This allows for variations like `HUGOxPARAMSxAPI_KEY=abcdefgh` using any [permitted delimiter][].
 
