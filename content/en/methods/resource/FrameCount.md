@@ -3,7 +3,7 @@ title: FrameCount
 description: Returns the number of frames in the given image resource.
 params:
   functions_and_methods:
-    returnType: 'int'
+    returnType: int
     signatures: [RESOURCE.FrameCount]
 ---
 

@@ -3,7 +3,7 @@ title: GitInfo
 description: Returns metadata for the last commit that modified the file backing the given page.
 params:
   functions_and_methods:
-    returnType: '*gitmap.GitInfo'
+    returnType: gitmap.GitInfo
     signatures: [PAGE.GitInfo]
 ---
 
@@ -56,7 +56,7 @@ Use these methods on the `GitInfo` object:
 : (`string`) Returns the full SHA-1 commit hash.
 
 `Parent`
-: (`*gitmap.GitInfo`) Returns the most recent earlier commit that modified the file, if any.
+: (`gitmap.GitInfo`) Returns the most recent earlier commit that modified the file, if any.
 
 `Subject`
 : (`string`) Returns the first line of the commit message.

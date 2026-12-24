@@ -3,7 +3,7 @@ title: OutputFormats
 description: Returns a slice of OutputFormat objects, each representing one of the output formats enabled for the given page.
 params:
   functions_and_methods:
-    returnType: '[]OutputFormat'
+    returnType: page.OutputFormats
     signatures: [PAGE.OutputFormats]
 ---
 
