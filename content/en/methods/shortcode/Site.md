@@ -3,7 +3,7 @@ title: Site
 description: Returns the Site object of the page from which the given shortcode was called.
 params:
   functions_and_methods:
-    returnType: page.siteWrapper
+    returnType: page.Site
     signatures: [SHORTCODE.Site]
 ---
 

@@ -5,7 +5,7 @@ description: Returns the current version of the Hugo binary.
 params:
   functions_and_methods:
     aliases: []
-    returnType: hugo.VersionString
+    returnType: version.VersionString
     signatures: [hugo.Version]
 ---
 

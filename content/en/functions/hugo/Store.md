@@ -4,7 +4,7 @@ linkTitle: Store
 description: Returns a globally scoped persistent data structure for storing and manipulating keyed values.
 params:
   functions_and_methods:
-    returnType: maps.Scratch
+    returnType: hstore.Scratch
     signatures: [hugo.Store]
 ---
 

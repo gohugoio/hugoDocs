@@ -5,7 +5,7 @@ description: Returns a locally scoped persistent data structure for storing and 
 params:
   functions_and_methods:
     aliases: [newScratch]
-    returnType: maps.Scratch
+    returnType: hstore.Scratch
     signatures: [collections.NewScratch]
 ---
 

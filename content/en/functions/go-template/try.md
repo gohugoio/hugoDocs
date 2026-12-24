@@ -4,7 +4,7 @@ description: Returns a TryValue object after evaluating the given expression.
 params:
   functions_and_methods:
     aliases: []
-    returnType: TryValue
+    returnType: template.TryValue
     signatures: ['try EXPR']
 ---
 
