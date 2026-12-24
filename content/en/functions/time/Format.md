@@ -75,7 +75,7 @@ Token|Result
 : (`string`) A [layout string](#layout-string) or a [localization token](#localization).
 
 `INPUT`
-: (`time.Time` or `string`) The date/time value. Use a `time.Time` value, such as the [`Date`][] of a page or a value returned by the [`time.AsTime`][] function, or a [parsable string representation](#usage) of a date/time value, such as `2023-10-15T13:18:50-07:00`. You can also pass a [custom date parameter][] from JSON, TOML, or YAML front matter, quoted or unquoted, without converting it first.
+: (`time.Time` or `string`) The date/time value. Use a `time.Time` value, such as the [`Date`][] of a page or a value returned by the [`time.AsTime`][] function, or a [parsable string representation](#usage) of a date/time value, such as `2023-10-15T13:18:50-07:00`. You can also pass a date in a [page parameter](g) from JSON, TOML, or YAML front matter, quoted or unquoted, without converting it first.
 
 ## Examples
 
@@ -101,5 +101,4 @@ Formatting with a localization token, with the locale set to `en-US`:
 [`time.In`]: /functions/time/in/
 [`time.Time`]: /quick-reference/data-types/#dates-and-times
 [`timeZone`]: /configuration/all/#timezone
-[custom date parameter]: /content-management/front-matter/#parameters
 [front matter dates]: /content-management/front-matter/#dates

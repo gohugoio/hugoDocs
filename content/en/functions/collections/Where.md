@@ -33,10 +33,10 @@ If you omit the `OPERATOR` argument, the function tests for equality.
   {{ $result := collections.Where site.RegularPages "Params.foo" "bar" }}
   ```
 
-  Use the `Params` key to compare custom fields. To compare a reserved field, use the name of the corresponding `Page` method, such as `Title`.
+  Use the `Params` key to compare [page parameters](g). To compare a [predefined field](g), use the name of the corresponding `Page` method, such as `Title`.
 
   {{< deprecated-in 0.169.0 >}}
-  Comparing a reserved field with the `Params` key, such as `Params.title`, is deprecated. Use the name of the corresponding `Page` method instead, such as `Title`. Hugo does not log a deprecation warning in every case.
+  Comparing a predefined field with the `Params` key, such as `Params.title`, is deprecated. Use the name of the corresponding `Page` method instead, such as `Title`. Hugo does not log a deprecation warning in every case.
   {{< /deprecated-in >}}
 
 `OPERATOR`
@@ -177,7 +177,7 @@ Compare the value of the given field to a regular expression, returning pages wh
 
 ### Date comparison
 
-Compare predefined front matter dates, or custom dates that you specify as [custom page parameters][] under the `params` key in front matter. The function compares [`time.Time`][] values by the moment they represent, regardless of time zone.
+Compare predefined front matter dates, or dates that you specify as [page parameters](g) under the `params` key in front matter. The function compares [`time.Time`][] values by the moment they represent, regardless of time zone.
 
 #### Predefined dates
 
@@ -190,9 +190,9 @@ Returning pages created before the current year:
 {{ $pages := collections.Where site.RegularPages "Date" "lt" $startOfYear }}
 ```
 
-#### Custom dates
+#### Dates in page parameters
 
-With custom dates, the comparison depends on the front matter data format (TOML, YAML, or JSON) and on whether you quote the date.
+With a date in a page parameter, the comparison depends on the front matter data format (TOML, YAML, or JSON) and on whether you quote the date.
 
 TOML has a date data type, while JSON and YAML do not. If you do not quote a TOML date, the function compares it as a `time.Time` value. In the TOML example below, the event date is not quoted:
 
@@ -211,7 +211,7 @@ Returning future events:
 {{ $futureEvents := collections.Where $events "Params.eventDate" "gt" now }}
 ```
 
-Custom dates in JSON or YAML front matter, and quoted custom dates in TOML front matter, are strings. Comparing a string with a `time.Time` value matches no pages, regardless of the operator. To compare these dates, range over the pages and convert each date with the [`time.AsTime`][] function:
+A date in a page parameter is a string in JSON or YAML front matter, and in TOML front matter if you quote it. Comparing a string with a `time.Time` value matches no pages, regardless of the operator. To compare these dates, range over the pages and convert each date with the [`time.AsTime`][] function:
 
 ```go-html-template
 {{ $events := collections.Where site.RegularPages "Type" "events" }}
@@ -404,4 +404,3 @@ The rendered output:
 [`publishDate`]: /content-management/front-matter/#publishdate
 [`time.AsTime`]: /functions/time/astime/
 [`time.Time`]: /quick-reference/data-types/#dates-and-times
-[custom page parameters]: /content-management/front-matter/#parameters

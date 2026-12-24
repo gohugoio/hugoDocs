@@ -255,7 +255,7 @@ Each top-level key in the project configuration is either a general setting or a
 
 ## Configuration categories
 
-A configuration category groups related, nested settings, such as [`markup`](#markup), [`menus`](#menus), or [`params`](#params). You can define some configuration settings, such as menus and custom parameters, separately for each language, as described in [localized settings][].
+A configuration category groups related, nested settings, such as [`markup`](#markup), [`menus`](#menus), or [`params`](#params). You can define some configuration settings, such as menus and site parameters, separately for each language, as described in [localized settings][].
 
 `build`
 : See [configure build][].

@@ -137,7 +137,7 @@ Use the `resources` array in the front matter of the page that owns the page res
 : (`string`) Sets the value returned by the [`Title`][] method. Supports the `:counter` placeholder. If not set, the title is the file path relative to the page bundle, or the `title` in the front matter of a content file.
 
 `params`
-: (`map`) A map of custom parameters returned by the [`Params`][] method.
+: (`map`) A map of parameters returned by the [`Params`][] method.
 
 Hugo applies the elements in order. For `name` and `title`, Hugo uses the first element that matches the page resource and ignores later matches. For `params`, Hugo merges the maps of every element that matches, and later elements take precedence for duplicate keys. Place the most specific `src` patterns first.
 

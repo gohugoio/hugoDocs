@@ -3,11 +3,11 @@ title: Related content
 description: List related content in "See Also" sections.
 ---
 
-Hugo uses a set of factors to identify a page's related content based on front matter parameters. This can be tuned to the desired set of indices and parameters.
+Hugo identifies a page's related content by comparing values in front matter, from both predefined fields and page parameters. You can configure which fields and parameters to index, and how much weight to give each one.
 
 ## List related content
 
-To list up to 5 related pages (which share the same `date` or `keyword` parameters), include something similar to this _partial_ template:
+To list up to 5 related pages (which share the same `date` or `keywords` fields), include something similar to this _partial_ template:
 
 ```go-html-template {file="layouts/_partials/related.html" copy=true}
 {{ with site.RegularPages.Related . | first 5 }}

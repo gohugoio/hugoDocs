@@ -78,18 +78,18 @@ Every `time.Time` value has a location, which determines its time zone offset. T
 
 Format and [localize](g) a `time.Time` value with the `time.Format` function, or use it with any of the [time methods][]. Compare two `time.Time` values with the [`compare.Eq`][], [`compare.Ne`][], [`compare.Lt`][], [`compare.Le`][], [`compare.Gt`][], and [`compare.Ge`][] functions, or with the [`Equal`][], [`Before`][], and [`After`][] methods. These functions and methods compare the moments that the values represent, regardless of their time zones. Subtracting one `time.Time` value from another with the [`Sub`][] method returns a `time.Duration` value.
 
-Not every date is a `time.Time` value. A custom date is a date/time value that you specify in a [custom page parameter][] under the `params` key in front matter. The data type of a date depends on where it comes from:
+Not every date is a `time.Time` value. You can also specify a date/time value in a [page parameter](g) under the `params` key in front matter. The data type of a date depends on where it comes from:
 
 Source|Data type
 :--|:--
 The four predefined [front matter dates][]|`time.Time`
 The [`time.AsTime`][], `time.In`, and [`time.Now`][] functions|`time.Time`
-Custom dates in JSON or YAML front matter|`string`
-Quoted custom dates in TOML front matter|`string`
-Unquoted custom dates in TOML front matter, with a time zone offset|`time.Time`
-Unquoted custom dates in TOML front matter, without a time zone offset|`toml.LocalDate` or `toml.LocalDateTime`
+A date in a page parameter, in JSON or YAML front matter|`string`
+A quoted date in a page parameter, in TOML front matter|`string`
+An unquoted date in a page parameter, in TOML front matter, with a time zone offset|`time.Time`
+An unquoted date in a page parameter, in TOML front matter, without a time zone offset|`toml.LocalDate` or `toml.LocalDateTime`
 
-Only unquoted TOML custom dates with a time zone offset are `time.Time` values. To use any other custom date with the time methods, convert it to a `time.Time` value with the `time.AsTime` function:
+Of the dates in page parameters, only an unquoted TOML date with a time zone offset is a `time.Time` value. To use any other date in a page parameter with the time methods, convert it to a `time.Time` value with the `time.AsTime` function:
 
 ```go-html-template
 {{ printf "%T" .Params.eventDate }} → string
@@ -259,6 +259,5 @@ Similarly, some function pages show `[]any` as the returned data type when the f
 [`time.Now`]: /functions/time/now/
 [`timeZone`]: /configuration/all/#timezone
 [`with`]: /functions/go-template/with/
-[custom page parameter]: /content-management/front-matter/#parameters
 [front matter dates]: /content-management/front-matter/#dates
 [time methods]: /methods/time/

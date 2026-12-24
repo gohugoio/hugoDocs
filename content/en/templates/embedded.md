@@ -114,12 +114,13 @@ title = 'My cool site'
 title = 'Post title'
 description = 'Text about this post'
 date = 2024-03-08T08:18:11-08:00
-images = ["post-cover.png"]
+[params]
 audio = []
-videos = []
+images = ['post-cover.png']
+locale = 'en-US'
 series = []
 tags = []
-locale = 'en-US'
+videos = []
 {{</ code-toggle >}}
 
 ### Metadata {#metadata-open-graph}
@@ -139,7 +140,7 @@ Hugo emits the following metadata:
 : The page description, falling back to the page summary, then the site configuration's `params.description` value.
 
 `og:locale`
-: The `locale` front matter value, falling back to the site language's `locale`. Hugo replaces hyphens with underscores. For example, `en-US` becomes `en_US`.
+: The `locale` page parameter, falling back to the site language's `locale`. Hugo replaces hyphens with underscores. For example, `en-US` becomes `en_US`.
 
 `og:type`
 : The value is `article` for pages and `website` for list and home pages.
@@ -162,7 +163,7 @@ For image metadata, Hugo emits up to 6 `og:image` tags.
 
 {{% include "/_common/embedded-get-page-images.md" %}}
 
-`audio` and `videos` are `[]string` front matter parameters. Hugo emits up to 6 `og:audio` and `og:video` tags, passing each value through `absURL`, which converts relative paths to absolute URLs. Unlike `images`, Hugo does not search page resources or global resources for these values.
+`audio` and `videos` are `[]string` page parameters. Hugo emits up to 6 `og:audio` and `og:video` tags, passing each value through `absURL`, which converts relative paths to absolute URLs. Unlike `images`, Hugo does not search page resources or global resources for these values.
 
 The `series` taxonomy is used to populate `og:see_also` metadata. Hugo emits up to 7 `og:see_also` tags using the first 7 pages in the same series as the current page, excluding the current page itself.
 
@@ -213,8 +214,9 @@ title = 'Post title'
 description = 'Text about this post'
 date = 2024-03-08T08:18:11-08:00
 lastmod = 2024-03-09T12:00:00-08:00
-images = ['post-cover.png']
 keywords = ['ssg', 'hugo']
+[params]
+images = ['post-cover.png']
 {{</ code-toggle >}}
 
 ### Metadata {#metadata-schema}
@@ -277,7 +279,8 @@ Hugo's X (Twitter) Card template is configured using a mix of configuration sett
 {{< code-toggle file=content/blog/my-post.md fm=true >}}
 title = 'Post title'
 description = 'Text about this post'
-images = ["post-cover.png"]
+[params]
+images = ['post-cover.png']
 {{</ code-toggle >}}
 
 ### Metadata {#metadata-x-cards}

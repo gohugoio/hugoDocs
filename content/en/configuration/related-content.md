@@ -43,7 +43,7 @@ Use the `indices` key to define a slice of indices. The default indices include 
 : (`int`) When [`tokenize`](#tokenize) is `true`, the minimum token length in Unicode [code points](g). Use this to exclude short words such as `a`, `in`, and `the`, regardless of their frequency. This setting is applied before [`cardinalityThreshold`](#cardinalitythreshold), so excluded tokens never enter the index. Default is `0`, meaning no minimum.
 
 `name`
-: (`string`) The index name, which identifies the [predefined front matter field][] or [custom page parameter][] to index, such as `keywords`, `date`, or `params.tags`. The value of the field or parameter must be a string, a slice of strings, or a date. Any other data type, such as an integer, causes the build to fail.
+: (`string`) The index name, which identifies the front matter key to index, such as `keywords`, `date`, or `params.tags`. The key is either a [predefined field][] or a [page parameter][], and its value must be a string, a slice of strings, or a date. Any other data type, such as an integer, causes the build to fail.
 
   {{< new-in 0.173.0 >}}
   Use the `params` prefix to identify a page parameter in the `name` setting.
@@ -153,9 +153,9 @@ With `tokenize` set to `true`, Hugo splits each page title on whitespace and ind
 
 [`HeadingsFiltered`]: /methods/page/headingsfiltered/
 [`Pages.Related`]: /methods/pages/related/
-[custom page parameter]: /content-management/front-matter/#parameters
 [description list terms]: /configuration/markup/#parserautodefinitiontermid
 [find content related by heading]: /content-management/related-content/#index-content-headings
 [layout string]: /functions/time/format/#layout-string
 [localized settings]: /configuration/languages/#localized-settings
-[predefined front matter field]: /content-management/front-matter/#fields
+[page parameter]: /content-management/front-matter/#parameters
+[predefined field]: /content-management/front-matter/#fields

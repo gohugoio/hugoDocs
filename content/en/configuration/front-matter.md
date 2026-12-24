@@ -45,7 +45,7 @@ Method|Description
 
 Hugo determines the values to return based on the configuration [settings](#settings). The `ExpiryDate` method, for example, returns the `expirydate` value if it exists, otherwise it returns `unpublishdate`.
 
-You can also use custom date parameters:
+You can also use other front matter fields as date sources:
 
 {{< code-toggle file=hugo >}}
 [frontmatter]
@@ -104,7 +104,7 @@ Hugo provides the following [tokens](g) to use as date sources:
 `:git`
 : The Git author date for the file's last revision. To enable access to the Git author date, set [`enableGitInfo`][] to `true`.
 
-For pages created by a [content adapter][], Hugo ignores these tokens and any custom front matter fields.
+For pages created by a [content adapter][], Hugo uses only the sources named `date`, `expiryDate`, `lastmod`, or `publishDate`, in the order listed, and skips any other source, such as these tokens, an alias, or another key such as `myDate`.
 
 ## Examples
 

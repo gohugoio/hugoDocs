@@ -13,7 +13,7 @@ params:
 
 The `time.AsTime` function returns the given date/time as a [`time.Time`][] value. Hugo provides [functions][] and [methods][] to format, localize, compare, and manipulate `time.Time` values. Use the `time.AsTime` function to convert a date/time value before passing it to one of these functions or methods.
 
-Hugo converts the four predefined front matter dates to `time.Time` values, but not custom dates, which you specify as [custom page parameters][] under the `params` key in front matter. A custom date is a `time.Time` value only if it is an unquoted TOML date with a time zone offset. Use the `time.AsTime` function to convert any other custom date to a `time.Time` value.
+Hugo converts the four predefined front matter dates to `time.Time` values, but not the dates that you specify as [page parameters](g) under the `params` key in front matter. A date in a page parameter is a `time.Time` value only if it is an unquoted TOML date with a time zone offset. Use the `time.AsTime` function to convert any other date in a page parameter to a `time.Time` value.
 
 A string `INPUT` must be a parsable representation of a date/time value, such as one of these:
 
@@ -28,7 +28,7 @@ If the `INPUT` includes a time zone offset, the function uses that offset. Other
 ## Arguments
 
 `INPUT`
-: (`string` or `time.Time`) The date/time value, such as a custom date from JSON, TOML, or YAML front matter, quoted or unquoted. A string must be a [parsable representation](#usage) of a date/time value. If the `INPUT` is a `time.Time` value, the function returns the same date/time.
+: (`string` or `time.Time`) The date/time value, such as a date in a page parameter from JSON, TOML, or YAML front matter, quoted or unquoted. A string must be a [parsable representation](#usage) of a date/time value. If the `INPUT` is a `time.Time` value, the function returns the same date/time.
 
 `TIMEZONE`
 : (`string`) Optional. The [time zone](g) to use when the `INPUT` does not include a [time zone offset](g). Use an empty string or `UTC` for [UTC](g), `Local` for the system's local time zone, or any location in the [IANA Time Zone database][]. The list of valid time zones may depend on the system. The function ignores this argument if the `INPUT` is a `time.Time` value. To represent a `time.Time` value in a different time zone, use the [`time.In`][] function.
@@ -45,7 +45,7 @@ Setting the time zone of a string without a time zone offset:
 {{ time.AsTime "15 Oct 2023" "America/Los_Angeles" }} → 2023-10-15 00:00:00 -0700 PDT (time.Time)
 ```
 
-Converting a custom date in YAML front matter, such as an `eventDate` parameter set to `2023-10-15` under the `params` key, and calling a method on the returned value:
+Converting a date in YAML front matter, such as an `eventDate` page parameter set to `2023-10-15` under the `params` key, and calling a method on the returned value:
 
 ```go-html-template
 {{ with .Params.eventDate }}
@@ -57,6 +57,5 @@ Converting a custom date in YAML front matter, such as an `eventDate` parameter 
 [`time.In`]: /functions/time/in/
 [`time.Time`]: /quick-reference/data-types/#dates-and-times
 [`timeZone`]: /configuration/all/#timezone
-[custom page parameters]: /content-management/front-matter/#parameters
 [functions]: /functions/time/
 [methods]: /methods/time/
