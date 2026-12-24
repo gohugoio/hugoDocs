@@ -5,7 +5,7 @@
 	<div class="content">
 		{{ with .Description }}
 			<div class="lead">
-				{{ . | markdownify }}
+				{{ $.RenderString . }}
 			</div>
 		{{ end }}
 		{{ if .Params.show_publish_date }}
