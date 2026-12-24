@@ -18,6 +18,9 @@ This documentation follows the [Diátaxis][] model, which organizes content into
 
 The Tutorials, Guides, Concepts, and Reference sections of this documentation match these four quadrants. Write each page for one type of content. When readers need content of another type, link to it instead of including it on the page.
 
+> [!NOTE]
+> The transition to the Diátaxis model is in progress. Some pages still combine more than one type of content. When you create or edit a page, follow the model regardless.
+
 ## Get started
 
 You do not need to read the entire style guide before you contribute. A maintainer reviews every pull request and suggests changes when needed.
