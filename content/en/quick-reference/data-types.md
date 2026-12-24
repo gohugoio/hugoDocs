@@ -138,6 +138,7 @@ Data type|Description|Methods
 `hmaps.Params`|A map of parameters with case-insensitive keys|[`Params`][]
 `hstore.Scratch`|A data structure for storing and manipulating keyed values|[`Store`][]
 `hugolib.ShortcodeWithPage`|A shortcode|[Shortcode][]
+`images.ImageResource`|An image resource, such as a JPEG or PNG file|[Resource][]
 `navigation.Menu`|A collection of menu entries|[Menu][]
 `navigation.MenuEntry`|A menu entry|[Menu entry][]
 `page.OutputFormat`|An output format of a page|[Output format][]
@@ -146,6 +147,7 @@ Data type|Description|Methods
 `page.Pages`|A collection of pages|[Pages][]
 `page.PagesGroup`|A collection of pages, grouped by a common value|[Group][]
 `page.Site`|A site|[Site][]
+`page.Sites`|A collection of sites|[`hugo.Sites`][]
 `page.Taxonomy`|A taxonomy and its terms|[Taxonomy][]
 `resource.Resource`|A [resource](g), such as an image or stylesheet|[Resource][]
 `resource.Resources`|A collection of resources|[`Resources`][]
@@ -237,6 +239,7 @@ Similarly, some function pages show `[]any` as the returned data type when the f
 [`compare.Lt`]: /functions/compare/lt/
 [`compare.Ne`]: /functions/compare/ne/
 [`fmt.Printf`]: /functions/fmt/printf/
+[`hugo.Sites`]: /functions/hugo/sites/
 [`if`]: /functions/go-template/if/
 [`isPlainText`]: /configuration/output-formats/#isplaintext
 [`partials.Include`]: /functions/partials/include/
