@@ -48,7 +48,7 @@ A fictional example using all of the above options:
 
 ## Index content headings
 
-Hugo can index the headings in your content and use this to find related content. You can enable this by adding a index of type `fragments` to your `related` configuration:
+Hugo can index the headings in your content and use this to find related content. You can enable this by adding an index of type `fragments` to your `related` configuration:
 
 {{< code-toggle file=hugo >}}
 [related]
