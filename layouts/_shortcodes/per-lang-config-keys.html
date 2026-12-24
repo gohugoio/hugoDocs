@@ -3,8 +3,8 @@ Renders a responsive grid of the configuration keys that can be defined
 separately for each language.
 
 This list is curated. It omits keys that Hugo accepts per language but that are
-not useful to localize, such as cascade, mediaTypes, outputFormats, and
-security.
+not useful to localize, such as cascade, mediaTypes, and outputFormats. It also
+omits newContentEditor and security, which Hugo rejects per language.
 */}}
 
 {{- $siteConfigKeys := slice
