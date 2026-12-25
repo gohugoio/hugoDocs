@@ -27,7 +27,7 @@ A value you set for an allowlist replaces the default value rather than adding t
 
   See the [classification][] table for a mapping of content formats to media types.
 
-This applies to content that Hugo renders as pages. It does not apply to resources added with the `AddResource` method in content adapters, which are published as is (if configured so).
+  This applies to content that Hugo renders as pages. It does not apply to resources added with the `AddResource` method in content adapters, which are published as is (if configured so).
 
 `enableInlineShortcodes`
 : (`bool`) Whether to enable [inline shortcodes][]. Default is `false`.
