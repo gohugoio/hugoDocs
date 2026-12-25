@@ -12,6 +12,7 @@ Hugo's security model defines these trust boundaries:
 - Templates in the `layouts` directory are trusted.
 - Files in the `archetypes`, `assets`, `data`, `i18n`, `resources`, and `static` directories are trusted.
 - Content in the `content` directory is not trusted, including content that [content adapters][] produce. For content adapters, this applies to the result of the adapter. The exception is when you enable [inline shortcodes][].
+- `security.allowContent` applies to content that Hugo renders: pages, including content files inside page bundles, and pages added with `AddPage` in content adapters. Other bundled files, and all resources added with `AddResource`, are published as is (if so configured), whatever their media type.
 - The development server, `hugo server`, and its LiveReload script are trusted and are for _local_ development only.
 - Hugo is not an online production server, so malformed input that causes the build to fail, such as malformed front matter, is not a denial of service (DoS). This also applies to input that causes a runtime error such as `fatal error: stack overflow`. Report these as [bugs][].
 
