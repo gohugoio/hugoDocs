@@ -26,7 +26,7 @@ weight = 10
 author = 'John Smith'
 {{< /code-toggle >}}
 
-Front matter fields may be [boolean](g), [integer](g), [float](g), [string](g), [arrays](g), or [maps](g). Note that the TOML format also supports unquoted date/time values.
+Front matter fields may be [boolean](g), [integer](g), [float](g), [string](g), [arrays](g), or [maps](g). The TOML format also supports unquoted date/time values. Hugo converts the four predefined [date fields](#dates) to `time.Time` values, but the [data type of a date][] in a [page parameter](g) depends on the front matter format and whether the value is quoted.
 
 ## Fields
 
@@ -339,6 +339,7 @@ If a date/time string includes a time zone offset, Hugo uses that offset. Otherw
 [cascade values in your project configuration]: /configuration/cascade/
 [content format]: /content-management/formats/
 [content formats]: /content-management/formats/#classification
+[data type of a date]: /quick-reference/data-types/#dates-and-times
 [leaf bundles]: /content-management/organization/#leaf-bundles
 [menus]: /content-management/menus/#define-in-front-matter
 [output formats for the page kind]: /configuration/outputs/#outputs-per-page
