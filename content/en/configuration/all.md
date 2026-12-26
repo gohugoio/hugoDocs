@@ -206,6 +206,8 @@ Each top-level key in the project configuration is either a general setting or a
 `printPathWarnings`
 : (`bool`) Whether to log WARNINGs when Hugo publishes two or more files to the same path. Default is `false`.
 
+  This setting does not detect collisions where Hugo publishes only one of the pages, such as when both `content/a.md` and `content/a/index.md` exist. In that case, the content of the published page is indeterminate.
+
 `printUnusedTemplates`
 : (`bool`) Whether to log WARNINGs for each unused template. Default is `false`.
 

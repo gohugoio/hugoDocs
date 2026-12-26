@@ -10,7 +10,7 @@ The `outputFormats` key defines the output formats that Hugo can render.
 
 {{% glossary-term "output format" %}}
 
-You can output a page in as many formats as you want. Define any number of output formats, provided each resolves to a unique file system path. Hugo does not report an error if two output formats resolve to the same path. Instead, one file silently overwrites the other. Use the [`printPathWarnings`][] setting to detect duplicate paths.
+You can output a page in as many formats as you want. Define any number of output formats, provided each resolves to a unique file system path. If two output formats resolve to the same path, they collide, and the content of the published file is indeterminate. Hugo does not report the collision as an error. Use the `--printPathWarnings` flag when building your project to detect these collisions.
 
 This is the default output format configuration in tabular form:
 
@@ -195,7 +195,6 @@ Each output format requires a template. Include the output format name in the te
 [`html/template`]: https://pkg.go.dev/html/template
 [`partials.IncludeCached`]: /functions/partials/includecached/
 [`partials.Include`]: /functions/partials/include/
-[`printPathWarnings`]: /configuration/all/#printpathwarnings
 [`text/template`]: https://pkg.go.dev/text/template
 [`uglyURLs`]: /configuration/ugly-urls/
 [alias redirects]: /content-management/urls/#aliases

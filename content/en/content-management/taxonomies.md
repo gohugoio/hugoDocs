@@ -105,9 +105,9 @@ A page parameter such as `tags` becomes a taxonomy field only when your project 
 
 Hugo creates the [logical path](g) of each term page from the term, converting it to lower case and replacing each space with a hyphen. Terms with the same logical path are the same term. For example, `Tag A`, `tag a`, and `tag-a` are the same term, and Hugo publishes its page to `/tags/tag-a/`.
 
-When your content assigns the same term with different capitalization, spaces, or hyphens, such as `Tag A` in one page and `tag-a` in another, Hugo creates the term page title from one of them, and the choice may change from one build to the next. To get a consistent title, write the term the same way everywhere, or set the `title` in the front matter of the [term page](#metadata).
+When your content assigns the same term with different capitalization, spaces, or hyphens, such as `Tag A` in one page and `tag-a` in another, Hugo creates the term page title from one of them, and the choice is indeterminate. To get a consistent title, write the term the same way everywhere, or set the `title` in the front matter of the [term page](#metadata).
 
-Hugo then removes most punctuation from the logical path to create the [URL path][]. As a result, two different terms can have the same URL path. For example, `a,b` and `a:b` are different terms, but Hugo publishes both term pages to `/tags/ab/`, and one overwrites the other. Use the `--printPathWarnings` flag when building your project to detect these collisions.
+Hugo then removes most punctuation from the logical path to create the [URL path][]. As a result, two different terms can have the same URL path. For example, `a,b` and `a:b` are different terms, but Hugo publishes both term pages to `/tags/ab/`, and the content of the published page is indeterminate. Use the `--printPathWarnings` flag when building your project to detect these collisions.
 
 To prevent collisions, and to be able to create a term page for any term on any operating system, limit each term to letters, digits, spaces, and these characters: `_` `-` `#` `+` `.` `@` `~`
 

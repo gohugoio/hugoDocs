@@ -116,7 +116,7 @@ Next, create a home page template specifically for the `redirects` output format
 
 To ensure the resulting `_redirects` file is valid, the template uses the [`strings.FindRE`][] function to check for whitespace such as tabs or newlines within the alias string. If whitespace is detected, Hugo will throw an error and fail the build to prevent generating an invalid file.
 
-The template also fails the build if two or more pages define the same alias, or if an alias matches the URL of an existing page. When `disableAliases` is `true`, the `--printPathWarnings` flag cannot detect these collisions. If an alias matches the URL of an existing page, some hosting providers serve the page, while others follow the redirect.
+The template also fails the build if two or more pages define the same alias, or if an alias matches the URL of an existing page. When `disableAliases` is `true`, the `--printPathWarnings` flag does not detect these collisions. If an alias matches the URL of an existing page, some hosting providers serve the page, while others follow the redirect.
 
 ```go-html-template {file="layouts/home.redirects" copy=true}
 {{- if site.IsDefault -}}

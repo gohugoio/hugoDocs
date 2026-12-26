@@ -378,7 +378,7 @@ content/
 
 ## Page collisions
 
-Two or more pages collide when they have the same publication path. Due to concurrency, the content of the published page is indeterminate. Consider this example:
+Two or more pages collide when they have the same path or the same publication path. In either case, the content of the published page is indeterminate. You cannot define the processing order. Consider this example:
 
 ```tree
 content/
@@ -388,9 +388,9 @@ content/
     └── the-hunchback-of-notre-dame.md
 ```
 
-If the content adapter also creates `books/the-hunchback-of-notre-dame`, the content of the published page is indeterminate. You can not define the processing order.
+If the content adapter also creates `books/the-hunchback-of-notre-dame`, Hugo publishes only one of the pages and does not report the collision.
 
-To detect page collisions, use the `--printPathWarnings` flag when building your project.
+If two pages have different paths but the same publication path, such as when they have the same `slug`, Hugo publishes both of them to the same file. Use the `--printPathWarnings` flag when building your project to detect these collisions.
 
 [content dimensions]: /content-management/content-dimensions/
 [content formats]: /content-management/formats/#classification
