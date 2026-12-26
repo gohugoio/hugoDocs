@@ -33,7 +33,7 @@ Front matter fields may be [boolean](g), [integer](g), [float](g), [string](g), 
 The most common front matter fields are `date`, `draft`, `title`, and `weight`, but you can specify metadata using any of these fields.
 
 > [!NOTE]
-> These field names are reserved. Do not use them for your own data. Create page parameters under the `params` key instead, as described in [parameters](#parameters).
+> These are predefined fields. Do not use their names for your own data. Create page parameters under the `params` key instead, as described in [parameters](#parameters).
 >
 > To access a predefined field from a template, call the corresponding method on a `Page` object, as described for each field.
 
@@ -174,17 +174,17 @@ tag = 'tags'
 genre = 'genres'
 {{< /code-toggle >}}
 
-Add taxonomy terms to front matter:
+Add taxonomy terms under the `params` key in front matter, as described in [assign terms to content][]:
 
 {{< code-toggle file=content/example.md fm=true >}}
 title = 'Example'
 date = 2024-02-02T04:14:54-08:00
 draft = false
 weight = 10
-tags = ['red','blue']
-genres = ['mystery','romance']
 [params]
 author = 'John Smith'
+tags = ['red','blue']
+genres = ['mystery','romance']
 {{< /code-toggle >}}
 
 You can add taxonomy terms to the front matter of any of these [page kinds](g):
@@ -334,6 +334,7 @@ If a date/time string includes a time zone offset, Hugo uses that offset. Otherw
 [`timeZone`]: /configuration/all/#timezone
 [aliases]: /content-management/urls/#aliases
 [assign content to sites]: /content-management/content-dimensions/#assign-content-to-sites
+[assign terms to content]: /content-management/taxonomies/#assign-terms-to-content
 [build options]: /content-management/build-options/
 [cascade values in your project configuration]: /configuration/cascade/
 [content format]: /content-management/formats/

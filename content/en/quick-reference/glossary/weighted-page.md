@@ -2,4 +2,4 @@
 title: weighted page
 ---
 
-Contained within a [_taxonomy object_](g), a _weighted page_ is a [_map_](g) with two [_elements_](g): a `Page` object, and its [_taxonomic weight_](g) as defined in front matter. Access the elements using the `Page` and `Weight` keys.
+Contained within a [_taxonomy object_](g), a _weighted page_ is an [_object_](g) that pairs a page with its [_taxonomic weight_](g). Use the `Page` and `Weight` methods to access them.
