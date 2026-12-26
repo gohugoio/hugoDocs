@@ -66,10 +66,11 @@ Moonrise Kingdom            <- Value
 
 ### Assign terms in front matter
 
-Continuing with the example above, assign the terms for each movie in its front matter. Use the plural name of each taxonomy as the field name, and assign the terms as an array, even when a movie has only one term for a given taxonomy:
+Continuing with the example above, assign the terms for each movie under the `params` key in its front matter, as described in [assign terms to content](#assign-terms-to-content). Use the plural name of each taxonomy as the [page parameter](g) name, and assign the terms as an array, even when a movie has only one term for a given taxonomy:
 
 {{< code-toggle file=content/movies/unbreakable.md fm=true >}}
 title = 'Unbreakable'
+[params]
 actors = ['Bruce Willis','Samuel L. Jackson']
 directors = ['M. Night Shyamalan']
 {{< /code-toggle >}}
@@ -89,13 +90,16 @@ See [configure taxonomies][].
 
 ## Assign terms to content
 
-To assign one or more terms to a page, create a front matter field using the plural name of the taxonomy, then add terms to the corresponding array. For example:
+To assign one or more terms to a page, create a page parameter under the `params` key in front matter, using the plural name of the taxonomy as the parameter name, then add terms to the corresponding array. For example:
 
 {{< code-toggle file=content/example.md fm=true >}}
 title = 'Example'
+[params]
 tags = ['Tag A','Tag B']
 categories = ['Category A','Category B']
 {{< /code-toggle >}}
+
+A page parameter such as `tags` becomes a taxonomy field only when your project configuration defines the taxonomy, as described in [configure taxonomies][]. Place taxonomy fields under the `params` key with your other page parameters, and use the top level of front matter only for [predefined fields](g).
 
 ## Term names
 
@@ -148,13 +152,14 @@ Then call the partial from your base template. Hugo runs it once for each site.
 
 {{% glossary-term "taxonomic weight" %}}
 
-Assign a taxonomic weight using a front matter key named `[taxonomy_name]_weight`.
+Assign a taxonomic weight using a page parameter named `[taxonomy_name]_weight`, and place it under the `params` key with the terms. For example:
 
 {{< code-toggle file="content/courses/organic-chemistry.md" fm=true >}}
 title = 'Organic Chemistry'
 weight = 10
-tags_weight = 1000
+[params]
 tags = ['chemistry','science']
+tags_weight = 1000
 {{</ code-toggle >}}
 
 With the front matter above, the `organic-chemistry` page will float towards the top of the list on section and home pages, and it will sink towards the bottom of the list on the `chemistry` and `science` term pages.

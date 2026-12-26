@@ -58,7 +58,7 @@ The `Path` method on a `Page` object returns a value regardless of whether the p
 ```tree
 content/
 └── posts/
-    └── post-1.md  <-- front matter: tags = ['hugo']
+    └── post-1.md  <-- front matter: params.tags = ['hugo']
 ```
 
 When you build the site:

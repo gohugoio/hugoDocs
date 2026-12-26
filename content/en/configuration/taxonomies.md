@@ -35,17 +35,18 @@ disableKinds = ['taxonomy','term']
 
 ## Examples
 
-To assign terms to a page using the default taxonomies, use each taxonomy's plural name as the key in front matter:
+To assign terms to a page using the default taxonomies, use each taxonomy's plural name as a key under the `params` key in front matter, as described in [assign terms to content][]:
 
 <!-- markdownlint-disable MD007 MD032 -->
 {{< code-toggle file=content/example.md fm=true >}}
 title: Example
-categories:
-  - vegetarian
-  - gluten-free
-tags:
-  - appetizer
-  - main course
+params:
+  categories:
+    - vegetarian
+    - gluten-free
+  tags:
+    - appetizer
+    - main course
 {{< /code-toggle >}}
 <!-- markdownlint-enable MD007 MD032 -->
 
@@ -61,13 +62,15 @@ Then in front matter:
 <!-- markdownlint-disable MD007 MD032 -->
 {{< code-toggle file=content/example.md fm=true >}}
 title: Example
-author:
-  - Robert Smith
+params:
+  author:
+    - Robert Smith
 {{< /code-toggle >}}
 <!-- markdownlint-enable MD007 MD032 -->
 
 The example above illustrates that even with a single term, the value is still provided as an array.
 
 [`disableKinds`]: /configuration/all/#disablekinds
+[assign terms to content]: /content-management/taxonomies/#assign-terms-to-content
 [localized settings]: /configuration/languages/#localized-settings
 [taxonomies]: /content-management/taxonomies/

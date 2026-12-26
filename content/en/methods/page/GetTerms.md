@@ -11,6 +11,7 @@ Given this front matter:
 
 {{< code-toggle file=content/books/les-miserables.md fm=true >}}
 title = 'Les Misérables'
+[params]
 tags = ['historical','classic','fiction']
 {{< /code-toggle >}}
 

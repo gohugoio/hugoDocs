@@ -4,4 +4,4 @@ params:
   reference: /content-management/taxonomies/#taxonomic-weight
 ---
 
-Defined in front matter and unique to each taxonomy, a _taxonomic weight_ is a [_weight_](g) that determines the sort order of page collections contained within a [_taxonomy object_](g).
+A _taxonomic weight_ is a [_weight_](g) that determines the sort order of the pages assigned to a [_term_](g). Define it as a [_page parameter_](g) named after the taxonomy, such as `tags_weight`.

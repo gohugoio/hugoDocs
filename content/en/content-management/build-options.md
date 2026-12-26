@@ -3,7 +3,7 @@ title: Build options
 description: Build options help define how Hugo must treat a given page when building your project.
 ---
 
-Build options are stored in a reserved front matter object named `build` with these defaults:
+Build options are stored in a predefined front matter field named `build` with these defaults:
 
 {{< code-toggle file=content/example/index.md fm=true >}}
 [build]
