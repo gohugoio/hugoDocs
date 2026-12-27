@@ -11,7 +11,7 @@ Deploy your project to a cloud provider
 
 Deploy your project to a cloud provider
 
-See https://gohugo.io/hosting-and-deployment/hugo-deploy/ for detailed
+See https://gohugo.io/host-and-deploy/deploy-with-hugo/ for detailed
 documentation.
 
 

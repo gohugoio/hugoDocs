@@ -52,7 +52,7 @@ hugo build [flags]
       --poll string                         set this to a poll interval, e.g --poll 700ms, to use a poll based approach to watch for file system changes
       --printI18nWarnings[=true|false]      print missing translations
       --printMemoryUsage[=true|false]       print memory usage to screen at intervals
-      --printPathWarnings[=true|false]      print warnings on duplicate target paths etc.
+      --printPathWarnings[=true|false]      print warnings when two or more files are published to the same path
       --printUnusedTemplates[=true|false]   print warnings on unused templates.
       --quiet[=true|false]                  build in quiet mode
       --renderSegments strings              named segments to render (configured in the segments config)
