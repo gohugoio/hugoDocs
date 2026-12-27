@@ -60,7 +60,7 @@ hugo server [command] [flags]
       --pprof[=true|false]                  enable the pprof server (port 8080)
       --printI18nWarnings[=true|false]      print missing translations
       --printMemoryUsage[=true|false]       print memory usage to screen at intervals
-      --printPathWarnings[=true|false]      print warnings on duplicate target paths etc.
+      --printPathWarnings[=true|false]      print warnings when two or more files are published to the same path
       --printUnusedTemplates[=true|false]   print warnings on unused templates.
       --renderSegments strings              named segments to render (configured in the segments config)
       --renderStaticToDisk[=true|false]     serve static files from disk and dynamic files from memory
