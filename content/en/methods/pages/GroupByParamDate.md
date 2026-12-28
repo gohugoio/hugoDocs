@@ -15,7 +15,7 @@ The `GroupByParamDate` method on a `Pages` object returns the given page collect
 Passing the name of a predefined field, such as `date`, to the `GroupByParamDate` method is deprecated. Use the corresponding grouping method instead, such as `GroupByDate`. Hugo does not log a deprecation warning in every case.
 {{< /deprecated-in >}}
 
-Hugo converts the value of the parameter to a date. If a page does not have the parameter, or if Hugo cannot convert its value to a date, Hugo uses the zero time value. With a `LAYOUT` of `January 2006`, the [`Key`](#key) method on its group returns `January 0001`.
+Hugo converts the value of the parameter to a date. If a page does not have the parameter, or if Hugo cannot convert its value to a date, Hugo uses the [zero time](g) value. With a `LAYOUT` of `January 2006`, the [`Key`](#key) method on its group returns `January 0001`.
 
 {{% include "/_common/pages-group-methods.md" %}}
 

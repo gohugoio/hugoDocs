@@ -19,7 +19,7 @@ enableGitInfo = true
 
 Retrieving commit metadata may increase build times for large projects.
 
-When you set [`enableGitInfo`][] to `true`, the [`Lastmod`][] method on a `Page` object returns the author date of the last commit for the file, unless you change the [date configuration][].
+When you set [`enableGitInfo`][] to `true`, the [`Lastmod`][] method on a `Page` object returns the author date of the last commit for the file, unless you change the [front matter configuration][].
 
 Hugo retrieves commit metadata for files tracked in your project's local repository.
 
@@ -109,7 +109,7 @@ Rendering the five oldest commits, from oldest to most recent:
 [`Lastmod`]: /methods/page/lastmod/
 [`enableGitInfo`]: /configuration/all/#enablegitinfo
 [`replacements`]: /configuration/module/#replacements
-[date configuration]: /configuration/front-matter/#dates
+[front matter configuration]: /configuration/front-matter/
 [gitmailmap]: https://git-scm.com/docs/gitmailmap
 [hosting guides]: /host-and-deploy/
 [module replacement]: /hugo-modules/use-modules/#replace

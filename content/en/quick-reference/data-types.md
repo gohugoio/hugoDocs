@@ -84,12 +84,13 @@ Source|Data type
 :--|:--
 The four predefined [front matter dates][]|`time.Time`
 The [`time.AsTime`][], `time.In`, and [`time.Now`][] functions|`time.Time`
+A page parameter directly under `params` that you use as a [date source][], unless defined by a content adapter|`time.Time`
 A date in a page parameter, in JSON or YAML front matter|`string`
 A quoted date in a page parameter, in TOML front matter|`string`
 An unquoted date in a page parameter, in TOML front matter, with a time zone offset|`time.Time`
 An unquoted date in a page parameter, in TOML front matter, without a time zone offset|`toml.LocalDate` or `toml.LocalDateTime`
 
-Of the dates in page parameters, only an unquoted TOML date with a time zone offset is a `time.Time` value. To use any other date in a page parameter with the time methods, convert it to a `time.Time` value with the `time.AsTime` function:
+Unless you use it as a date source, a date in a page parameter is a `time.Time` value only if it is an unquoted TOML date with a time zone offset. To use any other date in a page parameter with the time methods, convert it to a `time.Time` value with the `time.AsTime` function:
 
 ```go-html-template
 {{ printf "%T" .Params.eventDate }} → string
@@ -259,5 +260,6 @@ Similarly, some function pages show `[]any` as the returned data type when the f
 [`time.Now`]: /functions/time/now/
 [`timeZone`]: /configuration/all/#timezone
 [`with`]: /functions/go-template/with/
+[date source]: /configuration/front-matter/#page-parameters
 [front matter dates]: /content-management/front-matter/#dates
 [time methods]: /methods/time/

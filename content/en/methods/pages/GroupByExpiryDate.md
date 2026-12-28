@@ -9,7 +9,7 @@ params:
 
 ## Usage
 
-The `GroupByExpiryDate` method on a `Pages` object returns the given page collection grouped by the expiration date of each page, as returned by the [`ExpiryDate`][] method, with the groups in descending order by default. The [front matter date settings][] in your project configuration determine the value that the method returns. A page without an expiration date has the zero time value. With a `LAYOUT` of `January 2006`, the [`Key`](#key) method on its group returns `January 0001`.
+The `GroupByExpiryDate` method on a `Pages` object returns the given page collection grouped by the expiration date of each page, as returned by the [`ExpiryDate`][] method, with the groups in descending order by default. The [front matter configuration][] determines the value that the `ExpiryDate` method returns. A page without an expiration date has the [zero time](g) value. With a `LAYOUT` of `January 2006`, the [`Key`](#key) method on its group returns `January 0001`.
 
 {{% include "/_common/pages-group-methods.md" %}}
 
@@ -59,4 +59,4 @@ Grouping by year and month, and sorting the pages within each group by title:
 ```
 
 [`ExpiryDate`]: /methods/page/expirydate/
-[front matter date settings]: /configuration/front-matter/#dates
+[front matter configuration]: /configuration/front-matter/

@@ -20,10 +20,10 @@ The last modification date is a [`time.Time`][] value. Format and localize the v
 {{ .Lastmod | time.Format ":date_medium" }} → Oct 19, 2023
 ```
 
-In the example above we explicitly set the last modification date in front matter. With Hugo's default configuration, the `Lastmod` method returns the front matter value. Change the [date configuration][] to set fallback values if the last modification date is not defined in front matter, or to use the author date of the last Git commit for the file, as described in [`GitInfo`][].
+In the example above we explicitly set the last modification date in front matter. With Hugo's default configuration, the `Lastmod` method returns the front matter value. Change the [front matter configuration][] to set fallback values if the last modification date is not defined in front matter, or to use the author date of the last Git commit for the file, as described in [`GitInfo`][].
 
 [`GitInfo`]: /methods/page/gitinfo/
 [`time.Format`]: /functions/time/format/
 [`time.Time`]: /quick-reference/data-types/#dates-and-times
-[date configuration]: /configuration/front-matter/#dates
+[front matter configuration]: /configuration/front-matter/
 [time methods]: /methods/time/
