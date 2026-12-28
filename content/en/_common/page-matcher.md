@@ -35,6 +35,8 @@ A _page matcher_ filters pages by logical path, page kind, environment, or site.
   `./*-draft`|`/*-draft`|`/books/*-draft`
   `**/fiction`|`**/fiction`|`**/fiction`
 
+  In the front matter of `content/books/_index.md`, `books/fiction/**` resolves to `/books/books/fiction/**` because the pattern is relative to `/books`. To match pages in `/books/fiction`, use `fiction/**` or `/books/fiction/**` instead.
+
 [front matter cascade]: /content-management/front-matter/#cascade-1
 
 `sites`
