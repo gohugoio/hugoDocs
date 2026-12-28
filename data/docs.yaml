@@ -2352,6 +2352,8 @@ config:
   search:
     chunkSize: 81920
     enable: false
+    excludeSelectors:
+    - '[data-hugo-search-exclude]'
     excludes: null
     facets: null
     fields:

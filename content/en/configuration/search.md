@@ -30,6 +30,9 @@ This is the default configuration:
 `excludes`
 : (`slice`) A slice of [page matchers](#page-matchers) that select the pages to omit from the index. Exclusions take precedence over `includes`.
 
+`excludeSelectors`
+: {{< new-in 0.174.0 />}} (`[]string`) A slice of [selectors](#selectors) that match the HTML elements to omit from the index. Hugo omits each matching element, including everything within it, from the page content and summary. A value you set for `excludeSelectors` replaces the default value. To index all elements, set this to an empty slice.
+
 `facets`
 : (`[]string`) A slice of front matter keys whose values you can use to filter search results. Each key is either a [predefined field][] or a [page parameter][].
 
@@ -114,6 +117,44 @@ The `includes` and `excludes` settings each accept a slice of page matchers. A p
 
 {{% include "/_common/page-matcher.md" %}}
 
+## Selectors
+
+Use selectors in the `excludeSelectors` setting to omit parts of a page from the index, such as code blocks or a complex table. The syntax is a subset of the CSS selector syntax:
+
+Selector|Matches
+:--|:--
+`pre`|Elements with the given name
+`.highlight`|Elements with the given class
+`#changelog`|The element with the given `id` attribute
+`[data-foo]`|Elements with the given attribute
+`[data-foo="bar"]`|Elements with the given attribute and value
+
+You can combine these to match elements that meet every condition, such as `div.highlight`. The build fails if you use any other CSS selector syntax, such as `div > pre`, `a:hover`, or a comma-separated list. To match any one of several selectors, add each one to the slice.
+
+With the default configuration, Hugo omits elements that have a `data-hugo-search-exclude` attribute. To omit a single element, add the attribute in your templates, or use a [Markdown attribute](g) in your content. This example requires that you [enable Markdown attributes for block elements][]:
+
+```md {file="content/example.md"}
+Size|Price
+:--|:--
+Small|10
+Large|20
+{data-hugo-search-exclude=true}
+```
+
+Hugo matches the attribute regardless of its value, so `data-hugo-search-exclude=false` also omits the element.
+
+This configuration omits all code blocks in addition to the elements that have the attribute:
+
+{{< code-toggle file=hugo >}}
+[search]
+excludeSelectors = ['[data-hugo-search-exclude]', 'pre']
+{{< /code-toggle >}}
+
+When you omit a heading, Hugo still indexes the content that follows it. To omit an entire section, wrap it in an element that matches a selector.
+
+> [!NOTE]
+> These selectors affect the search index only. The omitted content remains visible on the published page.
+
 ## Cache headers
 
 When you build your project in any [environment](g) other than `development`, Hugo includes a hash of the file content in the name of each chunk, record bucket, metadata bucket, and facet file in the search index, such as `c_004cd3a6e0.json`. Because the file name changes when the content changes, you can configure your server to cache these files indefinitely. Do not cache the `meta.json` file this way, because it lists the names of the current files.
@@ -170,6 +211,7 @@ kind = 'page'
 [`Title`]: /methods/page/title/
 [`cleanDestinationDir`]: /configuration/build/#clean-destination-directory
 [`parser.autoDefinitionTermID`]: /configuration/markup/#parserautodefinitiontermid
+[enable Markdown attributes for block elements]: /content-management/markdown-attributes/#block-elements
 [localized settings]: /configuration/languages/#localized-settings
 [page parameter]: /content-management/front-matter/#parameters
 [predefined field]: /content-management/front-matter/#fields
