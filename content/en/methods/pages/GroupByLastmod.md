@@ -9,7 +9,7 @@ params:
 
 ## Usage
 
-The `GroupByLastmod` method on a `Pages` object returns the given page collection grouped by the last modification date of each page, as returned by the [`Lastmod`][] method, with the groups in descending order by default. The [front matter date settings][] in your project configuration determine the value that the method returns. A page without a last modification date has the zero time value. With a `LAYOUT` of `January 2006`, the [`Key`](#key) method on its group returns `January 0001`.
+The `GroupByLastmod` method on a `Pages` object returns the given page collection grouped by the last modification date of each page, as returned by the [`Lastmod`][] method, with the groups in descending order by default. The [front matter configuration][] determines the value that the `Lastmod` method returns. A page without a last modification date has the [zero time](g) value. With a `LAYOUT` of `January 2006`, the [`Key`](#key) method on its group returns `January 0001`.
 
 {{% include "/_common/pages-group-methods.md" %}}
 
@@ -59,4 +59,4 @@ Grouping by year and month, and sorting the pages within each group by title:
 ```
 
 [`Lastmod`]: /methods/page/lastmod/
-[front matter date settings]: /configuration/front-matter/#dates
+[front matter configuration]: /configuration/front-matter/

@@ -22,9 +22,9 @@ The expiry date is a [`time.Time`][] value. Format and localize the value with t
 {{ .ExpiryDate | time.Format ":date_medium" }} → Oct 19, 2024
 ```
 
-In the example above we explicitly set the expiry date in front matter. With Hugo's default configuration, the `ExpiryDate` method returns the front matter value. Change the [date configuration][] to set fallback values if the expiry date is not defined in front matter.
+In the example above we explicitly set the expiry date in front matter. With Hugo's default configuration, the `ExpiryDate` method returns the front matter value. Change the [front matter configuration][] to set fallback values if the expiry date is not defined in front matter.
 
 [`time.Format`]: /functions/time/format/
 [`time.Time`]: /quick-reference/data-types/#dates-and-times
-[date configuration]: /configuration/front-matter/#dates
+[front matter configuration]: /configuration/front-matter/
 [time methods]: /methods/time/
