@@ -131,7 +131,10 @@ Selector|Matches
 
 You can combine these to match elements that meet every condition, such as `div.highlight`. The build fails if you use any other CSS selector syntax, such as `div > pre`, `a:hover`, or a comma-separated list. To match any one of several selectors, add each one to the slice.
 
-With the default configuration, Hugo omits elements that have a `data-hugo-search-exclude` attribute. To omit a single element, add the attribute in your templates, or use a [Markdown attribute](g) in your content. This example requires that you [enable Markdown attributes for block elements][]:
+With the default configuration, Hugo omits elements that have a `data-hugo-search-exclude` attribute. Hugo looks for these elements in the rendered page content and summary, not in the published page, so the attribute has no effect when you add it to a base or page template. To omit an entire page, use the [`excludes`](#page-matchers) setting instead.
+
+To omit a single element, add the attribute to the element in a [shortcode](g) or [render hook](g) template, or use a [Markdown attribute](g) in your content. This example requires that you [enable Markdown attributes for block elements][]:
+
 
 ```md {file="content/example.md"}
 Size|Price
