@@ -1,6 +1,6 @@
 ---
 title: Build options
-description: Build options help define how Hugo must treat a given page when building your project.
+description: Use build options to control whether Hugo renders a page, includes it in page collections, and publishes its resources.
 ---
 
 Build options are stored in a predefined front matter field named `build` with these defaults:
@@ -13,24 +13,30 @@ render = 'always'
 {{< /code-toggle >}}
 
 `list`
-: When to include the page within page collections. Specify one of:
+: Whether to include the page in global and local [page collections](g), as defined below. One of:
 
-  - `always`: Include the page in _all_ page collections. For example, `site.RegularPages`, `.Pages`, etc. This is the default value.
-  - `local`: Include the page in _local_ page collections. For example, `.RegularPages`, `.Pages`, etc. Use this option to create fully navigable but headless content sections.
-  - `never`: Do not include the page in _any_ page collection.
+  - `always`: Include the page in global and local collections. This is the default.
+  - `local`: Include the page in local collections, but exclude it from global collections, the sitemap, and menus defined in its front matter. Use this option to create fully navigable but headless content sections.
+  - `never`: Exclude the page from global collections, local collections, the sitemap, and menus defined in its front matter.
+
+  A global collection contains pages from anywhere in the site. The `Pages` and `RegularPages` methods on a `Site` object return global collections.
+
+  A local collection contains only the pages that belong to a specific page, such as the pages in a section or the pages associated with a term. The `Pages`, `RegularPages`, `RegularPagesRecursive`, and `Sections` methods on a `Page` object return local collections. The `Sections` method on a `Site` object also returns a local collection, because it returns the sections that belong to the home page.
+
+  This option does not affect the collections returned by the `AllTranslations`, `Ancestors`, `GetTerms`, `Rotate`, and `Translations` methods on a `Page` object, or the pages listed under each term returned by the `Taxonomies` method on a `Site` object.
 
 `publishResources`
-: Applicable to [page bundles][], determines whether to publish the associated [page resources][]. Specify one of:
+: Whether to publish the [page resources][] of a [page bundle][]. One of:
 
-  - `true`: Always publish resources. This is the default value.
-  - `false`: Only publish a resource when a template calls its [`Permalink`][], [`RelPermalink`][], or [`Publish`][] method, or passes it to the [`resources.Publish`][] function.
+  - `true`: Publish all page resources except content files. This is the default.
+  - `false`: Publish a page resource only when a template calls its [`Permalink`][], [`RelPermalink`][], or [`Publish`][] method, or passes it to the [`resources.Publish`][] function.
 
 `render`
-: When to render the page. Specify one of:
+: Whether to render the page to disk and assign its `Permalink` and `RelPermalink` values. One of:
 
-  - `always`: Always render the page to disk. This is the default value.
-  - `link`: Do not render the page to disk, but assign `Permalink` and `RelPermalink` values.
-  - `never`: Never render the page to disk, and exclude it from all page collections.
+  - `always`: Render the page and assign the values. This is the default.
+  - `link`: Assign the values, but do not render the page. The sitemap includes the page unless you set `list` to `local` or `never`.
+  - `never`: Do not render the page or assign the values. This also excludes the page from taxonomies and the sitemap, regardless of the `list` value.
 
 > [!NOTE]
 > The [`Page.GetPage`][] and [`Site.GetPage`][] methods return any page, regardless of its build options.
@@ -100,7 +106,7 @@ content/
 └── _index.md         <-- home page
 ```
 
-Set the build options in front matter of the branch bundle, using the `cascade` keyword to apply the values to the descendant pages:
+Set the build options in front matter of the branch bundle, using the `cascade` keyword to apply the values to the section page and its descendants:
 
 {{< code-toggle file=content/headless/_index.md fm=true >}}
 title = 'Headless section'
@@ -111,7 +117,7 @@ title = 'Headless section'
   render = 'never'
 {{< /code-toggle >}}
 
-Setting `list` to `local` includes the descendant pages in local page collections, such as the collection returned by the `Pages` method on the section page.
+Setting `list` to `local` includes the descendant pages in local collections, such as the collection returned by the `Pages` method on the section page.
 
 Use the `Site.GetPage` method in the _home_ template to include the content and images on the home page:
 
@@ -156,7 +162,7 @@ content/
 └── _index.md
 ```
 
-Set the build options in front matter of the branch bundle, using the `cascade` keyword to apply the values to the descendant pages:
+Set the build options in front matter of the branch bundle, using the `cascade` keyword to apply the values to the descendant pages. The `build` field on the section page overrides the cascaded values for that page:
 
 {{< code-toggle file=content/glossary/_index.md fm=true >}}
 title = 'Glossary'
@@ -248,9 +254,9 @@ content/
 └── _index.md
 ```
 
-Set the build options in front matter of the branch bundle, using the `cascade` keyword to apply the values to the descendant pages, and the `target` keyword to apply them only in the production environment:
+Set the build options in front matter of the branch bundle, using the `cascade` keyword to apply the values to the section page and its descendants, and the `target` keyword to apply them only in the production environment:
 
-{{< code-toggle file=content/internal/_index.md >}}
+{{< code-toggle file=content/internal/_index.md fm=true >}}
 title = 'Internal'
 [[cascade]]
 [cascade.build]
@@ -285,5 +291,5 @@ public/
 [`RelPermalink`]: /methods/resource/relpermalink/
 [`Site.GetPage`]: /methods/site/getpage/
 [`resources.Publish`]: /functions/resources/publish/
-[page bundles]: /content-management/organization/#page-bundles
+[page bundle]: /content-management/organization/#page-bundles
 [page resources]: /content-management/page-resources/
