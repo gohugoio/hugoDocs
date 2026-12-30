@@ -52,7 +52,7 @@ Each top-level key in the project configuration is either a general setting or a
 : (`bool`) A legacy setting that Hugo will likely remove in a future release. Read about [canonical URLs][canonical-urls] before enabling this setting. Default is `false`.
 
 `capitalizeListTitles`
-: (`bool`) Whether to capitalize automatic list titles. Applicable to section, taxonomy, and term pages. Use the [`titleCaseStyle`](#titlecasestyle) setting to configure capitalization rules. Default is `true`.
+: (`bool`) Whether to capitalize automatic list titles. Applicable to section, taxonomy, and term pages that are not backed by a file. Use the [`titleCaseStyle`](#titlecasestyle) setting to configure capitalization rules. Default is `true`.
 
 `cleanDestinationDir`
 : {{< deprecated-in 0.167.0 />}}
@@ -198,7 +198,7 @@ Each top-level key in the project configuration is either a general setting or a
 : (`bool`) Whether to stop the build at the first warning. Enable this setting to find the source of a warning, such as one logged by the [`warnf`][] function. When a template logs the warning, Hugo reports the template file and the position of the call in the error message. When Hugo logs the warning, it prints a stack trace, which is a list of the internal function calls that led to the warning, intended for Hugo developers. To also stop at warnings that Hugo logs while loading the project configuration, use the `--panicOnWarning` command-line flag. The setting in your project configuration takes effect only after Hugo loads it. Default is `false`.
 
 `pluralizeListTitles`
-: (`bool`) Whether to pluralize automatic section page titles. Hugo creates an automatic title when a section page does not define a `title` in front matter. Pluralization follows English rules regardless of the site language. Default is `true`.
+: (`bool`) Whether to pluralize automatic list titles. Applicable to section pages that are not backed by a file. Pluralization follows English rules regardless of the site language. Default is `true`.
 
 `printI18nWarnings`
 : (`bool`) Whether to log WARNINGs for each missing translation. Default is `false`.
