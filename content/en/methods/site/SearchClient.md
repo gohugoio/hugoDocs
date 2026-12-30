@@ -18,6 +18,8 @@ The `SearchClient` method on a `Site` object returns the embedded JavaScript sea
 
 Each site receives an ES module preconfigured with that site's language stemmer and search index path. Hugo publishes the module lazily when you call its `RelPermalink` or `Permalink` method, and you can transform it with [asset pipeline](g) functions such as `resources.Minify` and `resources.Fingerprint`.
 
+Hugo builds the index from page data, not from the published HTML file. The search configuration page explains why a page or text might be [missing from the index][].
+
 The module exports a `createSearch` function that returns a client object with these methods:
 
 `init`
@@ -207,6 +209,7 @@ Step 5
 [`fields`]: /configuration/search/#fields
 [`fragments`]: /configuration/search/#fragments
 [`js.Build`]: /functions/js/build/
+[missing from the index]: /configuration/search/#excluded-pages-and-content
 [search configuration]: /configuration/search/#enable
 [search metadata build hook]: /build-hooks/search-meta/
 [search settings]: /configuration/search/
