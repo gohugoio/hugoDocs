@@ -10,6 +10,8 @@ description: Configure the client-side search index that Hugo generates for each
 
 The `search` key controls the static client-side search index that Hugo generates for each [site](g) in your project. Hugo publishes each site's index alongside an embedded JavaScript search client, which you access with the [`SearchClient`][] method on a `Site` object. To attach custom per-page metadata (such as thumbnails or computed values) to search results, create a [search metadata build hook][].
 
+Hugo builds the index from page data, such as the title, description, keywords, content, and configured page parameters, not from the published HTML file. Hugo indexes only the pages that it renders in the format specified by the [`outputFormat`](#outputformat) setting, which is `html` by default, but it does not read the rendered files.
+
 > [!NOTE]
 > Built-in search is experimental. The feature is here to stay, but the configuration settings and JavaScript client API may change before stabilizing.
 
@@ -29,6 +31,10 @@ This is the default configuration:
 
 `excludes`
 : (`slice`) A slice of [page matchers](#page-matchers) that select the pages to omit from the index. Exclusions take precedence over `includes`.
+
+`excludeSelectors`
+: {{< new-in 0.174.0 />}}
+: (`[]string`) A slice of [selectors](#selectors) that match the HTML elements to omit from the index. Hugo omits each matching element, including everything within it, from the page content and summary. A value you set for `excludeSelectors` replaces the default value. If you set this to an empty slice, Hugo omits only the [elements that it never indexes](#excluded-pages-and-content).
 
 `facets`
 : (`[]string`) A slice of front matter keys whose values you can use to filter search results. Each key is either a [predefined field][] or a [page parameter][].
@@ -97,7 +103,7 @@ This is the default configuration:
   When you enable this setting, Hugo indexes the text of each section heading as the title of the section, using the weight of the `title` field. If you do not index the `title` field, Hugo indexes the text of each section heading with the weight of the `headings` field, or with the weight of the `content` field if you do not index the `headings` field.
 
 `includes`
-: (`slice`) A slice of [page matchers](#page-matchers) that select the pages to include in the index. If you omit `includes`, Hugo indexes pages of kind `home`, `page`, and `section`.
+: (`slice`) A slice of [page matchers](#page-matchers) that select the pages to include in the index. If you omit `includes`, Hugo selects pages of kind `home`, `page`, and `section`.
 
 `outputFormat`
 : (`string`) The name of the [output format](g) to index. If Hugo does not render any pages in this output format, it does not generate the index, and does not report an error. Default is `html`.
@@ -108,11 +114,80 @@ This is the default configuration:
 `positions`
 : (`bool`) Whether to store word positions in the index to support phrase search and proximity ranking. Default is `true`.
 
+## Excluded pages and content
+
+The best way to exclude something from the search index depends on what you want to exclude:
+
+- To exclude an entire page from the search index only, use the [`excludes`](#excludes) setting, which accepts a slice of [page matchers](#page-matchers).
+- To exclude part of a page, use the [`excludeSelectors`](#excludeselectors) setting, which accepts a slice of [selectors](#selectors). Hugo omits the matching elements from the page content and summary, but not from other data such as the title and description.
+
+The `list` and `render` [build options][] also exclude a page from the search index, but only as a side effect of excluding the page from collections or not rendering it. Do not use them when your only goal is to hide a page from search.
+
+Hugo indexes a page only if it meets all of these conditions:
+
+- The page matches the [`includes`](#includes) setting, or you omit `includes` and the page kind is `home`, `page`, or `section`. By default, Hugo does not index taxonomy and term pages.
+- The page does not match the `excludes` setting.
+- The `list` build option is `always`, which is the default. Hugo does not index a page when this value is `local` or `never`, even if it publishes the page.
+- The `render` build option is `always`, which is the default. Hugo does not index a page when this value is `link` or `never`.
+- Hugo renders the page in the output format specified by the [`outputFormat`](#outputformat) setting. For example, Hugo does not index a page if the `outputs` field in its front matter omits that format.
+
+Matching the `includes` setting does not override the other conditions.
+
+Text can be missing from the index even though Hugo indexes the page:
+
+- Hugo does not index text that exists only in a _base_, _page_, or _partial_ template, such as a header, footer, or sidebar. Hugo does index the output of shortcodes and render hooks, because it is part of the page content.
+- Hugo does not index text within an element that matches the `excludeSelectors` setting, unless the text also appears in other indexed data.
+- Hugo never indexes text within `noscript`, `script`, `style`, `svg`, and `template` elements in the page content and summary, regardless of the `excludeSelectors` setting.
+- Hugo does not index the values of HTML attributes in the page content and summary, such as the `alt` attribute of an image.
+- Hugo indexes only the data that you configure in the [`fields`](#fields) setting.
+
+Omitting a field from the `fields` setting does not always keep its text out of the index files. For example, Hugo can still use the description, summary, or content to create the [snippet][] for each search result.
+
 ## Page matchers
 
-The `includes` and `excludes` settings each accept a slice of page matchers. A page matches the slice if it matches any page matcher in the slice. Hugo indexes a page if it matches the `includes` slice, or you omit `includes`, and it does not match the `excludes` slice.
+The `includes` and `excludes` settings each accept a slice of page matchers. A page matches the slice if it matches any page matcher in the slice. A page that matches the `includes` slice must also meet the other [conditions for indexing](#excluded-pages-and-content).
 
 {{% include "/_common/page-matcher.md" %}}
+
+## Selectors
+
+Use selectors in the `excludeSelectors` setting to omit parts of a page from the index, such as code blocks or a complex table. The syntax is a subset of the CSS selector syntax:
+
+Selector|Matches
+:--|:--
+`pre`|Elements with the given name
+`.highlight`|Elements with the given class
+`#changelog`|The element with the given `id` attribute
+`[data-foo]`|Elements with the given attribute
+`[data-foo="bar"]`|Elements with the given attribute and value
+
+You can combine these to match elements that meet every condition, such as `div.highlight`. The build fails if you use any other CSS selector syntax, such as `div > pre`, `a:hover`, or a comma-separated list. To match any one of several selectors, add each one to the slice.
+
+With the default configuration, Hugo omits elements that have a `data-hugo-search-exclude` attribute. The attribute has no effect when you add it to a base or page template, because Hugo looks for these elements only in the page content and summary.
+
+To omit a single element, add the attribute to the element in a [shortcode](g) or [render hook](g) template, or use a [Markdown attribute](g) in your content. This example requires that you [enable Markdown attributes for block elements][]:
+
+```md {file="content/example.md"}
+Size|Price
+:--|:--
+Small|10
+Large|20
+{data-hugo-search-exclude=true}
+```
+
+Hugo matches the attribute regardless of its value, so `data-hugo-search-exclude=false` also omits the element.
+
+This configuration omits all code blocks in addition to the elements that have the attribute:
+
+{{< code-toggle file=hugo >}}
+[search]
+excludeSelectors = ['[data-hugo-search-exclude]', 'pre']
+{{< /code-toggle >}}
+
+When you omit a heading, Hugo still indexes the content that follows it. To omit an entire section, wrap it in an element that matches a selector.
+
+> [!NOTE]
+> These selectors affect the search index only. The omitted content remains visible on the published page.
 
 ## Cache headers
 
@@ -170,7 +245,10 @@ kind = 'page'
 [`Title`]: /methods/page/title/
 [`cleanDestinationDir`]: /configuration/build/#clean-destination-directory
 [`parser.autoDefinitionTermID`]: /configuration/markup/#parserautodefinitiontermid
+[build options]: /content-management/build-options/
+[enable Markdown attributes for block elements]: /content-management/markdown-attributes/#block-elements
 [localized settings]: /configuration/languages/#localized-settings
 [page parameter]: /content-management/front-matter/#parameters
 [predefined field]: /content-management/front-matter/#fields
 [search metadata build hook]: /build-hooks/search-meta/
+[snippet]: /methods/site/searchclient/#search

@@ -16,8 +16,8 @@ render = 'always'
 : Whether to include the page in global and local [page collections](g), as defined below. One of:
 
   - `always`: Include the page in global and local collections. This is the default.
-  - `local`: Include the page in local collections, but exclude it from global collections, the sitemap, and menus defined in its front matter. Use this option to create fully navigable but headless content sections.
-  - `never`: Exclude the page from global collections, local collections, the sitemap, and menus defined in its front matter.
+  - `local`: Include the page in local collections, but exclude it from global collections, the sitemap, the search index, and menus defined in its front matter. Use this option to create fully navigable but headless content sections.
+  - `never`: Exclude the page from global collections, local collections, the sitemap, the search index, and menus defined in its front matter.
 
   A global collection contains pages from anywhere in the site. The `Pages` and `RegularPages` methods on a `Site` object return global collections.
 
@@ -35,8 +35,8 @@ render = 'always'
 : Whether to render the page to disk and assign its `Permalink` and `RelPermalink` values. One of:
 
   - `always`: Render the page and assign the values. This is the default.
-  - `link`: Assign the values, but do not render the page. The sitemap includes the page unless you set `list` to `local` or `never`.
-  - `never`: Do not render the page or assign the values. This also excludes the page from taxonomies and the sitemap, regardless of the `list` value.
+  - `link`: Assign the values, but do not render the page. The sitemap includes the page unless you set `list` to `local` or `never`. The search index does not include the page, regardless of the `list` value.
+  - `never`: Do not render the page or assign the values. This also excludes the page from taxonomies, the sitemap, and the search index, regardless of the `list` value.
 
 > [!NOTE]
 > The [`Page.GetPage`][] and [`Site.GetPage`][] methods return any page, regardless of its build options.
