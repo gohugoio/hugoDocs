@@ -73,6 +73,9 @@ weight: 20
 [Menus][]
 : Provide rapid access to content through Hugo's menu system, configured automatically, globally, or on a page-by-page basis. The menu system is a key component of Hugo's multilingual architecture.
 
+[Search][]
+: Add client-side search to your site without a third-party service or indexing tool. Hugo generates a search index for each site when you build your project, and provides an embedded JavaScript client to query it. For example, filter search results by tag, or rank matches in page titles above matches in page content.
+
 [URL management][]
 : Serve any page from any path through global configuration or on a page-by-page basis.
 
@@ -127,6 +130,7 @@ weight: 20
 [Output formats]: /configuration/output-formats/
 [Privacy]: /configuration/privacy/
 [Sass processing]: /functions/css/sass/
+[Search]: /configuration/search/
 [Security]: /about/security/
 [Segmentation]: /configuration/segments/
 [Shortcodes]: /content-management/shortcodes/
