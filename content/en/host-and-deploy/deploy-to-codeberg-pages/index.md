@@ -28,143 +28,8 @@ Step 1
 Step 2
 : Create a `hugo.yaml` file in the `.forgejo/workflows` directory, adjusting the tool versions and [build time zone](#build-time-zone) as needed.
 
-  ```yaml {file=".forgejo/workflows/hugo.yaml" copy=true}
-  name: Build and deploy
-  on:
-    push:
-      branches:
-        - main
-    workflow_dispatch:
-  concurrency:
-    group: ${{ forgejo.workflow }}-${{ forgejo.ref }}
-    cancel-in-progress: true
-  jobs:
-    build_and_deploy:
-      name: Build and deploy
-      runs-on: codeberg-small
-      env:
-        # Define tool versions
-        DART_SASS_VERSION: 2.3.0
-        GO_VERSION: 1.27.5
-        HUGO_VERSION: 0.173.2
-        NODE_VERSION: 26.15.1
-
-        # Set the build time zone
-        TZ: Europe/Oslo
-
-        # Set the Hugo base URL
-        HUGO_BASEURL: https://${{ forgejo.event.repository.owner.username }}.codeberg.page/${{ forgejo.event.repository.name }}/
-      steps:
-        - name: Checkout
-          uses: actions/checkout@v7
-          with:
-            submodules: recursive
-            fetch-depth: 0
-            lfs: false
-
-        - name: Create a local tools directory
-          run: |
-            mkdir -p "${HOME}/.local"
-
-        - name: Install Dart Sass
-          run: |
-            echo "Installing Dart Sass ${DART_SASS_VERSION}..."
-            curl -sfL --output-dir "${{ runner.temp }}" -O "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
-            tar -C "${HOME}/.local" -xf "${{ runner.temp }}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
-            echo "${HOME}/.local/dart-sass" >> "${FORGEJO_PATH}"
-
-        - name: Install Go
-          run: |
-            if [[ -f "go.mod" ]]; then
-              echo "Installing Go ${GO_VERSION}..."
-              curl -sfL --output-dir "${{ runner.temp }}" -O "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz"
-              tar -C "${HOME}/.local" -xf "${{ runner.temp }}/go${GO_VERSION}.linux-amd64.tar.gz"
-              echo "${HOME}/.local/go/bin" >> "${FORGEJO_PATH}"
-            fi
-
-        - name: Install Hugo
-          run: |
-            echo "Installing Hugo ${HUGO_VERSION}..."
-            curl -sfL --output-dir "${{ runner.temp }}" -O "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
-            mkdir "${HOME}/.local/hugo"
-            tar -C "${HOME}/.local/hugo" -xf "${{ runner.temp }}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
-            echo "${HOME}/.local/hugo" >> "${FORGEJO_PATH}"
-
-        - name: Install Node.js
-          run: |
-            if [[ -f "package-lock.json" ]]; then
-              echo "Installing Node.js ${NODE_VERSION}..."
-              curl -sfL --output-dir "${{ runner.temp }}" -O "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.gz"
-              tar -C "${HOME}/.local" -xf "${{ runner.temp }}/node-v${NODE_VERSION}-linux-x64.tar.gz"
-              echo "${HOME}/.local/node-v${NODE_VERSION}-linux-x64/bin" >> "${FORGEJO_PATH}"
-            fi
-
-        - name: Log tool versions
-          run: |
-            echo "Logging tool versions..."
-            command -v sass &> /dev/null && echo "Dart Sass: $(sass --version)" || echo "Dart Sass: not installed"
-            command -v go &> /dev/null && echo "Go: $(go version)" || echo "Go: not installed"
-            command -v hugo &> /dev/null && echo "Hugo: $(hugo version)" || echo "Hugo: not installed"
-            command -v node &> /dev/null && echo "Node.js: $(node --version)" || echo "Node.js: not installed"
-
-        - name: Configure Git
-          run: |
-            echo "Configuring Git..."
-            git config --global core.quotepath false
-
-        - name: Fetch full Git history
-          run: |
-            if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
-              echo "Fetching full Git history..."
-              git fetch --unshallow
-            fi
-
-        - name: Initialize Git submodules
-          run: |
-            if [[ -f .gitmodules ]]; then
-              echo "Initializing Git submodules..."
-              git submodule update --init --recursive
-            fi
-
-        - name: Install Node.js dependencies
-          run: |
-            if [[ -f package-lock.json ]]; then
-              echo "Installing Node.js dependencies..."
-              npm ci
-            fi
-
-        - name: Cache restore
-          id: cache-restore
-          uses: actions/cache/restore@v6
-          with:
-            path: ${{ runner.temp }}/.cache/hugo
-            key: hugo-${{ forgejo.run_id }}
-            restore-keys: hugo-
-
-        - name: Build
-          run: |
-            echo "Building the project..."
-            hugo build \
-              --gc \
-              --minify \
-              --cacheDir "${{ runner.temp }}/.cache/hugo"
-
-        - name: Cache save
-          uses: actions/cache/save@v6
-          with:
-            path: ${{ runner.temp }}/.cache/hugo
-            key: ${{ steps.cache-restore.outputs.cache-primary-key }}
-
-        - name: Deploy
-          uses: actions/git-pages@v2
-          with:
-            site: ${{ env.HUGO_BASEURL }}
-            token: ${{ forgejo.token }}
-            source: public/
-
-        - name: Print base URL
-          run: |
-            echo "Base URL: ${HUGO_BASEURL}"
+  ```yaml {file=".forgejo/workflows/hugo.yaml" path="code/hugo.yaml" copy=true}
+  # Content inserted from the page or global resource in the path attribute.
   ```
 
 Step 3
@@ -224,13 +89,11 @@ https://custom-domain.org/
 And add the `server` parameter to the Deploy step:
 
 ```yaml
-- name: Deploy
-  uses: actions/git-pages@v2
-  with:
-    site: ${{ env.HUGO_BASEURL }}
-    server: codeberg.page
-    token: ${{ forgejo.token }}
-    source: public/
+with:
+  site: ${{ env.HUGO_BASEURL }}
+  server: codeberg.page
+  token: ${{ forgejo.token }}
+  source: public/
 ```
 
 See the [Codeberg documentation][] for more information.
