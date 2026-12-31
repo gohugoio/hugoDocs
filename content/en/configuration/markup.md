@@ -231,7 +231,6 @@ These settings configure the Goldmark parser, renderer, and render hooks:
 : (`bool`) Whether to enable [Markdown attributes][] for headings. Default is `true`.
 
 `parser.autoDefinitionTermID`
-: {{< new-in 0.144.0 />}}
 : (`bool`) Whether to automatically add `id` attributes to description list terms. When `true`, the `id` attribute of each `dt` element is accessible through the [`Fragments.Identifiers`][] method on a `Page` object. Default is `false`.
 
 `parser.autoHeadingID`

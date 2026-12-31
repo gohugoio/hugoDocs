@@ -15,7 +15,6 @@ params:
   ```
 
 `drop`
-: {{< new-in 0.144.0 />}}
 : (`string`) The kind of statement to [remove][esb drop] from the source code before building, either `console` or `debugger`.
 
   ```go-html-template

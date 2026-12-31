@@ -31,7 +31,6 @@ workspace = 'off'
 <!-- markdownlint-enable MD049 -->
 
 `auth`
-: {{< new-in 0.144.0 />}}
 : (`string`) Configures `GOAUTH` when running the Go command for module operations. This is a semicolon-separated list of authentication commands for go-import and HTTPS module mirror interactions. This is useful for private repositories. See `go help goauth` for more information.
 
 `noProxy`
@@ -116,7 +115,6 @@ Each import accepts these settings:
 : (`string`) The module path, either a valid Go module path such as `github.com/user/shortcodes`, or the directory name if stored in the [`themesDir`][].
 
 `usePackageJSON`
-: {{< new-in 0.159.0 />}}
 : (`string`) When to use the import's npm dependencies in [`hugo mod npm pack`][]. One of `auto`, `always`, or `never`. When set to `auto`, Hugo enables this if the module root contains a project configuration file, such as `hugo.toml`, or a `package.hugo.json` file. Default is `auto`.
 
 `version`
