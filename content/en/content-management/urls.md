@@ -217,9 +217,9 @@ As shown in the example above, you can use [site-relative](g) paths or [page-rel
 
 Path type|Alias|Server-relative path
 :--|:--|:--
-site-relative|`/old-url`|`/en/old-url/`
-page-relative|`old-name`|`/en/examples/old-name/`
-page-relative|`../old/path`|`/en/old/path/`
+site-relative|`/old-url`|`/en/old-url`
+page-relative|`old-name`|`/en/examples/old-name`
+page-relative|`../old/path`|`/en/old/path`
 
 ### Redirection methods
 
@@ -232,7 +232,14 @@ There are two ways to implement aliases depending on your hosting environment an
 
 By default, Hugo uses client-side redirection, generating a small HTML file for every alias. This file contains a `meta http-equiv="refresh"` tag that instructs the browser to navigate to the new URL. This approach is portable across all hosting providers.
 
-When using this method, Hugo creates a physical directory and an `index.html` file at each alias location. For example, if a page at `content/posts/new.md` has a page-relative alias of `old-path`, a file is generated at `public/posts/old-path/index.html`.
+When using this method, Hugo creates a redirect file for each alias. If the alias ends with one of the [suffixes][] defined for the output format's media type, Hugo creates a file with that name. Otherwise, Hugo creates a directory with that name, containing an `index.html` file.
+
+For example, if a page at `content/posts/new.md` has these page-relative aliases, Hugo generates these files:
+
+Alias|Redirect file
+:--|:--
+`old-path`|`public/posts/old-path/index.html`
+`old-path.html`|`public/posts/old-path.html`
 
 If two or more pages define the same alias, or if an alias matches the URL of an existing page, Hugo publishes all of them to the same file, and the content of the published page is indeterminate. Use the `--printPathWarnings` flag when building your project to detect these collisions. To fail the build when a collision occurs, also use the `--panicOnWarning` flag.
 
@@ -260,7 +267,7 @@ To override this, create a file named `alias.html` in your `layouts` directory. 
 
 #### Server-side redirection
 
-Alternatively, you can implement server-side redirection by using the [`Aliases`][aliases_method] method on a `Page` object to generate a single configuration file that the web server processes. This method is more efficient because the redirect happens at the HTTP header level before any page content is processed, whereas a meta refresh requires the browser to download and parse the HTML body before acting. Additionally, server-side redirection improves build and deployment times because Hugo doesn't need to write a physical directory and HTML file for every alias.
+Alternatively, you can implement server-side redirection by using the [`Aliases`][aliases_method] method on a `Page` object to generate a single configuration file that the web server processes. This method is more efficient because the redirect happens at the HTTP header level before any page content is processed, whereas a meta refresh requires the browser to download and parse the HTML body before acting. Additionally, server-side redirection improves build and deployment times because Hugo doesn't need to write an HTML file for every alias.
 
 To implement this, you typically create one template to generate the necessary rules for your specific host or server. Common examples include:
 
@@ -283,3 +290,4 @@ If you implement server-side redirects, you should disable the generation of ind
 [page resources]: /content-management/page-resources/
 [removed in a future release]: https://github.com/gohugoio/hugo/issues/4733
 [reserved characters]: https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file#naming-conventions
+[suffixes]: /configuration/media-types/#suffixes
