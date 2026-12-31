@@ -8,6 +8,7 @@ may also specify the following parameters:
 @param {string} [file] The file name to display above the rendered code.
 @param {bool} [details=false] Whether to wrap the highlighted code block within a details element.
 @param {bool} [open=false] Whether to initially display the content of the details element.
+@param {string} [path] The path to a file, either a page resource or a global resource, whose content to render instead of the content of the code block.
 @param {string} [summary=Details] The content of the details summary element rendered from Markdown to HTML.
 @param {bool} [trim=true] Whether to trim leading and trailing whitespace from the content of the code block.
 
@@ -21,6 +22,9 @@ may also specify the following parameters:
 
 	```go {linenos=true file="layouts/index.html" copy=true}
 	fmt.Println("Hello world!")
+	```
+
+	```yaml {path="amplify.yml" file="amplify.yml" copy=true}
 	```
 */}}
 
@@ -74,6 +78,18 @@ may also specify the following parameters:
 	{{- end }}
 {{- end }}
 
+{{- $content := .Inner }}
+{{- with .Attributes.path }}
+	{{- with or ($.PageInner.Resources.Get .) (resources.Get .) }}
+		{{- $content = .Content }}
+	{{- else }}
+		{{- errorf "The %q template was unable to find %q. See %s" templates.Current.Name . $.Position }}
+	{{- end }}
+{{- end }}
+{{- if $trim }}
+	{{- $content = strings.TrimSpace $content }}
+{{- end }}
+
 {{- if $details }}
 	<details class="cursor-pointer" {{ $open | safe.HTMLAttr }}>
 		<summary>{{ $summary }}</summary>
@@ -100,10 +116,6 @@ may also specify the following parameters:
 	{{- end }}
 
 	<div x-ref="code">
-		{{- $content := .Inner }}
-		{{- if $trim }}
-			{{- $content = strings.TrimSpace .Inner }}
-		{{- end }}
 		{{- transform.Highlight $content $lang .Options }}
 	</div>
 </div>
