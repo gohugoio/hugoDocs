@@ -72,11 +72,9 @@ Each redirect rule accepts these settings:
 : (`string`) A [glob pattern](g) matching the requested URL. Set `from`, `fromRe`, or both.
 
 `fromHeaders`
-: {{< new-in 0.144.0 />}}
 : (`map`) A map from request header names to glob patterns for their values. The request URL and every listed header value must match the rule. An empty map accepts any request headers.
 
 `fromRe`
-: {{< new-in 0.144.0 />}}
 : (`string`) A [regular expression](g) used to match the requested URL. If you set both `from` and `fromRe`, the URL can match either pattern. Capture groups from the regular expression are accessible in the `to` field as `$1`, `$2`, and so on.
 
 `status`

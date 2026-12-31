@@ -51,20 +51,10 @@ params:
 `:slug`
 : The `slug` as defined in front matter, else the `title` as defined in front matter, else the automatic title. Hugo generates titles automatically for section, taxonomy, and term pages that are not backed by a file.
 
-`:filename`
-: {{< deprecated-in 0.144.0 />}}
-: Use the [`:contentbasename`](#contentbasename) token instead.
-
-`:slugorfilename`
-: {{< deprecated-in 0.144.0 />}}
-: Use the [`:slugorcontentbasename`](#slugorcontentbasename) token instead.
-
 `:contentbasename`
-: {{< new-in 0.144.0 />}}
 : The [content base name][].
 
 `:slugorcontentbasename`
-: {{< new-in 0.144.0 />}}
 : The `slug` as defined in front matter, else the [content base name][].
 
 For time-related values, you can also use the layout string components defined in Go's [`time`][] package. For example:

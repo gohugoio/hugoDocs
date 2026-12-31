@@ -32,8 +32,6 @@ There are three ways to handle errors:
 
 ### Chemistry
 
-{{< new-in 0.144.0 />}}
-
 You can also use the `transform.ToMath` function to render chemical equations, using the `\ce` and `\pu` functions from the [`mhchem`][] package.
 
 ```md

@@ -4,8 +4,6 @@ linkTitle: Content types
 description: Configure which content formats Hugo treats as pages when used as page resources.
 ---
 
-{{< new-in 0.144.0 />}}
-
 ## Usage
 
 The `contentTypes` key determines which [content formats](g) Hugo treats as pages when they are used as [page resources](g). Hugo supports six content formats:
