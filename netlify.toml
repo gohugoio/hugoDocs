@@ -23,6 +23,7 @@
 		GO_VERSION               = "1.27.0"
 		HUGO_BRANCH              = "feat/workerhooks-15214"
 		HUGO_PARAMS_EDGEGA_DEBUG = "true"
+		HUGO_REPO                = "https://github.com/bep/hugo.git"
 
 [context.branch-deploy]
 	command = "./scripts/netlify-hugo-branch.sh --gc --minify -b $DEPLOY_PRIME_URL"
@@ -31,6 +32,7 @@
 		GO_VERSION               = "1.27.0"
 		HUGO_BRANCH              = "feat/workerhooks-15214"
 		HUGO_PARAMS_EDGEGA_DEBUG = "true"
+		HUGO_REPO                = "https://github.com/bep/hugo.git"
 
 [context.next.environment]
 	HUGO_ENABLEGITINFO = "true"
