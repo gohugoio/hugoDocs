@@ -29,9 +29,6 @@ File cache
 
 The HTTP cache involves two key aspects: determining which content to cache, configured with the [`cache`](#cache) key, and defining the frequency with which to check for updates, configured with the [`polls`](#polls) key.
 
-> [!NOTE]
-> If you define the `HTTPCache` key in your project configuration, Hugo does not apply the default value of the [`respectCacheControlNoStoreInRequest`](#respectcachecontrolnostoreinrequest) setting if you omit it. For example, if you define only the `cache` key, the `respectCacheControlNoStoreInRequest` setting is `false` instead of `true`. To keep the default behavior, set `respectCacheControlNoStoreInRequest` to `true`. If you omit the `cache` or `polls` key, Hugo applies its default value.
-
 ## Settings
 
 This is the default configuration:
