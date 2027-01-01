@@ -12,7 +12,7 @@ params:
 
 The `try` function returns a `TryValue` object after evaluating the given expression. It is a non-standard extension to Go's [`text/template`][] package that handles errors within templates, similar to the `try-catch` constructs in other programming languages.
 
-If the expression throws an error, the build does not fail. Instead, the `TryValue` object contains the error, and you can decide how to handle it, such as by logging a warning.
+If the expression throws an error, the `TryValue` object contains the error, and you can decide how to handle it, such as by logging a warning. Execution of the template continues, and the build does not fail unless the [`fmt.Errorf`][] or [`fmt.Erroridf`][] function threw the error. These functions also log an ERROR, which fails the build even when you handle the error.
 
 Use these methods on the `TryValue` object:
 
@@ -97,6 +97,8 @@ Handling errors when getting a remote resource with the [`resources.GetRemote`][
 
 Hugo does not classify an HTTP response with status code 404 as an error. In this case the `resources.GetRemote` function returns `nil`, so the example handles it in the last `else` block.
 
+[`fmt.Errorf`]: /functions/fmt/errorf/
+[`fmt.Erroridf`]: /functions/fmt/erroridf/
 [`resources.GetRemote`]: /functions/resources/getremote/
 [`text/template`]: https://pkg.go.dev/text/template
 [template context]: /templates/introduction/#template-context
