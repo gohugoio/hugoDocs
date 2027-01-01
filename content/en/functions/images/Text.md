@@ -11,7 +11,7 @@ params:
 
 ## Usage
 
-The `images.Text` function returns an image filter that adds text to an image. Hugo wraps the text to fit within the image, and starts a new line at each newline character.
+The `images.Text` function returns an image filter that adds text to an image. Hugo wraps the text to fit within the image, or within the [`width`](#width) if set, and starts a new line at each newline character.
 
 ## Arguments
 
@@ -38,11 +38,23 @@ The `images.Text` function accepts an options map. None of the options are requi
 `font`
 : (`resource.Resource`) The font, which can be a [global resource](g), a [page resource](g), or a [remote resource](g). Default is [Go Regular][], a proportional sans-serif TrueType font.
 
+`height`
+: {{< new-in 0.175.0 />}}
+: (`int`) The maximum height of the text, in pixels, used to select a font size when you set the [`minsize`](#minsize). Requires the `minsize` option. If not set, Hugo does not limit the height of the text.
+
 `linespacing`
 : (`int`) The extra space between lines, in pixels, added to the height of each line. To set a line height that is proportional to the font size, multiply the `size` by one less than the line height. For example, for a line height of 1.4 and a `size` of `40`, set the `linespacing` to `16`. Default is `2`.
 
+`minsize`
+: {{< new-in 0.175.0 />}}
+: (`int`) The minimum font size, in pixels. Hugo reduces the font size, starting from the [`size`](#size), until the text fits within the `width` and, if set, the `height`. If the text does not fit at the minimum font size, Hugo uses the minimum font size and the text overflows. Requires the `width` option, and must not be greater than the `size`. If not set, Hugo does not reduce the font size.
+
 `size`
 : (`int`) The font size, in pixels. Default is `20`.
+
+`width`
+: {{< new-in 0.175.0 />}}
+: (`int`) The maximum width of each line, in pixels. Hugo breaks lines at whitespace, and between Chinese and Japanese characters. Text that Hugo cannot break, such as a long word, may be wider than this value. If not set, Hugo wraps the text to fit within the image, and breaks lines only at whitespace.
 
 `x`
 : (`int`) The horizontal offset, in pixels, relative to the left edge of the image. Default is `10`.
@@ -71,6 +83,21 @@ The `images.Text` function accepts an options map. None of the options are requi
   filter=`images.Text "Zion National Park" (dict "color" "#fbfaf5" "linespacing" 8 "size" 40 "x" 25 "y" 190)`
   example=true
 >}}
+
+Reducing the font size, if necessary, to fit the text within an area 300 pixels wide and 100 pixels high:
+
+```go-html-template
+{{ $opts := dict
+  "color" "#fbfaf5"
+  "height" 100
+  "minsize" 16
+  "size" 40
+  "width" 300
+  "x" 25
+  "y" 25
+}}
+{{ $filter := images.Text "Zion National Park is in southwestern Utah" $opts }}
+```
 
 Using a remote font, and centering the text horizontally and vertically:
 
