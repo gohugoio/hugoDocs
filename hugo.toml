@@ -15,6 +15,8 @@ disableAliases = true
   [build.buildStats]
     disableIDs = true
     enable     = true
+  [build.publishTargets]
+    netlify-edge = ".netlify/v1/edge-functions"
   [[build.cachebusters]]
     source = "assets/notwatching/hugo_stats\\.json"
     target = "css"
@@ -81,6 +83,8 @@ disableAliases = true
     delimiter = ""
 
 [module]
+  [[module.imports]]
+    path = "github.com/bep/hugo-mod-edgega"
   [[module.mounts]]
     source = "assets"
     target = "assets"
@@ -115,6 +119,9 @@ disableAliases = true
 [params]
   description = "The world’s fastest framework for building websites"
   ghrepo      = "https://github.com/gohugoio/hugoDocs/"
+  [params.edgega]
+    ga_measurement_id = 'G-MBZGKNMDWC'
+    platform          = 'netlify'
   [params.render_hooks.link]
     errorLevel = 'warning' # ignore (default), warning, or error (fails the build)
   [params.social.mastodon]
@@ -164,10 +171,6 @@ disableAliases = true
       Referrer-Policy        = "no-referrer"
   [[server.headers]]
     for = "/**.{css,js}"
-
-[services]
-  [services.googleAnalytics]
-    ID = 'G-MBZGKNMDWC'
 
 [taxonomies]
   category = 'categories'

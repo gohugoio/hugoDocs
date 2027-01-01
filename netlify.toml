@@ -16,10 +16,21 @@
 		HUGO_ENV = "production"
 
 [context.deploy-preview]
-	command = "npm ls && hugo --gc --minify --buildFuture -b $DEPLOY_PRIME_URL --enableGitInfo"
+	command = "./scripts/netlify-hugo-branch.sh --gc --minify --buildFuture -b $DEPLOY_PRIME_URL --enableGitInfo"
+
+	# TODO: Remove and restore the command once Hugo 0.175.0 is released.
+	[context.deploy-preview.environment]
+		GO_VERSION               = "1.27.0"
+		HUGO_BRANCH              = "feat/workerhooks-15214"
+		HUGO_PARAMS_EDGEGA_DEBUG = "true"
 
 [context.branch-deploy]
-	command = "npm ls && hugo --gc --minify -b $DEPLOY_PRIME_URL"
+	command = "./scripts/netlify-hugo-branch.sh --gc --minify -b $DEPLOY_PRIME_URL"
+
+	[context.branch-deploy.environment]
+		GO_VERSION               = "1.27.0"
+		HUGO_BRANCH              = "feat/workerhooks-15214"
+		HUGO_PARAMS_EDGEGA_DEBUG = "true"
 
 [context.next.environment]
 	HUGO_ENABLEGITINFO = "true"
