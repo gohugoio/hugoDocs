@@ -156,7 +156,7 @@ Whitespace trimming is enabled by default. Use `trim=false` to preserve leading 
 Use the `path` attribute to insert the content of a file, such as a long configuration file or build script. The path must resolve to a [page resource](g) or a [global resource](g). If both exist, the render hook uses the page resource. The render hook ignores the inner content of the code block, so use this comment as a placeholder for anyone editing the Markdown:
 
 ````md {file="content/example.md"}
-```yaml {file="amplify.yml" path="amplify.yml" copy=true}
+```yaml {file="amplify.yml" path="code/amplify.yml" copy=true}
 # Content inserted from the page or global resource in the path attribute.
 ```
 ````
