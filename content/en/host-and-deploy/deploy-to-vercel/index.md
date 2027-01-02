@@ -92,7 +92,7 @@ Step 12
   ![screen capture](img/vercel-08.png)
 
 Step 13
-: When the deployment completes, press the **Continue to Dashboard" button at the bottom of the page.
+: When the deployment completes, press the **Continue to Dashboard** button at the bottom of the page.
 
   ![screen capture](img/vercel-09.png)
 

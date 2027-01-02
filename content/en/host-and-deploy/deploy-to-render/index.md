@@ -23,7 +23,7 @@ Complete the following tasks before continuing:
 ## Procedure
 
 Step 1
-: Create a `render.yaml` file in the root of your project, adjusting the tool versions and [build time zone](#build-time-zone) as needed.
+: Create a `render.yaml` file in the root of your project, adjusting the tool versions and [build time zone](#build-time-zone) as needed. Set `name` to the name of your project, and set `repo` to the URL of your GitHub repository.
 
   ```yaml {file="render.yaml" path="code/render.yaml" copy=true}
   # Content inserted from the page or global resource in the path attribute.
