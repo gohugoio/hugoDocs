@@ -172,32 +172,32 @@ Step 4
 Step 5
 : In the upper right corner of the Cloudflare [dashboard][], press the **Add** button and select "Workers" from the drop down menu.
 
-  ![screen capture](cloudflare-01.png)
+  ![screen capture](img/cloudflare-01.png)
 
 Step 6
 : Verify your account if prompted.
 
-  ![screen capture](cloudflare-02.png)
+  ![screen capture](img/cloudflare-02.png)
 
 Step 7
 : On the "Create a Worker" page, under the "Ship something new" heading, press the **Connect GitHub** button.
 
-  ![screen capture](cloudflare-03.png)
+  ![screen capture](img/cloudflare-03.png)
 
 Step 8
 : Select the GitHub account where you want to install the Cloudflare Workers and Pages application.
 
-  ![screen capture](cloudflare-04.png)
+  ![screen capture](img/cloudflare-04.png)
 
 Step 9
 : Authorize the Cloudflare Workers and Pages application to access all repositories or only select repositories, then press the **Install & Authorize** button.
 
-  ![screen capture](cloudflare-05.png)
+  ![screen capture](img/cloudflare-05.png)
 
 Step 10
 : On the "Create a Worker" page, under the "Select a repository" heading, select the repository to deploy, then press the **Next** button.
 
-  ![screen capture](cloudflare-06.png)
+  ![screen capture](img/cloudflare-06.png)
 
 Step 11
 : On the "Create a Worker" page, under the "Set up your application" heading, perform the following steps:
@@ -212,7 +212,7 @@ Step 11
 Step 12
 : Wait for the site to build and deploy, then press the **Visit** button in the upper left corner of your screen.
 
-  ![screen capture](cloudflare-07.png)
+  ![screen capture](img/cloudflare-07.png)
 
 In the future, whenever you push a change from your local Git repository, Cloudflare will rebuild and deploy your site.
 

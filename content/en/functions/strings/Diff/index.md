@@ -33,6 +33,6 @@ This example compares two HTML snippets, then passes the diff to the [`transform
 
 The rendered output:
 
-![screen capture](diff-screen-capture.png)
+![screen capture](img/diff-screen-capture.png)
 
 [`transform.Highlight`]: /functions/transform/highlight/

@@ -14,7 +14,7 @@ _Tested with GNU Bash 5.1 and GNU grep 3.7._
 
 ## Example output
 
-![site audit terminal output](screen-capture.png)
+![site audit terminal output](img/screen-capture.png)
 
 ## Explanation
 

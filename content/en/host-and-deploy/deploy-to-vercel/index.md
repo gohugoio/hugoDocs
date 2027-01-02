@@ -165,54 +165,54 @@ Step 4
 Step 5
 : In the upper right corner of the Vercel dashboard, press the **Add New** button and select "Project" from the drop down menu.
 
-  ![screen capture](vercel-01.png)
+  ![screen capture](img/vercel-01.png)
 
 Step 6
 : Press the "Continue with GitHub" button.
 
-  ![screen capture](vercel-02.png)
+  ![screen capture](img/vercel-02.png)
 
 Step 7
 : Press the **Authorize Vercel** button to allow the Vercel application to access your GitHub account.
 
-  ![screen capture](vercel-03.png)
+  ![screen capture](img/vercel-03.png)
 
 Step 8
 : Press the **Install** button to install the Vercel application.
 
-  ![screen capture](vercel-04.png)
+  ![screen capture](img/vercel-04.png)
 
 Step 9
 : Select the GitHub account where you want to install the Vercel application.
 
-  ![screen capture](vercel-05.png)
+  ![screen capture](img/vercel-05.png)
 
 Step 10
 : Authorize the Vercel application to access all repositories or only select repositories, then press the **Install** button.
 
-  ![screen capture](vercel-06.png)
+  ![screen capture](img/vercel-06.png)
 
   Your browser will be redirected to the Vercel dashboard.
 
 Step 11
 : Press the **Import** button to the right of the name of your GitHub repository.
 
-  ![screen capture](vercel-07.png)
+  ![screen capture](img/vercel-07.png)
 
 Step 12
 : On the "New Project" page, leave the settings at their default values and press the **Deploy** button.
 
-  ![screen capture](vercel-08.png)
+  ![screen capture](img/vercel-08.png)
 
 Step 13
 : When the deployment completes, press the **Continue to Dashboard" button at the bottom of the page.
 
-  ![screen capture](vercel-09.png)
+  ![screen capture](img/vercel-09.png)
 
 Step 14
 : On the "Production Deployment" page, click on the link to your published site.
 
-  ![screen capture](vercel-10.png)
+  ![screen capture](img/vercel-10.png)
 
 In the future, whenever you push a change from your local Git repository, Vercel will rebuild and deploy your site.
 

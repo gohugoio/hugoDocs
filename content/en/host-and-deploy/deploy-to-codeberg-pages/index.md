@@ -23,7 +23,7 @@ Complete the following tasks before continuing:
 Step 1
 : Visit your Codeberg repository. Go to **Settings** > **Units** > **Overview**. Enable **Actions** and press the **Save Settings** button.
 
-  ![screen capture](cb-pages-01.png)
+  ![screen capture](img/cb-pages-01.png)
 
 Step 2
 : Create a `hugo.yaml` file in the `.forgejo/workflows` directory, adjusting the tool versions and [build time zone](#build-time-zone) as needed.
@@ -183,17 +183,17 @@ Step 4
 Step 5
 : From Codeberg's main menu, choose **Actions**. You will see something like this:
 
-  ![screen capture](cb-pages-02.png)
+  ![screen capture](img/cb-pages-02.png)
 
 Step 6
 : When Codeberg has finished building and deploying your site, the color of the status indicator will change to green.
 
-  ![screen capture](cb-pages-03.png)
+  ![screen capture](img/cb-pages-03.png)
 
 Step 7
 : Click on the commit message as shown above. Under the "Print base URL" step, you will see a link to your live site.
 
-  ![screen capture](cb-pages-04.png)
+  ![screen capture](img/cb-pages-04.png)
 
 In the future, whenever you push a change from your local Git repository, Codeberg Pages will rebuild and deploy your site.
 
