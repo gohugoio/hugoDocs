@@ -229,42 +229,6 @@ Second, you must enable the build cache in your project dashboard.
 1. Go to **Settings** > **Build** > **Build cache**.
 1. Press the **Enable** button.
 
-## Scheduled builds
-
-If your site uses [`resources.GetRemote`][] to fetch external data at build time, that data is embedded in the static HTML when the site is built. Without a scheduled build, the data only refreshes when someone commits code to the repository. To keep content current, you can trigger a rebuild on a schedule by creating a Cloudflare deploy hook and calling it from a GitHub Actions workflow.
-
-Step 1
-: In the Cloudflare [dashboard][], go to **Workers & Pages**. Select your project, then navigate to **Settings** > **Builds** > **Deploy Hooks**. Press **Create deploy hook**, provide a name such as `github-cron`, and copy the generated URL.
-
-Step 2
-: In your GitHub repository, go to **Settings** > **Secrets and variables** > **Actions**. Press **New repository secret**, name it `CLOUDFLARE_DEPLOY_HOOK`, paste the deploy hook URL as the value, and save.
-
-Step 3
-: Create a GitHub Actions workflow file in your repository.
-
-  ```yaml {file=".github/workflows/scheduled-cloudflare-deploy.yaml" copy=true}
-  name: github-cron
-  on:
-    schedule:
-      - cron: "42 7 * * *"
-        timezone: Etc/UTC
-
-  jobs:
-    deploy:
-      runs-on: ubuntu-latest
-      steps:
-        - name: Trigger Cloudflare deploy hook
-          run: curl -X POST "${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}"
-  ```
-
-  Adjust the [`cron`][] expression to set your desired build schedule. In the example above, the job is scheduled to run every day at 7:42 AM UTC.
-
-Step 4
-: Commit the changes to your local Git repository and push to your GitHub repository.
-
-> [!NOTE]
-> The schedule event can be delayed during periods of high loads of GitHub Actions workflow runs. High load times include the start of every hour. If the load is sufficiently high enough, some queued jobs may be dropped. To decrease the chance of delay, schedule your workflow to run at a different time of the hour, or use a dedicated third-party scheduling service such as [Google Cloud Scheduler][] or [cron-job.org][].
-
 ## Build time zone
 
 {{% include "/_common/build-time-zone.md" %}}
@@ -280,11 +244,7 @@ For more information on hosting and managing your site with Cloudflare Workers, 
 [Custom 404 page]: https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/#custom-404-pages
 [Custom domain setup]: https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
 [General documentation]: https://developers.cloudflare.com/workers/
-[Google Cloud Scheduler]: https://docs.cloud.google.com/scheduler/docs/overview
 [`cacheDir`]: /configuration/all/#cachedir
-[`cron`]: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
-[`resources.GetRemote`]: /functions/resources/getremote/
 [configure file caches]: /configuration/caches/
-[cron-job.org]: https://cron-job.org/en/
 [dashboard]: https://dash.cloudflare.com/
 [remote]: https://git-scm.com/docs/git-remote
