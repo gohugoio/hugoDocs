@@ -29,35 +29,35 @@ Step 1
   1. Go to [Static Web Apps][] in the Azure Portal.
   1. Press the **Create** button.
 
-      ![screen capture](azure-01.png)
+      ![screen capture](img/azure-01.png)
 
   1. Under **Project details**, select your Subscription and choose or create a Resource Group.
 
-      ![screen capture](azure-02.png)
+      ![screen capture](img/azure-02.png)
 
   1. Under **Static Web App details**, enter a Name for your site.
 
-      ![screen capture](azure-03.png)
+      ![screen capture](img/azure-03.png)
 
   1. Under **Hosting plan**, select **Free**.
 
-      ![screen capture](azure-04.png)
+      ![screen capture](img/azure-04.png)
 
   1. Under **Deployment details**, select **Other** as the deployment source, then press the **Review + create** button. This allows deployment using a GitHub Actions token without auto-generating default workflow files.
 
-      ![screen capture](azure-05.png)
+      ![screen capture](img/azure-05.png)
 
   1. Wait for the validation to complete, then press the **Create** button.
 
-      ![screen capture](azure-06.png)
+      ![screen capture](img/azure-06.png)
 
   1. Once the deployment is complete, press the **Go to resource** button.
 
-      ![screen capture](azure-07.png)
+      ![screen capture](img/azure-07.png)
 
   1. Copy the assigned URL to your clipboard.
 
-      ![screen capture](azure-08.png)
+      ![screen capture](img/azure-08.png)
 
   1. In the project configuration file in the root of your local Git repository, set the [`baseURL`][] to the assigned URL as shown below.
 
@@ -69,7 +69,7 @@ Step 1
 
   1. Click the **Manage deployment token** link at the top of the page, and copy the deployment token to your clipboard.
 
-      ![screen capture](azure-09.png)
+      ![screen capture](img/azure-09.png)
 
 Step 2
 : Add the deployment token to GitHub Secrets.
@@ -266,12 +266,12 @@ Step 5
 Step 6
 : From GitHub's main menu, choose **Actions**. You will see something like this:
 
-  ![screen capture](azure-10.png)
+  ![screen capture](img/azure-10.png)
 
 Step 7
 : When GitHub has finished building and deploying your site, the color of the status indicator will change to green.
 
-  ![screen capture](azure-11.png)
+  ![screen capture](img/azure-11.png)
 
 In the future, whenever you push a change from your local Git repository, GitHub will rebuild and deploy your site.
 

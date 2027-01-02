@@ -29,31 +29,31 @@ Step 1
 
   1. Click **Get started by setting up a Firebase project**.
 
-      ![screen capture](firebase-01.png)
+      ![screen capture](img/firebase-01.png)
 
   1. Enter your project name and, if your Google account is associated with a Google Workspace or Cloud Identity organization, select a parent resource. Then press the **Continue** button.
 
-      ![screen capture](firebase-02.png)
+      ![screen capture](img/firebase-02.png)
 
   1. Disable Gemini for this project, then press the **Continue** button.
 
-      ![screen capture](firebase-03.png)
+      ![screen capture](img/firebase-03.png)
 
   1. Disable Google Analytics for this project, then press the **Create project** button.
 
-      ![screen capture](firebase-04.png)
+      ![screen capture](img/firebase-04.png)
 
   1. When your Firebase project is ready, press the **Continue** button.
 
-      ![screen capture](firebase-05.png)
+      ![screen capture](img/firebase-05.png)
 
   1. From the sidebar menu, choose **Settings** > **General** and note the Project ID. You will need the Project ID later in this procedure.
 
-      ![screen capture](firebase-06.png)
+      ![screen capture](img/firebase-06.png)
 
   1. From the sidebar menu, choose **Settings** > **Service accounts**. At the bottom of the page, press the **Generate new private key** button, then press the **Generate key** button.
 
-        ![screen capture](firebase-07.png)
+        ![screen capture](img/firebase-07.png)
 
   1. Download the generated JSON file to any location outside of your project directory.
 
@@ -266,12 +266,12 @@ Step 6
 Step 7
 : From GitHub's main menu, choose **Actions**. You will see something like this:
 
-  ![screen capture](firebase-08.png)
+  ![screen capture](img/firebase-08.png)
 
 Step 8
 : When GitHub has finished building and deploying your site, the color of the status indicator will change to green.
 
-  ![screen capture](firebase-09.png)
+  ![screen capture](img/firebase-09.png)
 
 In the future, whenever you push a change from your local Git repository, GitHub will rebuild and deploy your site.
 

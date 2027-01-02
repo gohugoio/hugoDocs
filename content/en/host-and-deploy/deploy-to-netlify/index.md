@@ -78,51 +78,51 @@ Step 3
 Step 4
 : In the upper right corner of the Netlify dashboard, press the **Add new project** button and select “Import an existing project".
 
-  ![screen capture](netlify-01.png)
+  ![screen capture](img/netlify-01.png)
 
 Step 5
 : Connect to GitHub.
 
-  ![screen capture](netlify-02.png)
+  ![screen capture](img/netlify-02.png)
 
 Step 6
 : Press the "Authorize Netlify" button to allow the Netlify application to access your GitHub account.
 
-  ![screen capture](netlify-03.png)
+  ![screen capture](img/netlify-03.png)
 
 Step 7
 : Press the **Configure Netlify on GitHub** button.
 
-  ![screen capture](netlify-04.png)
+  ![screen capture](img/netlify-04.png)
 
 Step 8
 : Select the GitHub account where you want to install the Netlify application.
 
-  ![screen capture](netlify-05.png)
+  ![screen capture](img/netlify-05.png)
 
 Step 9
 : Authorize the Netlify application to access all repositories or only select repositories, then press the Install button.
 
-  ![screen capture](netlify-06.png)
+  ![screen capture](img/netlify-06.png)
 
 Your browser will be redirected to the Netlify dashboard.
 
 Step 10
 : Click on the name of the repository you wish to import.
 
-  ![screen capture](netlify-07.png)
+  ![screen capture](img/netlify-07.png)
 
 Step 11
 : On the "Review configuration" page, enter a project name, leave the settings at their default values, then press the **Deploy** button.
 
-  ![screen capture](netlify-08.png)
+  ![screen capture](img/netlify-08.png)
 
-  ![screen capture](netlify-09.png)
+  ![screen capture](img/netlify-09.png)
 
 Step 12
 : When the deployment completes, click on the link to your published site.
 
-  ![screen capture](netlify-10.png)
+  ![screen capture](img/netlify-10.png)
 
 In the future, whenever you push a change from your local Git repository, Netlify will rebuild and deploy your site.
 

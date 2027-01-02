@@ -160,27 +160,27 @@ Step 4
 Step 5
 : Choose a source code provider, then press the **Next** button.
 
-  ![screen capture](amplify-01.png)
+  ![screen capture](img/amplify-01.png)
 
 Step 6
 : Authorize AWS Amplify to access your GitHub account.
 
-  ![screen capture](amplify-02.png)
+  ![screen capture](img/amplify-02.png)
 
 Step 7
 : Select your personal account or relevant organization.
 
-  ![screen capture](amplify-03.png)
+  ![screen capture](img/amplify-03.png)
 
 Step 8
 : Authorize access to one or more repositories.
 
-  ![screen capture](amplify-04.png)
+  ![screen capture](img/amplify-04.png)
 
 Step 9
 : Select a repository and branch, then press the **Next** button.
 
-  ![screen capture](amplify-05.png)
+  ![screen capture](img/amplify-05.png)
 
 Step 10
 : On the "App settings" page, scroll to the bottom then press the **Next** button. Amplify reads the `amplify.yml` file you created in Steps 1-3 instead of using the values on this page.
@@ -191,7 +191,7 @@ Step 11
 Step 12
 : When your site has finished deploying, press the **Visit deployed URL** button to view your published site.
 
-  ![screen capture](amplify-06.png)
+  ![screen capture](img/amplify-06.png)
 
 ## Build time zone
 

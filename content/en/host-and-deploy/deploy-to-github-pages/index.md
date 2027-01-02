@@ -29,11 +29,11 @@ Complete the following tasks before continuing:
 Step 1
 : Visit your GitHub repository. From the main menu choose **Settings** > **Pages**. In the center of your screen you will see this:
 
-  ![screen capture](gh-pages-01.png)
+  ![screen capture](img/gh-pages-01.png)
 
   Change the **Source** to `GitHub Actions`. The change is immediate; you do not have to press a Save button.
 
-  ![screen capture](gh-pages-02.png)
+  ![screen capture](img/gh-pages-02.png)
 
 Step 2
 : Create a `hugo.yaml` file in the `.github/workflows` directory, adjusting the tool versions and [build time zone](#build-time-zone) as needed.
@@ -201,17 +201,17 @@ Step 4
 Step 5
 : From GitHub's main menu, choose **Actions**. You will see something like this:
 
-  ![screen capture](gh-pages-03.png)
+  ![screen capture](img/gh-pages-03.png)
 
 Step 6
 : When GitHub has finished building and deploying your site, the color of the status indicator will change to green.
 
-  ![screen capture](gh-pages-04.png)
+  ![screen capture](img/gh-pages-04.png)
 
 Step 7
 : Click on the commit message as shown above. Under the deploy step, you will see a link to your live site.
 
-  ![screen capture](gh-pages-05.png)
+  ![screen capture](img/gh-pages-05.png)
 
 In the future, whenever you push a change from your local Git repository, GitHub Pages will rebuild and deploy your site.
 
