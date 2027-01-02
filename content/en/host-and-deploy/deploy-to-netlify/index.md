@@ -25,41 +25,8 @@ Complete the following tasks before continuing:
 Step 1
 : Create a `netlify.toml` file in the root of your project, adjusting the tool versions and [build time zone](#build-time-zone) as needed.
 
-  ```toml {file="netlify.toml" copy=true}
-  [build.environment]
-  GO_VERSION = "1.27.5"
-  HUGO_VERSION = "0.173.2"
-  NODE_VERSION = "26.15.1"
-  TZ = "Europe/Oslo"
-
-  [build]
-  publish = "public"
-  command = """\
-    git config --global core.quotepath false && \
-    hugo build --gc --minify --baseURL "${URL}"
-    """
-  ```
-
-  If your project requires Dart Sass to transpile Sass to CSS, set the `DART_SASS_VERSION` and include the Dart Sass installation in the build step.
-
-  ```toml {file="netlify.toml" copy=true}
-  [build.environment]
-  DART_SASS_VERSION = "2.3.0"
-  GO_VERSION = "1.27.5"
-  HUGO_VERSION = "0.173.2"
-  NODE_VERSION = "26.15.1"
-  TZ = "Europe/Oslo"
-
-  [build]
-  publish = "public"
-  command = """\
-    curl -sfLO "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" && \
-    tar -C "${HOME}/.local" -xf "dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" && \
-    rm "dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" && \
-    export PATH="${HOME}/.local/dart-sass:${PATH}" && \
-    git config --global core.quotepath false && \
-    hugo build --gc --minify --baseURL "${URL}"
-    """
+  ```toml {file="netlify.toml" path="code/netlify.toml" copy=true}
+  # Content inserted from the page or global resource in the path attribute.
   ```
 
 Step 2
