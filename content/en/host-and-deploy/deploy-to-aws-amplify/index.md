@@ -193,6 +193,15 @@ Step 12
 
   ![screen capture](img/amplify-06.png)
 
+Step 13
+: In the project configuration file in the root of your local Git repository, set the [`baseURL`][] to the URL of your published site as shown below, then commit and push the change to your GitHub repository. If you later add a custom domain, update this value.
+
+  {{< code-toggle file=hugo >}}
+  baseURL = 'https://main.d13cr6yynbh5u8.amplifyapp.com/'
+  locale  = 'en-US'
+  title   = 'Hosting Test - AWS Amplify'
+  {{< /code-toggle >}}
+
 ## Build time zone
 
 {{% include "/_common/build-time-zone.md" %}}
@@ -209,6 +218,7 @@ For more information on hosting and managing your site with AWS Amplify, consult
 [Custom 404 page]: https://docs.aws.amazon.com/amplify/hosting/userguide/redirect-rewrite-examples.html
 [Custom domain setup]: https://docs.aws.amazon.com/amplify/latest/userguide/custom-domains.html
 [General documentation]: https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html
+[`baseURL`]: /configuration/all/#baseurl
 [`cacheDir`]: /configuration/all/#cachedir
 [configure file caches]: /configuration/caches/
 [remote]: https://git-scm.com/docs/git-remote

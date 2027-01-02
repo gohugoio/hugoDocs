@@ -200,6 +200,15 @@ Step 14
 
   ![screen capture](img/render-10.png)
 
+Step 15
+: In the project configuration file in the root of your local Git repository, set the [`baseURL`][] to the URL of your published site as shown below, then commit and push the change to your GitHub repository. If you later add a custom domain, update this value.
+
+  {{< code-toggle file=hugo >}}
+  baseURL = 'https://hosting-render-pboz.onrender.com/'
+  locale  = 'en-US'
+  title   = 'Hosting Test - Render'
+  {{< /code-toggle >}}
+
 In the future, whenever you push a change from your local Git repository, Render will rebuild and deploy your site.
 
 ## Build time zone
@@ -215,6 +224,7 @@ For more information on hosting and managing your site with Render, consult the 
 
 [Custom domain setup]: https://render.com/docs/custom-domains
 [General documentation]: https://render.com/docs/static-sites
+[`baseURL`]: /configuration/all/#baseurl
 [`cacheDir`]: /configuration/all/#cachedir
 [configure file caches]: /configuration/caches/
 [dashboard]: https://dashboard.render.com/
