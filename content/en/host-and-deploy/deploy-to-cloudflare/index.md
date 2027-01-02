@@ -214,6 +214,15 @@ Step 12
 
   ![screen capture](img/cloudflare-07.png)
 
+Step 13
+: In the project configuration file in the root of your local Git repository, set the [`baseURL`][] to the URL of your published site as shown below, then commit and push the change to your GitHub repository. If you later add a custom domain, update this value.
+
+  {{< code-toggle file=hugo >}}
+  baseURL = 'https://hosting-cloudflare-worker.joe-mooring.workers.dev/'
+  locale  = 'en-US'
+  title   = 'Hosting Test - Cloudflare'
+  {{< /code-toggle >}}
+
 In the future, whenever you push a change from your local Git repository, Cloudflare will rebuild and deploy your site.
 
 ## Build cache
@@ -244,6 +253,7 @@ For more information on hosting and managing your site with Cloudflare Workers, 
 [Custom 404 page]: https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/#custom-404-pages
 [Custom domain setup]: https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
 [General documentation]: https://developers.cloudflare.com/workers/
+[`baseURL`]: /configuration/all/#baseurl
 [`cacheDir`]: /configuration/all/#cachedir
 [configure file caches]: /configuration/caches/
 [dashboard]: https://dash.cloudflare.com/

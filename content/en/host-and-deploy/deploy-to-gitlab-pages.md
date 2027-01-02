@@ -18,9 +18,9 @@ Complete the following tasks before continuing:
 1. Create a Hugo project within your local Git repository and test it with the `hugo server` command.
 1. Commit the changes to your local Git repository and push to your GitLab repository.
 
-## BaseURL
+## Base URL
 
-If you use the default GitLab Pages URL instead of a custom domain, the [`baseURL`][] in your project configuration must be the full URL of your GitLab Pages repository, such as `https://<YourUsername>.gitlab.io/<your-hugo-site>/`.
+The `build.sh` script sets the base URL to the value of the `CI_PAGES_URL` variable, overriding the [`baseURL`][] in your project configuration. If you use a custom domain, remove the `--baseURL` flag from the script and set `baseURL` in your project configuration to your custom domain.
 
 ## Procedure
 
