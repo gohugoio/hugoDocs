@@ -1,13 +1,15 @@
-{{- /* gotmplfmt-ignore-all */}}
-
 {{- /*
-Renders the _redirects file that Netlify uses to configure redirects:
+Publishes the _headers and, if the redirects param is set, the _redirects file
+that Netlify uses to configure custom headers and redirects:
 
+https://docs.netlify.com/manage/routing/headers/
 https://docs.netlify.com/manage/routing/redirects/overview/
 
-This template renders redirects in three phases:
+Enable it in build.hooks.publish.netlify in the project configuration.
 
-1. It renders one line for each record in the data file specified by
+This template creates the redirects in three phases:
+
+1. It adds one line for each record in the data file specified by
    $dataFilePath, using the status code specified by $statusCode. Each record
    has source, destination, and date_added fields. The template does not use
    the date_added field, which identifies aged redirects for future removal.
@@ -20,11 +22,11 @@ This template renders redirects in three phases:
    - A destination contains whitespace
    - A destination is not the RelPermalink of a page
 
-2. It renders one line for each element of each page's aliases front matter
+2. It adds one line for each element of each page's aliases front matter
    array, using the status code specified by $statusCode. Each alias redirects
    to the page's RelPermalink.
 
-3. It renders one line for each rule specified by $rules, using the status code
+3. It adds one line for each rule specified by $rules, using the status code
    specified by each rule. Use this phase for rules that the other phases
    cannot express, such as splats. This phase is last because Netlify applies
    the first rule that matches a request. The template throws an error if a
@@ -47,10 +49,18 @@ redirect from a page to itself. All comparisons are case-sensitive, because
 Netlify paths are case-sensitive, and ignore trailing slashes. Netlify splits
 each line on whitespace, so a source or destination that contains whitespace
 would produce an invalid line.
-
-Do not indent the lines that render redirects. Leading whitespace would appear
-in the output.
 */}}
+
+{{- $headers := `/*
+  X-Frame-Options: DENY
+  X-XSS-Protection: 1; mode=block
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: origin-when-cross-origin
+` }}
+{{- $resources := slice (resources.FromString "_headers" $headers) }}
+{{- if not .Params.redirects }}
+	{{- return $resources }}
+{{- end }}
 
 {{- $t := debug.Timer "redirects" }}
 {{- $dataFilePath := "data/redirects.csv" }}
@@ -58,13 +68,14 @@ in the output.
 {{- $sources := newScratch }}
 {{- $pageURLs := newScratch }}
 {{- $rules := slice }}
+{{- $lines := slice }}
 
 {{- /* Record the RelPermalink of each page, used to validate sources and destinations. */}}
-{{- range site.Pages }}
+{{- range .Site.Pages }}
 	{{- $pageURLs.Set (strings.TrimSuffix "/" .RelPermalink) (or (and .File .File.Path) .Path) }}
 {{- end }}
 
-{{- /* Phase 1: Render redirects from the data file. */}}
+{{- /* Phase 1: Add redirects from the data file. */}}
 {{- with resources.Get $dataFilePath }}
 	{{- $opts := dict "targetType" "map" }}
 	{{- range $i, $r := transform.Unmarshal $opts . }}
@@ -80,24 +91,24 @@ in the output.
 		{{- else if not ($pageURLs.Get (strings.TrimSuffix "/" $r.destination)) }}
 			{{- fmt.Errorf "The %q template found a destination that is not the RelPermalink of a page: %q in %s." templates.Current.Name $r.destination $location }}
 		{{- else if partial "inline/is-valid-source.html" (dict "sources" $sources "pageURLs" $pageURLs "source" $r.source "location" $location) }}
-{{ fmt.Printf "%s %s %s" $r.source $r.destination $statusCode }}{{/* Do not indent. */}}
+			{{- $lines = $lines | append (fmt.Printf "%s %s %s" $r.source $r.destination $statusCode) }}
 		{{- end }}
 	{{- end }}
 {{- else }}
 	{{- fmt.Errorf "The %q template was unable to find the data file %q." templates.Current.Name $dataFilePath }}
 {{- end }}
 
-{{- /* Phase 2: Render redirects from the aliases front matter field. */}}
-{{- range $p := site.Pages }}
+{{- /* Phase 2: Add redirects from the aliases front matter field. */}}
+{{- range $p := .Site.Pages }}
 	{{- $location := fmt.Printf "the front matter of %s" (or (and $p.File $p.File.Path) $p.Path) }}
 	{{- range $p.Aliases }}
 		{{- if partial "inline/is-valid-source.html" (dict "sources" $sources "pageURLs" $pageURLs "source" . "location" $location) }}
-{{ fmt.Printf "%s %s %s" . $p.RelPermalink $statusCode }}{{/* Do not indent. */}}
+			{{- $lines = $lines | append (fmt.Printf "%s %s %s" . $p.RelPermalink $statusCode) }}
 		{{- end }}
 	{{- end }}
 {{- end }}
 
-{{- /* Phase 3: Render redirects from the hard-coded rules. */}}
+{{- /* Phase 3: Add redirects from the hard-coded rules. */}}
 {{- range $i, $r := $rules }}
 	{{- $location := fmt.Printf "$rules[%d]" $i }}
 	{{- if not (strings.HasPrefix $r.source "/") }}
@@ -105,10 +116,12 @@ in the output.
 	{{- else if strings.FindRE `\s` $r.destination 1 }}
 		{{- fmt.Errorf "The %q template found a destination that contains whitespace: %q in %s." templates.Current.Name $r.destination $location }}
 	{{- else if partial "inline/is-valid-source.html" (dict "sources" $sources "pageURLs" $pageURLs "source" $r.source "location" $location) }}
-{{ fmt.Printf "%s %s %s" $r.source $r.destination $r.status }}{{/* Do not indent. */}}
+		{{- $lines = $lines | append (fmt.Printf "%s %s %s" $r.source $r.destination $r.status) }}
 	{{- end }}
 {{- end }}
 {{- $t.Stop }}
+
+{{- return ($resources | append (resources.FromString "_redirects" (printf "%s\n" (delimit $lines "\n")))) }}
 
 {{- /*
 Returns true if the given source does not contain whitespace, is not the
@@ -126,21 +139,21 @@ partial.
 @returns {bool}
 */}}
 {{- define "_partials/inline/is-valid-source.html" }}
-	{{- $isValid := true }}
-	{{- $key := strings.TrimSuffix "/" .source }}
-	{{- if strings.FindRE `\s` .source 1 }}
-		{{- fmt.Errorf "The %q template found a source that contains whitespace: %q in %s." templates.Current.Parent.Name $.source $.location }}
+{{- $isValid := true }}
+{{- $key := strings.TrimSuffix "/" .source }}
+{{- if strings.FindRE `\s` .source 1 }}
+	{{- fmt.Errorf "The %q template found a source that contains whitespace: %q in %s." templates.Current.Parent.Name $.source $.location }}
+	{{- $isValid = false }}
+{{- else }}
+	{{- with .pageURLs.Get $key }}
+		{{- fmt.Errorf "The %q template found a source that is the RelPermalink of a page: %q in %s, published by %s." templates.Current.Parent.Name $.source $.location . }}
+		{{- $isValid = false }}
+	{{- else with .sources.Get $key }}
+		{{- fmt.Errorf "The %q template found a duplicate source: %q in %s, first defined in %s." templates.Current.Parent.Name $.source $.location . }}
 		{{- $isValid = false }}
 	{{- else }}
-		{{- with .pageURLs.Get $key }}
-			{{- fmt.Errorf "The %q template found a source that is the RelPermalink of a page: %q in %s, published by %s." templates.Current.Parent.Name $.source $.location . }}
-			{{- $isValid = false }}
-		{{- else with .sources.Get $key }}
-			{{- fmt.Errorf "The %q template found a duplicate source: %q in %s, first defined in %s." templates.Current.Parent.Name $.source $.location . }}
-			{{- $isValid = false }}
-		{{- else }}
-			{{- .sources.Set $key .location }}
-		{{- end }}
+		{{- .sources.Set $key .location }}
 	{{- end }}
-	{{- return $isValid }}
+{{- end }}
+{{- return $isValid }}
 {{- end }}
