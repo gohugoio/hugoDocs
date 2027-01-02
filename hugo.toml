@@ -15,8 +15,10 @@ disableAliases = true
   [build.buildStats]
     disableIDs = true
     enable     = true
-  [build.publishTargets]
-    netlify-edge = ".netlify/v1/edge-functions"
+  [build.hooks.publish.ganetlify]
+    publishDir = ".netlify/v1/edge-functions"
+    [build.hooks.publish.ganetlify.params]
+      ga_measurement_id = 'G-MBZGKNMDWC'
   [[build.cachebusters]]
     source = "assets/notwatching/hugo_stats\\.json"
     target = "css"
@@ -119,9 +121,6 @@ disableAliases = true
 [params]
   description = "The world’s fastest framework for building websites"
   ghrepo      = "https://github.com/gohugoio/hugoDocs/"
-  [params.edgega]
-    ga_measurement_id = 'G-MBZGKNMDWC'
-    platform          = 'netlify'
   [params.render_hooks.link]
     errorLevel = 'warning' # ignore (default), warning, or error (fails the build)
   [params.social.mastodon]
